@@ -149,7 +149,7 @@ body.hide-bars #hlbar{bottom:18px}
 
 <aside class="panel" id="panel-toc">
   <div class="phead"><h2 id="tocTitle">目錄</h2><button class="btn" type="button" data-close>關閉</button></div>
-  <div class="pstat"><span id="goalStat">目標 1000 萬字</span><span id="lastCheck"></span><button class="btn pri" id="btnCheck2" type="button">檢查更新</button></div>
+  <div class="pstat"><span id="goalStat">目標一億字</span><span id="lastCheck"></span><button class="btn pri" id="btnCheck2" type="button">檢查更新</button></div>
   <div class="ptool">
     <input type="search" id="tocFilter" placeholder="篩選章名或章號…" autocomplete="off">
     <button class="btn" id="tocSort" type="button">↑ 正序</button>
@@ -546,7 +546,7 @@ async function fetchGoal(){
     const r=await fetchT('progress.json?_='+Date.now(),{cache:'no-store'},15000);
     if(!r.ok)return;
     const d=await r.json();
-    const total=Number(d.total_chars)||0,target=Number(d.target_chars)||10000000;
+    const total=Number(d.total_chars)||0,target=Number(d.target_chars)||100000000;
     const pct=target?(total/target*100):0;
     el.goalStat.textContent='已生成 '+total.toLocaleString('zh-TW')+' / '+target.toLocaleString('zh-TW')+' 字（'+pct.toFixed(2)+'%）';
   }catch(e){}
