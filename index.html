@@ -269,7 +269,7 @@ function loadChapter(i){
 function bookId(){return book.title;}
 function init(){
   showStatus("正在載入章節清單…",false,false);
-  fetchText("chapters.json").then(function(txt){
+  fetchText("chapters.json?t="+Date.now()).then(function(txt){
     var data;
     try{data=JSON.parse(txt);}catch(e){throw new Error("chapters.json 不是有效的 JSON：\n"+e.message);}
     book=normalizeManifest(data);
@@ -290,7 +290,7 @@ function init(){
   });
 }
 function checkNewChapters(){
-  fetchText("chapters.json").then(function(txt){
+  fetchText("chapters.json?t="+Date.now()).then(function(txt){
     var nb=normalizeManifest(JSON.parse(txt));
     if(nb.chapters.length>book.chapters.length){
       var added=nb.chapters.length-book.chapters.length;
@@ -735,7 +735,7 @@ function bind(){
     else if(k==="-"){setSetting("fs",clamp(settings.fs-1,14,32),true);}
   });
   window.addEventListener("pagehide",flushSave);
-  document.addEventListener("visibilitychange",function(){if(document.hidden)flushSave();});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)flushSave();else if(book.chapters.length)checkNewChapters();});
   window.addEventListener("resize",function(){updateProgress();});
 }
 applySettings();
