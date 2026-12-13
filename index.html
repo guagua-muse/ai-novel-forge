@@ -1,745 +1,989 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-theme="sepia">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>末班車開往長生站｜小說閱讀器</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ecd8">
+<title>末班車開往長生站</title>
 <style>
-:root{
-  --accent:#C8553D;
-  --bg:#FAF7F0; --fg:#2B2B2B; --sub:#6B6B6B; --line:#E5E0D5;
-  --panel:#FFFFFF; --bar:rgba(255,255,255,.88); --hl:#FFE27A; --hlfg:#000;
-  --fs:18px; --lh:1.8; --ff:"Noto Serif TC","Songti TC","PMingLiU",serif;
-  --w:700px;
-}
-body[data-theme="paper"]{--bg:#FAF7F0;--fg:#2B2B2B;--sub:#6B6B6B;--line:#E5E0D5;--panel:#FFFFFF;--bar:rgba(255,255,255,.88);--accent:#C8553D}
-body[data-theme="sepia"]{--bg:#F2E8D0;--fg:#3A3226;--sub:#7a6c55;--line:#DDD0B1;--panel:#F8F0DC;--bar:rgba(248,240,220,.9);--accent:#B2472F}
-body[data-theme="green"]{--bg:#E3EDDC;--fg:#2E3A2A;--sub:#68755F;--line:#CBD8BF;--panel:#EFF5E8;--bar:rgba(239,245,232,.9);--accent:#B2472F}
-body[data-theme="dark"]{--bg:#1E1F22;--fg:#C9C9C9;--sub:#8c8c8c;--line:#2E3035;--panel:#16171A;--bar:rgba(22,23,26,.9);--accent:#E07A5F;--hl:#7a5f00;--hlfg:#fff}
-body[data-theme="black"]{--bg:#000;--fg:#B5B5B5;--sub:#808080;--line:#222;--panel:#0b0b0b;--bar:rgba(10,10,10,.92);--accent:#E07A5F;--hl:#6b5200;--hlfg:#fff}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;transition:background .25s,color .25s;overflow:hidden}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.hidden{display:none!important}
-#scroller{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
-#page{max-width:var(--w);margin:0 auto;padding:72px 24px 120px;font-family:var(--ff);font-size:var(--fs);line-height:var(--lh);min-height:100%}
-#page h1{font-size:1.4em;margin:0 0 1.2em;line-height:1.4;font-weight:700}
-#page p{margin:0 0 1em;text-indent:2em;text-align:justify;word-break:break-word;line-break:strict}
-#page p.blank{height:.6em;margin:0;text-indent:0}
-#page mark{background:var(--hl);color:var(--hlfg);border-radius:2px;padding:0 1px}
-#page mark.cur{outline:2px solid var(--accent)}
-.endnav{display:flex;gap:12px;justify-content:center;margin-top:48px;font-family:sans-serif}
-.endnav button{padding:10px 20px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
-.endnav button:disabled{opacity:.4;cursor:default}
-#thin{position:fixed;left:0;bottom:0;height:3px;width:0;background:var(--accent);z-index:5;transition:width .15s}
-#foot{position:fixed;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:var(--sub);z-index:4;pointer-events:none;font-family:sans-serif}
-.bar{position:fixed;left:0;right:0;z-index:20;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .2s ease-out,opacity .2s;font-family:sans-serif}
-#top{top:0;height:calc(48px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:flex;align-items:center;gap:4px;padding-left:8px;padding-right:8px;border-bottom:1px solid var(--line)}
-#bottom{bottom:0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-body.ui-off #top{transform:translateY(-110%);opacity:0;pointer-events:none}
-body.ui-off #bottom{transform:translateY(110%);opacity:0;pointer-events:none}
-#top .title{flex:1;min-width:0;text-align:center;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{min-width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-size:15px;gap:4px}
-.ib:hover{background:rgba(128,128,128,.15)}
-.ib.on{color:var(--accent)}
-.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.ib.on svg.fillable{fill:currentColor}
-#pinfo{font-size:12px;color:var(--sub);text-align:center;margin-bottom:2px}
-.slrow{display:flex;align-items:center;gap:8px}
-.slrow button{font-size:13px;padding:6px 8px;border-radius:6px}
-.slrow button:disabled{opacity:.35}
-input[type=range]{width:100%;accent-color:var(--accent)}
-.tabs{display:flex;justify-content:space-around;margin-top:4px}
-.tabs .ib{flex-direction:column;height:52px;font-size:11px;gap:2px;flex:1}
-#mask{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
-#mask.show{opacity:1;pointer-events:auto}
-.panel{position:fixed;z-index:40;background:var(--panel);color:var(--fg);font-family:sans-serif;display:flex;flex-direction:column;transition:transform .22s ease-out;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-.panel header{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line);font-weight:600}
-.panel .body{flex:1;overflow-y:auto;padding:8px 0}
-#side{top:0;bottom:0;left:0;width:min(88vw,360px);transform:translateX(-105%)}
-#side.show{transform:none}
-#sheet{left:0;right:0;bottom:0;max-height:78vh;border-radius:16px 16px 0 0;transform:translateY(105%);padding-bottom:env(safe-area-inset-bottom)}
-#sheet.show{transform:none}
-@media(min-width:1024px){#sheet{left:auto;right:16px;bottom:16px;width:340px;border-radius:16px;transform:translateY(120%)}}
-.tabbar{display:flex;border-bottom:1px solid var(--line)}
-.tabbar button{flex:1;padding:12px;font-size:14px;color:var(--sub);border-bottom:2px solid transparent}
-.tabbar button.on{color:var(--accent);border-color:var(--accent)}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
-.list li button.item{flex:1;text-align:left;padding:12px 16px;min-height:44px;font-size:14px;line-height:1.4;min-width:0}
-.list li button.item small{display:block;color:var(--sub);font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list li.cur button.item{color:var(--accent);font-weight:600}
-.list li .del{padding:12px;color:var(--sub);font-size:13px}
-.list li .rd{color:var(--sub);font-size:12px;padding-right:12px}
-.empty{padding:32px 16px;text-align:center;color:var(--sub);font-size:14px}
-.sbox{display:flex;gap:8px;padding:8px 16px}
-.sbox input[type=text],.sbox input[type=search]{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font-size:15px;min-width:0}
-.btn{padding:10px 14px;border-radius:8px;background:var(--accent);color:#fff;font-size:14px}
-.btn.ghost{background:none;border:1px solid var(--line);color:var(--fg)}
-.sstat{padding:4px 16px 8px;color:var(--sub);font-size:12px}
-.sstat progress{width:100%;height:6px;accent-color:var(--accent)}
-.sres mark{background:var(--hl);color:var(--hlfg);border-radius:2px}
-.row{padding:12px 16px;display:flex;flex-direction:column;gap:8px}
-.row label{font-size:13px;color:var(--sub);display:flex;justify-content:space-between}
-.seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button{flex:1;min-width:56px;padding:9px 6px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--bg)}
-.seg button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
-.swatch{display:flex;gap:12px;flex-wrap:wrap}
-.swatch button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-size:11px}
-.swatch button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.sw-paper{background:#FAF7F0;color:#2B2B2B}.sw-sepia{background:#F2E8D0;color:#3A3226}
-.sw-green{background:#E3EDDC;color:#2E3A2A}
-.sw-dark{background:#1E1F22;color:#C9C9C9}.sw-black{background:#000;color:#B5B5B5}
-#status{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;text-align:center;font-family:sans-serif;background:var(--bg)}
-#status .msg{max-width:480px;line-height:1.6;white-space:pre-wrap}
-#status .err{color:#c0392b}
-.spin{width:28px;height:28px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;font-family:sans-serif}
-#toast.show{opacity:1}
-@media(min-width:1024px){
-  #page{padding-top:88px}
-  #bottom{left:50%;right:auto;width:min(720px,92vw);transform:translateX(-50%);bottom:12px;border:1px solid var(--line);border-radius:14px}
-  body.ui-off #bottom{transform:translate(-50%,130%)}
-  #foot{bottom:10px}
-  body:not(.ui-off) #foot{opacity:0}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{--bg:#fff;--fg:#222;--sub:#777;--panel:#f6f6f6;--line:#e1e1e1;--btn:#ebebeb;--acc:#2f6fed;--hl:#ffe36e;--hlcur:#ff9f43;--hlfg:#000;--mask:rgba(0,0,0,.45);--fs:20px;--lh:1.9;--w:760px;--font:serif}
+html[data-theme=sepia]{--bg:#f4ecd8;--fg:#3b2f20;--sub:#8a7a62;--panel:#eee4c9;--line:#dccfae;--btn:#e6dabb;--acc:#a0522d}
+html[data-theme=dark]{--bg:#2b2b2b;--fg:#cfcfcf;--sub:#8c8c8c;--panel:#343434;--line:#454545;--btn:#404040;--acc:#6fa8ff;--hl:#6b5b00;--hlfg:#fff;--mask:rgba(0,0,0,.6);color-scheme:dark}
+html[data-theme=black]{--bg:#000;--fg:#a8a8a8;--sub:#6e6e6e;--panel:#101010;--line:#262626;--btn:#1c1c1c;--acc:#6fa8ff;--hl:#5a4c00;--hlfg:#fff;--mask:rgba(0,0,0,.7);color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+.btn{position:relative;background:var(--btn);color:var(--fg);border:0;border-radius:8px;padding:7px 11px;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--acc);color:#fff}
+.badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#e53935;color:#fff;font-size:11px;line-height:18px;text-align:center;padding:0 4px}
+.busy{animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes fi{from{opacity:0;transform:translateY(-6px)}}
+input[type=search],select{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:15px;min-width:0}
+input[type=search]{flex:1}
+input[type=range]{accent-color:var(--acc)}
+#topline{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:30;pointer-events:none;transition:width .1s}
+.bar{position:fixed;left:0;right:0;z-index:20;background:var(--panel);color:var(--fg);transition:transform .25s}
+#topbar{top:0;display:flex;align-items:center;gap:6px;padding:calc(7px + env(safe-area-inset-top)) 10px 7px;border-bottom:1px solid var(--line)}
+#tbTitle{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3;padding:0 4px}
+#tbTitle small{color:var(--sub);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tbTitle b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bottombar{bottom:0;padding:8px 14px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+body.hide-bars #topbar{transform:translateY(-110%)}
+body.hide-bars #bottombar{transform:translateY(110%)}
+.pinfo{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--sub);margin-bottom:4px;white-space:nowrap}
+.pinfo span:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.prow{display:flex;gap:8px;align-items:center}
+.prow input{flex:1;min-width:0}
+#scroller{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;outline:none;-webkit-overflow-scrolling:touch}
+#page{max-width:var(--w);margin:0 auto;padding:calc(78px + env(safe-area-inset-top)) 22px 150px;font-family:var(--font);font-size:var(--fs);line-height:var(--lh)}
+#art p{margin:0 0 .85em;text-indent:2em;text-align:justify;overflow-wrap:anywhere}
+#art .ct{font-size:1.35em;line-height:1.4;margin:0 0 1.1em;font-weight:700;overflow-wrap:anywhere}
+#art p.empty,#art p.state{text-indent:0;text-align:center;color:var(--sub);padding:40px 0}
+mark.hl{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+mark.hl.cur{background:var(--hlcur);color:var(--hlfg)}
+.err{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:18px;font-size:15px;line-height:1.7;font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+.err h2{margin:0 0 8px;font-size:18px}
+.err p{margin:0 0 12px;text-indent:0}
+.err code{background:var(--btn);padding:1px 6px;border-radius:5px;font-size:13px;word-break:break-all}
+.err .warn{background:rgba(229,57,53,.12);border-left:4px solid #e53935;padding:8px 12px;border-radius:6px}
+#foot{margin-top:2.2em;font-family:system-ui,"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.5}
+#foot .big{display:block;width:100%;margin:10px 0;padding:13px;font-size:15px;overflow:hidden;text-overflow:ellipsis}
+#foot .end{text-align:center;color:var(--sub);margin:0}
+#hlbar{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:25;display:flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:5px 8px;box-shadow:0 2px 12px rgba(0,0,0,.2);font-size:13px;white-space:nowrap;transition:bottom .25s}
+body.hide-bars #hlbar{bottom:18px}
+#hlbar .btn{padding:5px 11px}
+#mask{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--mask);z-index:40}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:50;background:var(--bg);color:var(--fg);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility 0s .25s;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.panel.open{transform:none;visibility:visible;transition:transform .25s,visibility 0s}
+.phead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line)}
+.phead h2{margin:0;font-size:17px}
+.pstat{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px;font-size:12.5px;color:var(--sub);border-bottom:1px solid var(--line)}
+.ptool{display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.pbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.pad{padding:14px 16px 28px}
+.empty{color:var(--sub);text-align:center;padding:26px 16px;font-size:14px;line-height:1.7}
+.ti{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);padding:11px 14px;font-size:15px;cursor:pointer}
+.ti:hover{background:var(--panel)}
+.ti i{font-style:normal;color:var(--sub);min-width:2.6em;font-size:12px}
+.ti span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ti.rd span{color:var(--sub)}
+.ti.cur{background:var(--btn);font-weight:600}
+.ti.cur span{color:var(--fg)}
+.ti.new{background:rgba(229,57,53,.09)}
+.tg{font-style:normal;font-size:11px;padding:1px 7px;border-radius:9px;background:var(--btn);color:var(--sub);flex:none}
+.tg.nw{background:#e53935;color:#fff}
+.tg.cu{background:var(--acc);color:#fff}
+.sbar{display:flex;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.sprog{padding:8px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+.pbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:6px}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .15s}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sum{padding:10px 14px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line)}
+.res{border-bottom:1px solid var(--line);padding:8px 14px}
+.rh{display:flex;justify-content:space-between;gap:8px;width:100%;background:none;border:0;color:var(--fg);font-weight:600;font-size:15px;text-align:left;cursor:pointer;padding:4px 0}
+.rh span{font-weight:400;color:var(--sub);font-size:12px;white-space:nowrap}
+.snip{display:block;width:100%;background:none;border:0;color:var(--sub);font-size:13.5px;line-height:1.6;text-align:left;cursor:pointer;padding:3px 0;overflow-wrap:anywhere}
+.snip:hover{color:var(--fg)}
+.snip mark,.rh mark{background:var(--hl);color:inherit;border-radius:2px}
+.bm{display:flex;gap:8px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line)}
+.bmgo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;background:none;border:0;color:var(--fg);text-align:left;cursor:pointer;padding:0}
+.bmgo b{font-size:15px}
+.bmgo small{color:var(--sub);font-size:12px}
+.bmgo span{color:var(--sub);font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.row{margin:0 0 18px}
+.row>label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.row select,.row input[type=range]{width:100%}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.th{height:46px;border-radius:10px;border:2px solid var(--line);cursor:pointer;font-size:13px}
+.th.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.sample{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--panel);font-family:var(--font);font-size:var(--fs);line-height:var(--lh);margin:0 0 18px}
+.hint{color:var(--sub);font-size:12.5px;line-height:1.7;margin:0}
+#toasts{position:fixed;left:0;right:0;top:calc(64px + env(safe-area-inset-top));z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
+.toast{pointer-events:auto;max-width:520px;background:#333;color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.5;display:flex;gap:12px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.35);animation:fi .2s}
+.toast button{background:#fff;color:#222;border:0;border-radius:6px;padding:4px 10px;cursor:pointer;flex:none}
+@media(max-width:560px){.btn{padding:7px 9px}#page{padding-left:16px;padding-right:16px}#tbTitle small{display:none}}
 </style>
 </head>
-<body data-theme="paper" class="ui-off">
-<div id="scroller" tabindex="-1"><article id="page" aria-live="polite"></article></div>
-<div id="thin"></div>
-<div id="foot"></div>
-<div class="bar" id="top">
-  <button class="ib" id="btnBack" title="目錄" aria-label="開啟目錄"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-  <div class="title" id="topTitle">載入中…</div>
-  <button class="ib" id="btnMark" title="加入／移除書籤（B）" aria-label="書籤"><svg class="fillable" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
-  <button class="ib" id="btnFull" title="全螢幕（F）" aria-label="全螢幕"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<body>
+<div id="topline"></div>
+
+<header id="topbar" class="bar">
+  <button class="btn" id="btnToc" type="button">目錄<span class="badge" id="tocBadge" hidden></span></button>
+  <button class="btn" id="btnCheck" type="button" title="檢查更新">更新</button>
+  <div id="tbTitle"><small id="tbBook"></small><b id="tbChap"></b></div>
+  <button class="btn" id="btnSearch" type="button">搜尋</button>
+  <button class="btn" id="btnMarks" type="button">書籤</button>
+  <button class="btn" id="btnSet" type="button">設定</button>
+</header>
+
+<div id="scroller" tabindex="-1">
+  <main id="page">
+    <article id="art"><p class="state">載入中…</p></article>
+    <div id="foot"></div>
+  </main>
 </div>
-<div class="bar" id="bottom">
-  <div id="pinfo">—</div>
-  <div class="slrow">
-    <button id="btnPrev">‹ 上一章</button>
-    <input type="range" id="slider" min="0" max="1000" value="0" aria-label="全書進度">
-    <button id="btnNext">下一章 ›</button>
-  </div>
-  <div class="tabs">
-    <button class="ib" id="tToc"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目錄</button>
-    <button class="ib" id="tSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>搜尋</button>
-    <button class="ib" id="tMarks"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>書籤</button>
-    <button class="ib" id="tAa"><svg viewBox="0 0 24 24"><path d="M3 19L8 6l5 13M5 15h6M15 19l3-8 3 8M16 17h4"/></svg>設定</button>
-  </div>
+
+<div id="hlbar" hidden>
+  <button class="btn" id="hlPrev" type="button">‹ 上一個</button>
+  <span id="hlText"></span>
+  <button class="btn" id="hlNext" type="button">下一個 ›</button>
+  <button class="btn" id="hlClose" type="button">清除</button>
 </div>
-<div id="mask"></div>
-<aside class="panel" id="side" aria-label="目錄與搜尋">
-  <header><span id="sideTitle">目錄</span><button class="ib" id="sideClose" aria-label="關閉">✕</button></header>
-  <div class="tabbar" id="sideTabs">
-    <button data-tab="toc" class="on">目錄</button>
-    <button data-tab="search">搜尋</button>
-    <button data-tab="marks">書籤</button>
+
+<footer id="bottombar" class="bar">
+  <div class="pinfo"><span id="pChap">本章 0%</span><span id="pBook">全書 0%</span><span id="pPos">0 / 0 章</span></div>
+  <div class="prow">
+    <button class="btn" id="btnPrev" type="button">上一章</button>
+    <input type="range" id="slider" min="0" max="10000" value="0" aria-label="全書閱讀進度">
+    <button class="btn" id="btnNext" type="button">下一章</button>
   </div>
-  <div class="body" id="sideBody"></div>
+</footer>
+
+<div id="mask" hidden></div>
+<div id="toasts"></div>
+
+<aside class="panel" id="panel-toc">
+  <div class="phead"><h2 id="tocTitle">目錄</h2><button class="btn" type="button" data-close>關閉</button></div>
+  <div class="pstat"><span id="lastCheck"></span><button class="btn pri" id="btnCheck2" type="button">檢查更新</button></div>
+  <div class="ptool">
+    <input type="search" id="tocFilter" placeholder="篩選章名或章號…" autocomplete="off">
+    <button class="btn" id="tocSort" type="button">↑ 正序</button>
+    <button class="btn" id="tocCur" type="button">目前章</button>
+  </div>
+  <div class="pbody" id="tocList"></div>
 </aside>
-<section class="panel" id="sheet" aria-label="閱讀設定">
-  <header><span>閱讀設定</span><button class="ib" id="sheetClose" aria-label="關閉">✕</button></header>
-  <div class="body">
-    <div class="row"><label>字級 <span id="fsVal">18</span></label>
-      <div class="slrow"><button class="btn ghost" id="fsMinus" aria-label="縮小字級">A−</button>
-      <input type="range" id="fsRange" min="14" max="32" step="1">
-      <button class="btn ghost" id="fsPlus" aria-label="放大字級">A＋</button></div></div>
-    <div class="row"><label>行距 <span id="lhVal">1.8</span></label>
-      <input type="range" id="lhRange" min="1.3" max="2.6" step="0.1"></div>
-    <div class="row"><label>字體</label>
-      <div class="seg" id="segFont">
-        <button data-v="serif">宋體</button><button data-v="sans">黑體</button>
-        <button data-v="kai">楷體</button><button data-v="system">系統</button></div></div>
-    <div class="row"><label>頁面寬度</label>
-      <div class="seg" id="segWidth">
-        <button data-v="560">窄</button><button data-v="700">中</button><button data-v="880">寬</button></div></div>
-    <div class="row"><label>背景主題</label>
-      <div class="swatch" id="segTheme">
-        <button class="sw-paper" data-v="paper">紙白</button>
-        <button class="sw-sepia" data-v="sepia">米黃</button>
-        <button class="sw-green" data-v="green">淺綠</button>
-        <button class="sw-dark" data-v="dark">夜間</button>
-        <button class="sw-black" data-v="black">純黑</button></div></div>
-    <div class="row"><button class="btn ghost" id="btnReset">還原預設設定</button></div>
+
+<aside class="panel" id="panel-search">
+  <div class="phead"><h2>全文搜尋</h2><button class="btn" type="button" data-close>關閉</button></div>
+  <form class="sbar" id="searchForm">
+    <input type="search" id="searchInput" placeholder="輸入關鍵字…" autocomplete="off">
+    <button class="btn pri" type="submit">搜尋</button>
+  </form>
+  <div class="sprog" id="sProg" hidden>
+    <div class="pbar"><i id="sBar"></i></div>
+    <div class="srow"><span id="sText"></span><button class="btn" type="button" id="sStop">停止</button></div>
   </div>
-</section>
-<div id="status">
-  <div class="spin" id="spin"></div>
-  <div class="msg" id="statusMsg">載入中…</div>
-  <button class="btn hidden" id="btnRetry">重新載入</button>
-</div>
-<div id="toast" role="status"></div>
+  <div class="pbody" id="sList"></div>
+</aside>
+
+<aside class="panel" id="panel-marks">
+  <div class="phead"><h2>書籤</h2><button class="btn" type="button" data-close>關閉</button></div>
+  <div class="ptool"><button class="btn pri" id="markAdd" type="button" style="flex:1">在目前位置新增書籤</button></div>
+  <div class="pbody" id="markList"></div>
+</aside>
+
+<aside class="panel" id="panel-set">
+  <div class="phead"><h2>閱讀設定</h2><button class="btn" type="button" data-close>關閉</button></div>
+  <div class="pbody pad">
+    <p class="sample">天地不仁，以萬物為芻狗；聖人不仁，以百姓為芻狗。（即時預覽）</p>
+    <div class="row"><label>主題</label><div class="themes" id="themes"></div></div>
+    <div class="row"><label>字級 <span id="vSize"></span></label><input type="range" id="inSize" min="14" max="36" step="1"></div>
+    <div class="row"><label>字體</label>
+      <select id="inFont">
+        <option value="serif">宋體</option>
+        <option value="sans">黑體</option>
+        <option value="kai">楷體</option>
+        <option value="sys">系統</option>
+      </select>
+    </div>
+    <div class="row"><label>行距 <span id="vLh"></span></label><input type="range" id="inLh" min="1.4" max="2.6" step="0.1"></div>
+    <div class="row"><label>頁面寬度 <span id="vW"></span></label><input type="range" id="inW" min="480" max="1100" step="20"></div>
+    <div class="row"><button class="btn" id="setReset" type="button">恢復預設</button></div>
+    <p class="hint">設定會自動儲存在此瀏覽器。點畫面中央可顯示／隱藏工具列，左右方向鍵可換章。</p>
+  </div>
+</aside>
+
 <script>
 (function(){
-"use strict";
-var $ = function(id){return document.getElementById(id);};
-var LS = {
-  get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
-  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+'use strict';
+
+/* ---------- 基礎工具 ---------- */
+const el={};
+document.querySelectorAll('[id]').forEach(function(n){el[n.id.replace(/-(\w)/g,function(m,c){return c.toUpperCase();})]=n;});
+el.sc=el.scroller;
+
+const NS='novel-reader:'+location.pathname+':';
+const store={
+  get:function(k,d){try{const v=localStorage.getItem(NS+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},
+  set:function(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v));}catch(e){}}
 };
-function clamp(n,a,b){return Math.min(b,Math.max(a,n));}
-function escHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}
-var toastTimer;
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},1600);}
-var FONTS={
-  serif:'"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif',
-  sans:'"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',
-  kai:'"DFKai-SB","BiauKai","Kaiti TC","STKaiti",serif',
-  system:'system-ui,-apple-system,sans-serif'
+const ESC={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return ESC[c];});};
+const clamp=function(v,a,b){return Math.min(b,Math.max(a,v));};
+const fmtTime=function(ts){return new Date(ts).toLocaleTimeString('zh-TW',{hour12:false});};
+function ago(ts){
+  const s=Math.floor((Date.now()-ts)/1000);
+  if(s<60)return '剛剛';
+  if(s<3600)return Math.floor(s/60)+' 分鐘前';
+  return Math.floor(s/3600)+' 小時前';
+}
+function errMsg(e){
+  if(e&&e.name==='AbortError')return '連線逾時';
+  if(e instanceof TypeError)return '無法連線或讀取檔案（網路中斷、檔案不存在，或以 file:// 開啟被瀏覽器封鎖）';
+  return (e&&e.message)||String(e);
+}
+function fileHint(){
+  if(location.protocol!=='file:')return '';
+  return '<p class="warn">偵測到你是以 file:// 直接開啟。瀏覽器會封鎖 fetch 讀取本機檔案，請改用本機伺服器開啟，例如在此資料夾執行 <code>python3 -m http.server 8000</code>，再前往 <code>http://localhost:8000/</code>。</p>';
+}
+function fetchT(url,opt,ms){
+  const c=new AbortController();
+  const t=setTimeout(function(){c.abort();},ms||15000);
+  return fetch(url,Object.assign({},opt,{signal:c.signal})).finally(function(){clearTimeout(t);});
+}
+
+/* ---------- 常數與狀態 ---------- */
+const THEMES={
+  paper:{n:'紙白',bg:'#ffffff',fg:'#222222'},
+  sepia:{n:'米黃護眼',bg:'#f4ecd8',fg:'#3b2f20'},
+  dark:{n:'深灰夜間',bg:'#2b2b2b',fg:'#cfcfcf'},
+  black:{n:'純黑',bg:'#000000',fg:'#a8a8a8'}
 };
-var DEFAULTS={fs:18,lh:1.8,font:"serif",width:700,theme:"paper"};
-var settings=Object.assign({},DEFAULTS,LS.get("nr.settings",{}));
-var book={title:"末班車開往長生站",author:"",chapters:[]};
-var cache={}, inflight={}, cur=0;
-var bookmarks=LS.get("nr.bookmarks",[]);
-var readSet=LS.get("nr.read",{});
-var searchState={q:"",results:[],running:false,token:0,done:0};
-var sideTab="toc";
-var storeKey="nr.progress";
-var curMarks=[], curMarkIdx=-1;
-function applySettings(){
-  document.body.setAttribute("data-theme",settings.theme);
-  var r=document.documentElement.style;
-  r.setProperty("--fs",settings.fs+"px");
-  r.setProperty("--lh",settings.lh);
-  r.setProperty("--ff",FONTS[settings.font]||FONTS.serif);
-  r.setProperty("--w",settings.width+"px");
-  $("fsRange").value=settings.fs;$("fsVal").textContent=settings.fs;
-  $("lhRange").value=settings.lh;$("lhVal").textContent=Number(settings.lh).toFixed(1);
-  markSeg("segFont",settings.font);markSeg("segWidth",String(settings.width));markSeg("segTheme",settings.theme);
-  var meta=document.querySelector('meta[name="theme-color"]');
-  if(!meta){meta=document.createElement("meta");meta.name="theme-color";document.head.appendChild(meta);}
-  meta.content=getComputedStyle(document.body).backgroundColor;
-}
-function markSeg(id,val){
-  Array.prototype.forEach.call($(id).querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===val);});
-}
-function saveSettings(){LS.set("nr.settings",settings);}
-function setSetting(k,v,keepPos){
-  var ratio=scrollRatio();
-  settings[k]=v;saveSettings();applySettings();
-  if(keepPos)requestAnimationFrame(function(){setScrollRatio(ratio);updateProgress();});
-}
-function normalizeManifest(data){
-  var list,meta={};
-  if(Array.isArray(data)){list=data;}
-  else if(data&&typeof data==="object"){
-    list=data.chapters||data.list||data.items;
-    meta.title=data.title||data.name;meta.author=data.author;
-  }
-  if(!Array.isArray(list)||!list.length)throw new Error("chapters.json 格式不正確：找不到章節陣列，或章節清單為空。");
-  var chapters=list.map(function(it,i){
-    if(typeof it==="string")return {title:"第 "+(i+1)+" 章",file:it};
-    var file=it&&(it.file||it.path||it.url);
-    if(!file)throw new Error("第 "+(i+1)+" 筆章節缺少 file／path／url 欄位。");
-    return {title:String(it.title||it.name||("第 "+(i+1)+" 章")),file:String(file)};
+const FONTS={
+  serif:'"Noto Serif TC","Source Han Serif TC","Songti TC","STSong","PMingLiU","SimSun",serif',
+  sans:'"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif',
+  kai:'"DFKai-SB","BiauKai","Kaiti TC","STKaiti","KaiTi","標楷體",serif',
+  sys:'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'
+};
+const DEF={theme:'sepia',size:20,font:'serif',lh:1.9,width:760};
+const PANELS={toc:'panelToc',search:'panelSearch',marks:'panelMarks',set:'panelSet'};
+
+const S={
+  book:{title:'',author:''},chapters:[],sig:'',known:null,loaded:false,
+  newSet:new Set(),tocNew:new Set(),read:new Set(),bms:[],
+  idx:0,cur:null,orphan:false,orphanPos:0,ready:false,tok:0,retry:null,
+  cache:new Map(),inflight:new Map(),
+  hits:[],hl:null,
+  panel:null,tocDesc:false,tocFilter:'',
+  checking:false,lastOk:0,lastTry:0,lastFail:false,
+  sliding:false,search:null,sTok:0,
+  prefs:Object.assign({},DEF)
+};
+
+/* ---------- 章節清單 ---------- */
+function normalizeList(raw){
+  const meta={title:'',author:''};
+  let arr;
+  if(Array.isArray(raw)){arr=raw;}
+  else if(raw&&Array.isArray(raw.chapters)){arr=raw.chapters;meta.title=String(raw.title||raw.name||'');meta.author=String(raw.author||'');}
+  else throw new Error('chapters.json 格式不正確（需為陣列，或含 chapters 陣列的物件）');
+  const chapters=[];
+  const seen=new Set();
+  arr.forEach(function(it){
+    if(typeof it==='string')it={file:it};
+    if(!it||typeof it!=='object')return;
+    const file=String(it.file||it.path||it.url||'').trim();
+    if(!file||seen.has(file))return;
+    seen.add(file);
+    const title=String(it.title||it.name||'').trim()||('第 '+(chapters.length+1)+' 章');
+    chapters.push({title:title,file:file});
   });
-  return {title:meta.title?String(meta.title):"末班車開往長生站",author:meta.author?String(meta.author):"",chapters:chapters};
+  if(!chapters.length)throw new Error('chapters.json 內沒有可用的章節');
+  return {meta:meta,chapters:chapters};
 }
-function showStatus(msg,isErr,retry){
-  $("status").classList.remove("hidden");
-  $("spin").classList.toggle("hidden",!!isErr);
-  var m=$("statusMsg");m.textContent=msg;m.classList.toggle("err",!!isErr);
-  $("btnRetry").classList.toggle("hidden",!retry);
+async function fetchList(){
+  const r=await fetchT('chapters.json?_='+Date.now(),{cache:'no-store'},15000);
+  if(!r.ok)throw new Error('讀取 chapters.json 失敗（HTTP '+r.status+'）');
+  let raw;
+  try{raw=JSON.parse((await r.text()).replace(/^\uFEFF/,''));}
+  catch(e){throw new Error('chapters.json 不是有效的 JSON');}
+  return normalizeList(raw);
 }
-function hideStatus(){$("status").classList.add("hidden");}
-function fetchText(url){
-  return fetch(url,{cache:"no-cache"}).then(function(res){
-    if(!res.ok)throw new Error("HTTP "+res.status+"（"+url+"）");
-    return res.text();
-  });
+function loadText(ch){
+  if(S.cache.has(ch.file))return Promise.resolve(S.cache.get(ch.file));
+  if(S.inflight.has(ch.file))return S.inflight.get(ch.file);
+  const p=fetchT(ch.file,{},20000).then(function(r){
+    if(!r.ok)throw new Error('HTTP '+r.status+'（'+ch.file+'）');
+    return r.text();
+  }).then(function(t){
+    t=t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+    S.cache.set(ch.file,t);
+    return t;
+  }).finally(function(){S.inflight.delete(ch.file);});
+  S.inflight.set(ch.file,p);
+  return p;
 }
-function loadChapter(i){
-  if(cache[i]!=null)return Promise.resolve(cache[i]);
-  if(inflight[i])return inflight[i];
-  var ch=book.chapters[i];
-  inflight[i]=fetchText(ch.file).then(function(t){
-    t=t.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
-    cache[i]=t;delete inflight[i];return t;
-  },function(e){delete inflight[i];throw e;});
-  return inflight[i];
+function bodyLines(text,title){
+  const ls=text.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  if(ls.length&&ls[0]===String(title).trim())ls.shift();
+  return ls;
 }
-function bookId(){return book.title;}
-function init(){
-  showStatus("正在載入章節清單…",false,false);
-  fetchText("chapters.json?t="+Date.now()).then(function(txt){
-    var data;
-    try{data=JSON.parse(txt);}catch(e){throw new Error("chapters.json 不是有效的 JSON：\n"+e.message);}
-    book=normalizeManifest(data);
-    document.title=book.title+"｜小說閱讀器";
-    $("topTitle").textContent=book.title;
-    var p=LS.get(storeKey+":"+bookId(),null);
-    var idx=0,ratio=0;
-    if(p&&typeof p.ch==="number"&&p.ch>=0&&p.ch<book.chapters.length){idx=p.ch;ratio=clamp(p.ratio||0,0,1);}
-    renderSide();
-    return openChapter(idx,{ratio:ratio,noSave:true});
-  }).then(function(){
-    hideStatus();
-    setInterval(checkNewChapters,60000);
-  }).catch(function(e){
-    var hint="";
-    if(location.protocol==="file:")hint="\n\n提示：瀏覽器不允許以 file:// 直接讀取檔案，請用本機伺服器開啟，例如在資料夾內執行：\npython -m http.server";
-    showStatus("無法載入內容：\n"+e.message+hint,true,true);
-  });
-}
-function checkNewChapters(){
-  fetchText("chapters.json?t="+Date.now()).then(function(txt){
-    var nb=normalizeManifest(JSON.parse(txt));
-    if(nb.chapters.length>book.chapters.length){
-      var added=nb.chapters.length-book.chapters.length;
-      book=nb;
-      toast("有 "+added+" 章新章節");
-      if($("side").classList.contains("show")&&sideTab==="toc")renderSide();
-      updateProgress();updateChrome();
-    }
-  }).catch(function(){});
-}
-function openChapter(i,opt){
-  opt=opt||{};
-  i=clamp(i,0,book.chapters.length-1);
-  var myTok=(openChapter.tok=(openChapter.tok||0)+1);
-  $("thin").style.width="0";
-  return loadChapter(i).then(function(text){
-    if(myTok!==openChapter.tok)return;
-    cur=i;
-    renderChapter(text,opt.hl||null);
-    var sc=$("scroller");
-    if(opt.hl){
-      var first=$("page").querySelector("mark");
-      if(first){curMarkIdx=0;first.classList.add("cur");first.scrollIntoView({block:"center"});}
-      else sc.scrollTop=0;
-    }else if(typeof opt.ratio==="number"&&opt.ratio>0){
-      setScrollRatio(opt.ratio);
-      setTimeout(function(){setScrollRatio(opt.ratio);updateProgress();},120);
-    }else if(typeof opt.offset==="number"){
-      sc.scrollTop=opt.offset;
-    }else sc.scrollTop=0;
-    readSet[i]=1;LS.set("nr.read",readSet);
-    updateProgress();
-    if(!opt.noSave)saveProgress();
-    updateChrome();
-    prefetch(i+1);
-  }).catch(function(e){
-    if(myTok!==openChapter.tok)return;
-    if(!book.chapters.length)throw e;
-    $("page").innerHTML="";
-    var box=document.createElement("div");
-    box.style.cssText="font-family:sans-serif;font-size:15px;line-height:1.7;padding:24px 0;text-align:center";
-    box.innerHTML='<p style="text-indent:0;color:#c0392b;text-align:center">無法載入「'+escHtml(book.chapters[i].title)+'」</p><p style="text-indent:0;text-align:center;color:var(--sub)">'+escHtml(e.message)+'</p>';
-    var rb=document.createElement("button");rb.className="btn";rb.textContent="重試";
-    rb.onclick=function(){openChapter(i,opt);};
-    box.appendChild(rb);$("page").appendChild(box);
-    cur=i;updateChrome();
-    if(!opt.noSave)saveProgress();
-    if(opt.noSave&&!$("status").classList.contains("hidden"))hideStatus();
-    throw Object.assign(new Error(e.message),{handled:true});
-  });
-}
-function renderChapter(text,hl){
-  var page=$("page");
-  page.innerHTML="";
-  var h=document.createElement("h1");
-  h.textContent=book.chapters[cur].title;
-  page.appendChild(h);
-  var re=null;
-  if(hl){re=new RegExp(escRe(hl),"gi");}
-  var frag=document.createDocumentFragment();
-  var lines=text.split("\n");
-  var lastBlank=true;
-  var start=0;
-  while(start<lines.length&&!lines[start].trim())start++;
-  if(start<lines.length&&lines[start].trim()===book.chapters[cur].title.trim())start++;
-  for(var k=start;k<lines.length;k++){
-    var ln=lines[k].replace(/^[\s\u3000]+|[\s\u3000]+$/g,"");
-    if(!ln){
-      if(!lastBlank){var b=document.createElement("p");b.className="blank";frag.appendChild(b);}
-      lastBlank=true;continue;
-    }
-    lastBlank=false;
-    var p=document.createElement("p");
-    if(re){appendHighlighted(p,ln,re);}else p.textContent=ln;
-    frag.appendChild(p);
-  }
-  page.appendChild(frag);
-  var nav=document.createElement("div");nav.className="endnav";
-  var pb=document.createElement("button");pb.textContent="‹ 上一章";pb.disabled=cur<=0;pb.onclick=function(){go(-1);};
-  var nb=document.createElement("button");nb.textContent="下一章 ›";nb.disabled=cur>=book.chapters.length-1;nb.onclick=function(){go(1);};
-  nav.appendChild(pb);nav.appendChild(nb);page.appendChild(nav);
-  curMarks=Array.prototype.slice.call(page.querySelectorAll("mark"));
-  curMarkIdx=curMarks.length?0:-1;
-}
-function appendHighlighted(p,line,re){
+function makeRe(kw){return new RegExp(kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');}
+function hlHtml(s,re){
+  if(!re)return esc(s);
+  let out='',last=0,m;
   re.lastIndex=0;
-  var last=0,m;
-  while((m=re.exec(line))){
-    if(m[0]==="")break;
-    if(m.index>last)p.appendChild(document.createTextNode(line.slice(last,m.index)));
-    var mk=document.createElement("mark");mk.textContent=m[0];p.appendChild(mk);
+  while((m=re.exec(s))){
+    if(!m[0]){re.lastIndex++;continue;}
+    out+=esc(s.slice(last,m.index))+'<mark class="hl">'+esc(m[0])+'</mark>';
     last=m.index+m[0].length;
   }
-  if(last<line.length)p.appendChild(document.createTextNode(line.slice(last)));
+  return out+esc(s.slice(last));
 }
-function prefetch(i){
-  if(i<0||i>=book.chapters.length||cache[i]!=null||inflight[i])return;
-  loadChapter(i).catch(function(){});
+
+/* ---------- 位置計算 ---------- */
+const bookIdx=function(){return S.orphan?S.orphanPos:S.idx;};
+const prevIdx=function(){return S.orphan?S.orphanPos-1:S.idx-1;};
+const nextIdx=function(){return S.orphan?S.orphanPos:S.idx+1;};
+function getRatio(){
+  const max=el.sc.scrollHeight-el.sc.clientHeight;
+  return max>2?clamp(el.sc.scrollTop/max,0,1):0;
+}
+function setRatio(r){
+  const max=el.sc.scrollHeight-el.sc.clientHeight;
+  el.sc.scrollTop=max>0?r*max:0;
+}
+function jumpToPath(path,o){
+  const i=S.chapters.findIndex(function(c){return c.file===path;});
+  if(i<0){toast('這個章節已不在清單中');return;}
+  openChapter(i,o);
+}
+
+/* ---------- 開啟章節 ---------- */
+async function openChapter(i,o){
+  o=o||{};
+  const ch=S.chapters[i];
+  if(!ch)return;
+  if(S.ready)saveProgress();
+  const tok=++S.tok;
+  S.ready=false;
+  S.idx=i;S.cur={path:ch.file,title:ch.title};S.orphan=false;S.retry={path:ch.file,o:o};
+  S.hits=[];S.hl=null;updateHlBar();
+  if(S.newSet.delete(ch.file))saveNew();
+  S.tocNew.delete(ch.file);
+  updateBadge();
+  updateChrome();
+  let text=S.cache.get(ch.file);
+  if(text===undefined){
+    el.art.innerHTML='<p class="state">載入中…</p>';
+    el.sc.scrollTop=0;
+    try{text=await loadText(ch);}
+    catch(e){
+      if(tok!==S.tok)return;
+      el.art.innerHTML='<div class="err"><h2>無法載入章節</h2><p>'+esc(ch.title)+'：'+esc(errMsg(e))+'</p>'+fileHint()+'<button class="btn pri" type="button" data-act="retry">重試</button></div>';
+      return;
+    }
+    if(tok!==S.tok)return;
+  }
+  const re=o.hl?makeRe(o.hl):null;
+  const ls=bodyLines(text,ch.title);
+  el.art.innerHTML='<h1 class="ct">'+hlHtml(ch.title,re)+'</h1>'+(ls.length?ls.map(function(l){return '<p>'+hlHtml(l,re)+'</p>';}).join(''):'<p class="empty">（本章沒有內容）</p>');
+  S.hits=Array.from(el.art.querySelectorAll('mark.hl'));
+  S.hl=(o.hl&&S.hits.length)?{kw:o.hl,n:0}:null;
+  if(S.hl){
+    focusHit(o.hlN==='last'?S.hits.length-1:Math.min(o.hlN||0,S.hits.length-1));
+  }else{
+    el.sc.scrollTop=0;
+    if(o.ratio)setRatio(o.ratio);
+    if(o.hl)toast('本章已找不到「'+o.hl+'」');
+  }
+  updateHlBar();
+  S.ready=true;
+  markReadMaybe();
+  updateProgressUI();
+  saveProgress();
+  if(!S.panel)el.sc.focus({preventScroll:true});
+  const q=nextIdx();
+  if(q>=0&&q<S.chapters.length){
+    setTimeout(function(){const c=S.chapters[q];if(c&&!S.cache.has(c.file))loadText(c).catch(function(){});},600);
+  }
+}
+function restoreStart(){
+  const p=store.get('progress',null);
+  let i=0,ratio=0;
+  if(p&&typeof p==='object'){
+    let j=S.chapters.findIndex(function(c){return c.file===p.path;});
+    if(j<0&&p.title)j=S.chapters.findIndex(function(c){return c.title===p.title;});
+    if(j<0&&Number.isInteger(p.idx))j=clamp(p.idx,0,S.chapters.length-1);
+    if(j>=0){i=j;ratio=+p.ratio||0;}
+  }else{
+    toast('點畫面中央可顯示／隱藏工具列，← → 方向鍵可換章',{ms:5000});
+  }
+  openChapter(i,{ratio:ratio});
 }
 function go(d){
-  var n=cur+d;
-  if(n<0){toast("已經是第一章");return;}
-  if(n>=book.chapters.length){toast("已經是最後一章");return;}
-  openChapter(n).catch(function(){});
+  if(!S.chapters.length)return;
+  const t=d<0?prevIdx():nextIdx();
+  if(t<0){toast('已是第一章');return;}
+  if(t>=S.chapters.length){toast('已是最後一章；可按「檢查更新」看看有沒有新章');return;}
+  openChapter(t);
 }
-function scrollRatio(){
-  var s=$("scroller"),max=s.scrollHeight-s.clientHeight;
-  return max>0?clamp(s.scrollTop/max,0,1):0;
-}
-function setScrollRatio(r){
-  var s=$("scroller"),max=s.scrollHeight-s.clientHeight;
-  s.scrollTop=max>0?max*r:0;
-}
-function totalPercent(){
-  var n=book.chapters.length;if(!n)return 0;
-  return clamp((cur+scrollRatio())/n,0,1);
-}
-function updateProgress(){
-  var n=book.chapters.length;if(!n)return;
-  var cr=scrollRatio(),tp=totalPercent();
-  $("thin").style.width=(tp*100).toFixed(2)+"%";
-  $("pinfo").textContent="第 "+(cur+1)+" 章／共 "+n+" 章　·　本章 "+Math.round(cr*100)+"%　·　全書 "+(tp*100).toFixed(1)+"%";
-  $("foot").textContent=book.chapters[cur].title+"　"+(tp*100).toFixed(1)+"%";
-  if(!updateProgress.dragging)$("slider").value=Math.round(tp*1000);
-  updateMarkBtn();
-}
-var saveTimer;
-function saveProgress(){
-  clearTimeout(saveTimer);
-  saveTimer=setTimeout(function(){
-    LS.set(storeKey+":"+bookId(),{ch:cur,ratio:scrollRatio(),t:Date.now()});
-  },250);
-}
-function flushSave(){
-  clearTimeout(saveTimer);
-  if(book.chapters.length)LS.set(storeKey+":"+bookId(),{ch:cur,ratio:scrollRatio(),t:Date.now()});
-}
+
+/* ---------- 介面更新 ---------- */
 function updateChrome(){
-  $("topTitle").textContent=book.chapters.length?book.chapters[cur].title:book.title;
-  $("btnPrev").disabled=cur<=0;
-  $("btnNext").disabled=cur>=book.chapters.length-1;
-  if($("side").classList.contains("show")&&sideTab==="toc")renderSide();
+  const n=S.chapters.length;
+  const bt=S.book.title||'末班車開往長生站';
+  el.tbBook.textContent=bt+(S.book.author?' · '+S.book.author:'');
+  el.tbChap.textContent=S.cur?S.cur.title:'';
+  document.title=(S.cur?S.cur.title+' - ':'')+bt;
+  el.btnPrev.disabled=!n||prevIdx()<0;
+  el.btnNext.disabled=!n||nextIdx()>=n;
+  renderFoot();
 }
-function currentSnippet(){
-  var ps=$("page").querySelectorAll("p:not(.blank)");
-  var s=$("scroller").getBoundingClientRect().top;
-  for(var i=0;i<ps.length;i++){
-    var r=ps[i].getBoundingClientRect();
-    if(r.bottom>s+40){return ps[i].textContent.slice(0,30);}
+function renderFoot(){
+  const n=S.chapters.length;
+  if(!S.cur||!n){el.foot.innerHTML='';return;}
+  const p=prevIdx(),q=nextIdx();
+  let h='';
+  if(q>=0&&q<n)h+='<button class="btn big pri" type="button" data-act="next">下一章：'+esc(S.chapters[q].title)+'</button>';
+  else h+='<p class="end">— 已讀到目前最新章節 —</p><button class="btn big" type="button" data-act="check">檢查更新</button>';
+  if(p>=0&&p<n)h+='<button class="btn big" type="button" data-act="prev">上一章：'+esc(S.chapters[p].title)+'</button>';
+  el.foot.innerHTML=h;
+}
+function updateProgressUI(){
+  const n=S.chapters.length;
+  if(!n)return;
+  const r=getRatio();
+  const pos=Math.min(bookIdx(),n-1);
+  const book=(pos+r)/n;
+  el.pChap.textContent='本章 '+Math.round(r*100)+'%';
+  el.pBook.textContent='全書 '+(book*100).toFixed(1)+'%';
+  el.pPos.textContent=(pos+1)+' / '+n+' 章';
+  el.topline.style.width=(r*100)+'%';
+  if(!S.sliding)el.slider.value=Math.round(book*10000);
+}
+function updateBadge(){
+  const n=S.newSet.size;
+  el.tocBadge.hidden=!n;
+  el.tocBadge.textContent=n>99?'99+':String(n);
+  el.btnToc.title=n?'有 '+n+' 章新章':'目錄';
+  el.btnToc.setAttribute('aria-label',el.btnToc.title);
+}
+function saveNew(){store.set('newSet',Array.from(S.newSet));}
+function updateStatus(){
+  const t=S.lastOk?fmtTime(S.lastOk)+'（'+ago(S.lastOk)+'）':'—';
+  el.lastCheck.textContent=S.checking?'檢查中…（上次成功：'+t+'）':'上次成功檢查：'+t+(S.lastFail?'　最近一次失敗，沿用舊清單':'');
+  el.btnCheck.classList.toggle('busy',S.checking);
+  el.btnCheck.title=S.checking?'檢查中…':'檢查更新（上次成功：'+t+'）';
+  el.btnCheck2.disabled=S.checking;
+}
+function markReadMaybe(){
+  if(!S.cur||!S.ready||S.read.has(S.cur.path))return;
+  const max=el.sc.scrollHeight-el.sc.clientHeight;
+  if(max<=2||getRatio()>=0.9){
+    S.read.add(S.cur.path);
+    store.set('read',Array.from(S.read));
+    if(S.panel==='toc')renderToc();
   }
-  return "";
 }
-function bmHere(){
-  var r=scrollRatio();
-  for(var i=0;i<bookmarks.length;i++){
-    var b=bookmarks[i];
-    if(b.book===bookId()&&b.ch===cur&&Math.abs(b.ratio-r)<0.04)return i;
+function toast(msg,o){
+  o=o||{};
+  const d=document.createElement('div');
+  d.className='toast';
+  const s=document.createElement('span');
+  s.textContent=msg;
+  d.appendChild(s);
+  if(o.action){
+    const b=document.createElement('button');
+    b.type='button';b.textContent=o.label||'確定';
+    b.onclick=function(){o.action();d.remove();};
+    d.appendChild(b);
   }
-  return -1;
+  d.onclick=function(e){if(e.target===d||e.target===s)d.remove();};
+  el.toasts.appendChild(d);
+  while(el.toasts.children.length>3)el.toasts.firstChild.remove();
+  setTimeout(function(){d.remove();},o.ms||3200);
 }
-function updateMarkBtn(){$("btnMark").classList.toggle("on",bmHere()>=0);}
-function toggleBookmark(){
-  var i=bmHere();
-  if(i>=0){bookmarks.splice(i,1);toast("已移除書籤");}
-  else{
-    bookmarks.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),book:bookId(),ch:cur,title:book.chapters[cur].title,ratio:scrollRatio(),snippet:currentSnippet(),t:Date.now()});
-    toast("已加入書籤");
+
+/* ---------- 進度儲存 ---------- */
+let saveT=0;
+function scheduleSave(){clearTimeout(saveT);saveT=setTimeout(saveProgress,400);}
+function saveProgress(){
+  if(!S.ready||!S.cur)return;
+  store.set('progress',{path:S.cur.path,title:S.cur.title,idx:bookIdx(),ratio:getRatio(),ts:Date.now()});
+}
+
+/* ---------- 檢查更新 ---------- */
+function applyList(data,initial){
+  const list=data.chapters;
+  const sig=list.map(function(c){return c.file+'\u0001'+c.title;}).join('\u0002');
+  const bookChanged=data.meta.title!==S.book.title||data.meta.author!==S.book.author;
+  S.book=data.meta;
+  S.loaded=true;
+  if(sig===S.sig){if(bookChanged)updateChrome();return {added:0,changed:false};}
+  const paths=new Set(list.map(function(c){return c.file;}));
+  let added=[];
+  if(S.known){
+    added=list.filter(function(c){return !S.known.has(c.file);});
+    if(list.length>1&&added.length===list.length)added=[];
   }
-  LS.set("nr.bookmarks",bookmarks);
-  updateMarkBtn();
-  if($("side").classList.contains("show")&&sideTab==="marks")renderSide();
-}
-function jumpBookmark(b){
-  closeAll();
-  openChapter(b.ch,{ratio:b.ratio}).catch(function(){});
-}
-function openSide(tab){
-  sideTab=tab||sideTab;
-  renderSide();
-  $("side").classList.add("show");$("mask").classList.add("show");
-  if(sideTab==="search"){setTimeout(function(){var i=$("qInput");if(i)i.focus();},230);}
-  if(sideTab==="toc"){setTimeout(function(){var c=$("sideBody").querySelector("li.cur");if(c)c.scrollIntoView({block:"center"});},60);}
-}
-function closeAll(){
-  $("side").classList.remove("show");$("sheet").classList.remove("show");$("mask").classList.remove("show");
-}
-function renderSide(){
-  Array.prototype.forEach.call($("sideTabs").querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-tab")===sideTab);});
-  var body=$("sideBody");
-  $("sideTitle").textContent={toc:"目錄",search:"全文搜尋",marks:"書籤"}[sideTab];
-  if(sideTab==="toc")renderToc(body);
-  else if(sideTab==="marks")renderMarks(body);
-  else renderSearch(body);
-}
-var tocDesc=false,tocFilter="";
-function renderToc(body){
-  body.innerHTML="";
-  var box=document.createElement("div");box.className="sbox";
-  var inp=document.createElement("input");inp.type="search";inp.placeholder="篩選章名或輸入章節號";inp.value=tocFilter;inp.setAttribute("aria-label","篩選章名");
-  var ob=document.createElement("button");ob.className="btn ghost";ob.textContent=tocDesc?"倒序":"正序";
-  var cb=document.createElement("button");cb.className="btn ghost";cb.textContent="目前";cb.title="跳到目前章節";
-  box.appendChild(inp);box.appendChild(ob);box.appendChild(cb);body.appendChild(box);
-  var ul=document.createElement("ul");ul.className="list";body.appendChild(ul);
-  function fill(){
-    ul.innerHTML="";
-    var f=tocFilter.trim().toLowerCase();
-    var idxs=[];
-    for(var i=0;i<book.chapters.length;i++){
-      if(!f||book.chapters[i].title.toLowerCase().indexOf(f)>=0||String(i+1)===f)idxs.push(i);
+  let lost=null;
+  if(!initial&&S.cur){
+    const oldList=S.chapters;
+    const oldPos=S.orphan?S.orphanPos:S.idx;
+    const j=paths.has(S.cur.path)?list.findIndex(function(c){return c.file===S.cur.path;}):list.findIndex(function(c){return c.title===S.cur.title;});
+    if(j>=0){
+      S.cur={path:list[j].file,title:list[j].title};S.idx=j;S.orphan=false;
+    }else{
+      let pos=0;
+      for(let k=0;k<oldPos&&k<oldList.length;k++){if(paths.has(oldList[k].file))pos++;}
+      if(!S.orphan)lost=S.cur.title;
+      S.orphan=true;S.orphanPos=Math.min(pos,list.length);
     }
-    if(tocDesc)idxs.reverse();
-    if(!idxs.length){var e=document.createElement("li");e.innerHTML='<div class="empty" style="flex:1">沒有符合的章節</div>';ul.appendChild(e);return;}
-    idxs.forEach(function(i){
-      var li=document.createElement("li");if(i===cur)li.className="cur";
-      var b=document.createElement("button");b.className="item";b.textContent=book.chapters[i].title;
-      b.onclick=function(){closeAll();openChapter(i).catch(function(){});};
-      li.appendChild(b);
-      if(readSet[i]&&i!==cur){var r=document.createElement("span");r.className="rd";r.textContent="✓";li.appendChild(r);}
-      ul.appendChild(li);
-    });
   }
-  inp.oninput=function(){tocFilter=inp.value;fill();};
-  inp.onkeydown=function(e){
-    if(e.key==="Enter"&&/^\d+$/.test(tocFilter.trim())){
-      var n=parseInt(tocFilter,10)-1;
-      if(n>=0&&n<book.chapters.length){closeAll();openChapter(n).catch(function(){});}
-    }
-    e.stopPropagation();
-  };
-  ob.onclick=function(){tocDesc=!tocDesc;ob.textContent=tocDesc?"倒序":"正序";fill();};
-  cb.onclick=function(){tocFilter="";inp.value="";fill();var c=ul.querySelector("li.cur");if(c)c.scrollIntoView({block:"center"});};
-  fill();
+  S.chapters=list;S.sig=sig;
+  S.known=paths;store.set('known',Array.from(paths));
+  added.forEach(function(c){(S.panel==='toc'?S.tocNew:S.newSet).add(c.file);});
+  Array.from(S.newSet).forEach(function(p){if(!paths.has(p))S.newSet.delete(p);});
+  saveNew();updateBadge();
+  updateChrome();updateProgressUI();
+  if(S.panel==='toc')renderToc();
+  if(lost)toast('你正在讀的「'+lost+'」已從章節清單移除，可繼續閱讀；按「下一章」會前往清單中最接近的章節。',{ms:9000});
+  if(added.length){
+    const names=added.slice(0,2).map(function(c){return '「'+c.title+'」';}).join('')+(added.length>2?'…':'');
+    toast('有 '+added.length+' 章新章：'+names,{label:'查看',action:function(){openPanel('toc');},ms:9000});
+  }
+  return {added:added.length,changed:true};
 }
-function renderMarks(body){
-  body.innerHTML="";
-  var mine=bookmarks.filter(function(b){return b.book===bookId();}).sort(function(a,b){return a.ch-b.ch||a.ratio-b.ratio;});
-  if(!mine.length){body.innerHTML='<div class="empty">還沒有書籤<br>閱讀時點右上角的書籤圖示即可加入</div>';return;}
-  var ul=document.createElement("ul");ul.className="list";
-  mine.forEach(function(b){
-    var li=document.createElement("li");
-    var it=document.createElement("button");it.className="item";
-    it.appendChild(document.createTextNode(b.title+"　"+Math.round(b.ratio*100)+"%"));
-    var sm=document.createElement("small");sm.textContent=b.snippet||"";it.appendChild(sm);
-    it.onclick=function(){jumpBookmark(b);};
-    var d=document.createElement("button");d.className="del";d.textContent="刪除";d.setAttribute("aria-label","刪除書籤");
-    d.onclick=function(){
-      bookmarks=bookmarks.filter(function(x){return x.id!==b.id;});
-      LS.set("nr.bookmarks",bookmarks);renderSide();updateMarkBtn();toast("已刪除書籤");
-    };
-    li.appendChild(it);li.appendChild(d);ul.appendChild(li);
-  });
-  body.appendChild(ul);
+async function checkUpdates(manual,soft){
+  if(!S.loaded)return;
+  if(S.checking){if(manual)toast('正在檢查更新中…');return;}
+  if(soft&&Date.now()-S.lastTry<10000)return;
+  S.checking=true;S.lastTry=Date.now();updateStatus();
+  try{
+    const data=await fetchList();
+    S.lastOk=Date.now();S.lastFail=false;
+    const r=applyList(data,false);
+    if(manual&&!r.added)toast(r.changed?'章節清單已更新（共 '+S.chapters.length+' 章）':'已是最新，共 '+S.chapters.length+' 章');
+  }catch(e){
+    S.lastFail=true;
+    if(manual)toast('檢查更新失敗：'+errMsg(e)+'（已保留目前清單）',{ms:5000});
+  }finally{
+    S.checking=false;updateStatus();
+  }
 }
-function renderSearch(body){
-  body.innerHTML="";
-  var box=document.createElement("div");box.className="sbox";
-  var inp=document.createElement("input");inp.type="search";inp.id="qInput";inp.placeholder="輸入關鍵字（搜尋章名與內文）";inp.value=searchState.q;inp.setAttribute("aria-label","搜尋關鍵字");
-  var goBtn=document.createElement("button");goBtn.className="btn";goBtn.textContent="搜尋";
-  box.appendChild(inp);box.appendChild(goBtn);body.appendChild(box);
-  var stat=document.createElement("div");stat.className="sstat";stat.id="sStat";body.appendChild(stat);
-  var ul=document.createElement("ul");ul.className="list sres";ul.id="sList";body.appendChild(ul);
-  function run(){startSearch(inp.value);}
-  goBtn.onclick=run;
-  inp.onkeydown=function(e){if(e.key==="Enter")run();e.stopPropagation();};
-  paintSearch();
-}
-function paintSearch(){
-  var stat=$("sStat"),ul=$("sList");if(!stat||!ul)return;
-  var s=searchState,n=book.chapters.length;
-  if(!s.q){stat.textContent="";ul.innerHTML='<div class="empty">輸入關鍵字後按 Enter 搜尋<br>會逐章載入並快取內文</div>';return;}
-  if(s.running){
-    stat.innerHTML="搜尋中… "+s.done+" / "+n+"　已找到 "+s.results.length+" 筆<br><progress max=\""+n+"\" value=\""+s.done+"\"></progress>";
+
+/* ---------- 面板 ---------- */
+function openPanel(name){
+  if(S.panel===name)return;
+  if(S.panel)closePanel();
+  S.panel=name;
+  el[PANELS[name]].classList.add('open');
+  el.mask.hidden=false;
+  if(name==='toc'){
+    S.tocNew=new Set(S.newSet);
+    if(S.newSet.size){S.newSet.clear();saveNew();updateBadge();}
+    renderToc();
+    const t=el.tocList.querySelector('.new')||el.tocList.querySelector('.cur');
+    if(t)t.scrollIntoView({block:'center'});
+  }else if(name==='search'){
+    renderSearch();
+    setTimeout(function(){if(S.panel==='search')el.searchInput.focus();},280);
+  }else if(name==='marks'){
+    renderMarks();
   }else{
-    stat.textContent="共 "+s.results.length+" 筆結果"+(s.results.length>=500?"（僅顯示前 500 筆）":"");
+    syncSettings();
   }
-  ul.innerHTML="";
-  if(!s.results.length&&!s.running){ul.innerHTML='<div class="empty">找不到「'+escHtml(s.q)+'」</div>';return;}
-  var frag=document.createDocumentFragment();
-  s.results.forEach(function(r){
-    var li=document.createElement("li");
-    var b=document.createElement("button");b.className="item";
-    var head=document.createElement("div");head.textContent=r.title;head.style.fontWeight="600";
-    var sm=document.createElement("small");sm.style.whiteSpace="normal";sm.style.overflow="visible";
-    var q=s.q,re=new RegExp(escRe(q),"gi");
-    appendHighlighted(sm,r.snippet,re);
-    b.appendChild(head);b.appendChild(sm);
-    b.onclick=function(){closeAll();openChapter(r.ch,{hl:q}).catch(function(){});};
-    li.appendChild(b);frag.appendChild(li);
+}
+function closePanel(){
+  if(!S.panel)return;
+  if(S.panel==='toc')S.tocNew.clear();
+  el[PANELS[S.panel]].classList.remove('open');
+  S.panel=null;
+  el.mask.hidden=true;
+  el.sc.focus({preventScroll:true});
+}
+
+/* ---------- 目錄 ---------- */
+function renderToc(){
+  const f=S.tocFilter.trim().toLowerCase();
+  const n=S.chapters.length;
+  const rows=[];
+  for(let i=0;i<n;i++){
+    const c=S.chapters[i];
+    if(f&&c.title.toLowerCase().indexOf(f)<0&&String(i+1)!==f)continue;
+    const cur=!S.orphan&&i===S.idx;
+    const isNew=S.tocNew.has(c.file);
+    const rd=S.read.has(c.file);
+    rows.push('<button class="ti'+(cur?' cur':'')+(rd?' rd':'')+(isNew?' new':'')+'" type="button" data-i="'+i+'"><i>'+(i+1)+'</i><span>'+esc(c.title)+'</span>'+(cur?'<em class="tg cu">目前</em>':'')+(isNew?'<em class="tg nw">NEW</em>':'')+(rd&&!cur?'<em class="tg">已讀</em>':'')+'</button>');
+  }
+  if(S.tocDesc)rows.reverse();
+  el.tocList.innerHTML=rows.join('')||'<p class="empty">沒有符合的章節。</p>';
+  el.tocTitle.textContent='目錄（共 '+n+' 章）';
+  el.tocSort.textContent=S.tocDesc?'↓ 倒序':'↑ 正序';
+}
+
+/* ---------- 書籤 ---------- */
+function snippetAtTop(){
+  const ps=el.art.querySelectorAll('p');
+  const y=el.sc.getBoundingClientRect().top+70;
+  for(let i=0;i<ps.length;i++){
+    if(ps[i].getBoundingClientRect().bottom>y){
+      const t=ps[i].textContent.trim();
+      return t.length>60?t.slice(0,60)+'…':t;
+    }
+  }
+  return '';
+}
+function addBookmark(){
+  if(!S.cur||!S.ready){toast('章節尚未載入');return;}
+  const r=getRatio();
+  if(S.bms.some(function(b){return b.path===S.cur.path&&Math.abs(b.ratio-r)<0.01;})){toast('此位置已有書籤');return;}
+  S.bms.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),path:S.cur.path,title:S.cur.title,ratio:r,snip:snippetAtTop(),ts:Date.now()});
+  store.set('bookmarks',S.bms);
+  renderMarks();
+  toast('已加入書籤');
+}
+function renderMarks(){
+  if(!S.bms.length){el.markList.innerHTML='<p class="empty">還沒有書籤。閱讀時按上方按鈕，即可記住目前位置。</p>';return;}
+  el.markList.innerHTML=S.bms.map(function(b){
+    const c=S.chapters.find(function(x){return x.file===b.path;});
+    const d=new Date(b.ts).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+    return '<div class="bm"><button class="bmgo" type="button" data-go="'+esc(b.id)+'"><b>'+esc(c?c.title:b.title)+(c?'':'（章節已不存在）')+'</b><small>'+Math.round(b.ratio*100)+'% · '+esc(d)+'</small><span>'+esc(b.snip||'（無摘要）')+'</span></button><button class="btn" type="button" data-del="'+esc(b.id)+'">刪除</button></div>';
+  }).join('');
+}
+
+/* ---------- 高亮導覽 ---------- */
+function updateHlBar(){
+  const h=S.hl;
+  el.hlbar.hidden=!h;
+  if(!h)return;
+  el.hlText.textContent='「'+(h.kw.length>8?h.kw.slice(0,8)+'…':h.kw)+'」 '+(h.n+1)+' / '+S.hits.length;
+}
+function focusHit(n){
+  if(!S.hits.length||!S.hl)return;
+  n=clamp(n,0,S.hits.length-1);
+  S.hits.forEach(function(m){m.classList.remove('cur');});
+  const m=S.hits[n];
+  m.classList.add('cur');
+  S.hl.n=n;
+  m.scrollIntoView({block:'center'});
+  updateHlBar();
+}
+function hlStep(d){
+  const h=S.hl;
+  if(!h)return;
+  const n=h.n+d;
+  if(n>=0&&n<S.hits.length){focusHit(n);return;}
+  const s=S.search;
+  if(s&&s.kw===h.kw){
+    const arr=Array.from(s.results.values()).sort(function(a,b){return a.order-b.order;});
+    const p=arr.findIndex(function(r){return r.path===S.cur.path;});
+    if(arr.length>1||(arr.length&&p<0)){
+      const t=p<0?arr[d>0?0:arr.length-1]:arr[(p+d+arr.length)%arr.length];
+      jumpToPath(t.path,{hl:h.kw,hlN:d>0?0:'last'});
+      return;
+    }
+  }
+  focusHit(d>0?0:S.hits.length-1);
+}
+function clearHl(){
+  S.hits.forEach(function(m){if(m.parentNode)m.replaceWith(document.createTextNode(m.textContent));});
+  S.hits=[];S.hl=null;
+  el.art.normalize();
+  updateHlBar();
+}
+
+/* ---------- 全文搜尋 ---------- */
+function searchIn(ch,text,kw){
+  const re=makeRe(kw);
+  const res={path:ch.file,title:ch.title,count:0,snips:[],order:0};
+  function scan(line,isTitle){
+    re.lastIndex=0;
+    let m;
+    while((m=re.exec(line))){
+      if(!m[0]){re.lastIndex++;continue;}
+      const n=res.count++;
+      if(res.snips.length<3){
+        const s=Math.max(0,m.index-22);
+        const e=Math.min(line.length,m.index+m[0].length+46);
+        res.snips.push({n:n,t:isTitle,html:(s>0?'…':'')+esc(line.slice(s,m.index))+'<mark>'+esc(m[0])+'</mark>'+esc(line.slice(m.index+m[0].length,e))+(e<line.length?'…':'')});
+      }
+    }
+  }
+  scan(ch.title,true);
+  bodyLines(text,ch.title).forEach(function(l){scan(l,false);});
+  return res.count?res:null;
+}
+async function runSearch(kw){
+  kw=kw.trim();
+  if(!kw){toast('請輸入關鍵字');return;}
+  if(!S.chapters.length)return;
+  const tok=++S.sTok;
+  const snap=S.chapters.slice();
+  const s={kw:kw,results:new Map(),done:0,total:snap.length,fail:0,running:true};
+  S.search=s;
+  renderSearch();
+  let next=0;
+  async function worker(){
+    while(tok===S.sTok){
+      const i=next++;
+      if(i>=snap.length)return;
+      const ch=snap[i];
+      let text=null,ok=true;
+      try{text=await loadText(ch);}catch(e){ok=false;}
+      if(tok!==S.sTok)return;
+      if(ok){
+        const r=searchIn(ch,text,kw);
+        if(r){r.order=i;s.results.set(ch.file,r);}
+      }else{s.fail++;}
+      s.done++;
+      schedSearchRender();
+    }
+  }
+  const workers=[];
+  for(let k=0;k<Math.min(4,snap.length);k++)workers.push(worker());
+  await Promise.all(workers);
+  if(tok===S.sTok){s.running=false;renderSearch();}
+}
+let sRT=0;
+function schedSearchRender(){
+  if(sRT)return;
+  sRT=setTimeout(function(){sRT=0;if(S.panel==='search')renderSearch();},200);
+}
+function renderSearch(){
+  const s=S.search;
+  if(!s){
+    el.sProg.hidden=true;
+    el.sList.innerHTML='<p class="empty">輸入關鍵字後按「搜尋」。會逐章載入並搜尋全部章節（含章名），章節內容會快取，之後的搜尋會更快。</p>';
+    return;
+  }
+  el.sProg.hidden=false;
+  el.sBar.style.width=(s.total?Math.round(s.done/s.total*100):100)+'%';
+  el.sText.textContent=(s.running?'搜尋中 ':'完成 ')+s.done+' / '+s.total+' 章'+(s.fail?'，'+s.fail+' 章載入失敗':'');
+  el.sStop.hidden=!s.running;
+  const arr=Array.from(s.results.values()).sort(function(a,b){return a.order-b.order;});
+  const total=arr.reduce(function(a,r){return a+r.count;},0);
+  let html='<div class="sum">「'+esc(s.kw)+'」共 '+total+' 處，分布於 '+arr.length+' 章</div>';
+  if(!arr.length&&!s.running)html+='<p class="empty">找不到符合的內容。</p>';
+  arr.slice(0,300).forEach(function(r){
+    html+='<div class="res"><button class="rh" type="button" data-path="'+esc(r.path)+'" data-n="0"><b>'+esc(r.title)+'</b><span>'+r.count+' 處</span></button>';
+    r.snips.forEach(function(sn){
+      html+='<button class="snip" type="button" data-path="'+esc(r.path)+'" data-n="'+sn.n+'">'+(sn.t?'【章名】':'')+sn.html+'</button>';
+    });
+    if(r.count>r.snips.length)html+='<div class="hint">…還有 '+(r.count-r.snips.length)+' 處，跳到該章後可用「上一個／下一個」逐一查看</div>';
+    html+='</div>';
   });
-  ul.appendChild(frag);
+  if(arr.length>300)html+='<p class="empty">僅顯示前 300 章的結果，請縮小關鍵字範圍。</p>';
+  const st=el.sList.scrollTop;
+  el.sList.innerHTML=html;
+  el.sList.scrollTop=st;
 }
-function makeSnippet(text,idx,len){
-  var a=Math.max(0,idx-18),b=Math.min(text.length,idx+len+36);
-  return (a>0?"…":"")+text.slice(a,b).replace(/\s+/g," ")+(b<text.length?"…":"");
+
+/* ---------- 設定 ---------- */
+function clampPrefs(){
+  const p=S.prefs;
+  p.size=clamp(+p.size||DEF.size,14,36);
+  p.lh=clamp(+p.lh||DEF.lh,1.4,2.6);
+  p.width=clamp(+p.width||DEF.width,480,1100);
+  if(!THEMES[p.theme])p.theme=DEF.theme;
+  if(!FONTS[p.font])p.font=DEF.font;
 }
-function startSearch(q){
-  q=q.trim();
-  var s=searchState;s.token++;var tok=s.token;
-  s.q=q;s.results=[];s.done=0;
-  if(!q){s.running=false;paintSearch();return;}
-  s.running=true;paintSearch();
-  var n=book.chapters.length,i=0,MAX=500,lower=q.toLowerCase();
-  function scan(idx,text){
-    var title=book.chapters[idx].title;
-    if(title.toLowerCase().indexOf(lower)>=0)s.results.push({ch:idx,title:title,snippet:"（章名符合）"+title});
-    var lt=text.toLowerCase(),pos=0,cnt=0;
-    while(cnt<5&&s.results.length<MAX){
-      var f=lt.indexOf(lower,pos);if(f<0)break;
-      s.results.push({ch:idx,title:title,snippet:makeSnippet(text,f,q.length)});
-      pos=f+Math.max(1,q.length);cnt++;
-    }
-  }
-  var active=0,LIMIT=3,failed=0;
-  function pump(){
-    if(tok!==s.token)return;
-    while(active<LIMIT&&i<n&&s.results.length<MAX){
-      (function(idx){
-        active++;
-        loadChapter(idx).then(function(t){if(tok===s.token)scan(idx,t);},function(){failed++;}).then(function(){
-          active--;if(tok!==s.token)return;
-          s.done++;
-          if(s.done%3===0||s.done===n)paintSearch();
-          pump();
-        });
-      })(i++);
-    }
-    if(active===0&&(i>=n||s.results.length>=MAX)){
-      s.running=false;paintSearch();
-      if(failed)toast("有 "+failed+" 章載入失敗，結果可能不完整");
-    }
-  }
-  pump();
+function applyPrefs(keep){
+  const p=S.prefs;
+  const r=(keep&&S.ready)?getRatio():null;
+  const rs=document.documentElement;
+  rs.dataset.theme=p.theme;
+  rs.style.setProperty('--fs',p.size+'px');
+  rs.style.setProperty('--lh',String(p.lh));
+  rs.style.setProperty('--w',p.width+'px');
+  rs.style.setProperty('--font',FONTS[p.font]);
+  const meta=document.querySelector('meta[name=theme-color]');
+  if(meta)meta.setAttribute('content',THEMES[p.theme].bg);
+  if(r!==null)setRatio(r);
 }
-function stepMark(d){
-  if(!curMarks.length)return;
-  curMarks.forEach(function(m){m.classList.remove("cur");});
-  curMarkIdx=(curMarkIdx+d+curMarks.length)%curMarks.length;
-  var m=curMarks[curMarkIdx];m.classList.add("cur");m.scrollIntoView({block:"center"});
+function savePrefs(){store.set('prefs',S.prefs);}
+function syncSettings(){
+  const p=S.prefs;
+  el.inSize.value=p.size;el.vSize.textContent=p.size+'px';
+  el.inLh.value=p.lh;el.vLh.textContent=Number(p.lh).toFixed(1);
+  el.inW.value=p.width;el.vW.textContent=p.width+'px';
+  el.inFont.value=p.font;
+  Array.prototype.forEach.call(el.themes.children,function(b){b.classList.toggle('on',b.dataset.th===p.theme);});
 }
-function openSheet(){$("sheet").classList.add("show");$("mask").classList.add("show");}
-function toggleUI(force){
-  var off=typeof force==="boolean"?!force:!document.body.classList.contains("ui-off");
-  document.body.classList.toggle("ui-off",off);
+function buildThemes(){
+  el.themes.innerHTML=Object.keys(THEMES).map(function(k){
+    const t=THEMES[k];
+    return '<button class="th" type="button" data-th="'+k+'" style="background:'+t.bg+';color:'+t.fg+'">'+esc(t.n)+'</button>';
+  }).join('');
 }
-function toggleFull(){
-  var d=document;
-  if(!d.fullscreenElement){(d.documentElement.requestFullscreen||function(){return Promise.reject();}).call(d.documentElement).catch(function(){toast("此瀏覽器不支援全螢幕");});}
-  else d.exitFullscreen();
-}
+
+/* ---------- 事件 ---------- */
 function bind(){
-  $("btnRetry").onclick=init;
-  $("btnBack").onclick=function(){openSide("toc");};
-  $("btnMark").onclick=toggleBookmark;
-  $("btnFull").onclick=toggleFull;
-  $("btnPrev").onclick=function(){go(-1);};
-  $("btnNext").onclick=function(){go(1);};
-  $("tToc").onclick=function(){openSide("toc");};
-  $("tSearch").onclick=function(){openSide("search");};
-  $("tMarks").onclick=function(){openSide("marks");};
-  $("tAa").onclick=openSheet;
-  $("sideClose").onclick=closeAll;
-  $("sheetClose").onclick=closeAll;
-  $("mask").onclick=closeAll;
-  Array.prototype.forEach.call($("sideTabs").querySelectorAll("button"),function(b){
-    b.onclick=function(){sideTab=b.getAttribute("data-tab");renderSide();if(sideTab==="search"){var i=$("qInput");if(i)i.focus();}};
+  el.btnToc.onclick=function(){openPanel('toc');};
+  el.btnSearch.onclick=function(){openPanel('search');};
+  el.btnMarks.onclick=function(){openPanel('marks');};
+  el.btnSet.onclick=function(){openPanel('set');};
+  el.btnCheck.onclick=function(){checkUpdates(true);};
+  el.btnCheck2.onclick=function(){checkUpdates(true);};
+  el.mask.onclick=closePanel;
+  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-close]'))closePanel();});
+  el.btnPrev.onclick=function(){go(-1);};
+  el.btnNext.onclick=function(){go(1);};
+
+  el.tocFilter.addEventListener('input',function(){S.tocFilter=el.tocFilter.value;renderToc();});
+  el.tocSort.onclick=function(){S.tocDesc=!S.tocDesc;renderToc();};
+  el.tocCur.onclick=function(){
+    S.tocFilter='';el.tocFilter.value='';renderToc();
+    const t=el.tocList.querySelector('.cur');
+    if(t)t.scrollIntoView({block:'center'});else toast('目前章節不在清單中');
+  };
+  el.tocList.addEventListener('click',function(e){
+    const b=e.target.closest('[data-i]');
+    if(!b)return;
+    const i=+b.dataset.i;
+    closePanel();
+    openChapter(i);
   });
-  var sl=$("slider");
-  sl.addEventListener("input",function(){
-    updateProgress.dragging=true;
-    var v=sl.value/1000*book.chapters.length;
-    var ci=clamp(Math.floor(v),0,book.chapters.length-1);
-    $("pinfo").textContent="跳至：第 "+(ci+1)+" 章　"+book.chapters[ci].title;
+
+  el.searchForm.addEventListener('submit',function(e){e.preventDefault();runSearch(el.searchInput.value);});
+  el.sStop.onclick=function(){
+    S.sTok++;
+    if(S.search)S.search.running=false;
+    renderSearch();
+  };
+  el.sList.addEventListener('click',function(e){
+    const b=e.target.closest('[data-path]');
+    if(!b||!S.search)return;
+    const kw=S.search.kw;
+    closePanel();
+    jumpToPath(b.dataset.path,{hl:kw,hlN:+b.dataset.n||0});
   });
-  sl.addEventListener("change",function(){
-    var v=sl.value/1000*book.chapters.length;
-    var ci=clamp(Math.floor(v),0,book.chapters.length-1);
-    var ratio=clamp(v-ci,0,1);
-    updateProgress.dragging=false;
-    if(ci===cur){setScrollRatio(ratio);updateProgress();saveProgress();}
-    else openChapter(ci,{ratio:ratio}).catch(function(){});
-  });
-  $("fsRange").oninput=function(){setSetting("fs",parseInt(this.value,10),true);};
-  $("fsMinus").onclick=function(){setSetting("fs",clamp(settings.fs-1,14,32),true);};
-  $("fsPlus").onclick=function(){setSetting("fs",clamp(settings.fs+1,14,32),true);};
-  $("lhRange").oninput=function(){setSetting("lh",parseFloat(this.value),true);};
-  $("segFont").onclick=function(e){var v=e.target.getAttribute&&e.target.getAttribute("data-v");if(v)setSetting("font",v,true);};
-  $("segWidth").onclick=function(e){var v=e.target.getAttribute&&e.target.getAttribute("data-v");if(v)setSetting("width",parseInt(v,10),true);};
-  $("segTheme").onclick=function(e){var v=e.target.getAttribute&&e.target.getAttribute("data-v");if(v)setSetting("theme",v,false);};
-  $("btnReset").onclick=function(){settings=Object.assign({},DEFAULTS);saveSettings();applySettings();toast("已還原預設");};
-  var raf=0;
-  $("scroller").addEventListener("scroll",function(){
-    if(raf)return;
-    raf=requestAnimationFrame(function(){raf=0;updateProgress();saveProgress();});
-  },{passive:true});
-  var downX=0,downY=0,downT=0;
-  var sc=$("scroller");
-  sc.addEventListener("pointerdown",function(e){downX=e.clientX;downY=e.clientY;downT=Date.now();});
-  sc.addEventListener("pointerup",function(e){
-    if(e.target.closest("button"))return;
-    var moved=Math.abs(e.clientX-downX)+Math.abs(e.clientY-downY);
-    if(moved>8||Date.now()-downT>500)return;
-    var sel=window.getSelection&&String(window.getSelection());
-    if(sel)return;
-    if($("side").classList.contains("show")||$("sheet").classList.contains("show"))return;
-    var w=window.innerWidth,x=e.clientX;
-    if(x>w*0.25&&x<w*0.75)toggleUI();
-    else if(!document.body.classList.contains("ui-off"))toggleUI(false);
-    else{
-      var h=sc.clientHeight*0.9;
-      sc.scrollBy({top:x<w*0.25?-h:h,behavior:"smooth"});
+
+  el.markAdd.onclick=addBookmark;
+  el.markList.addEventListener('click',function(e){
+    const del=e.target.closest('[data-del]');
+    if(del){
+      S.bms=S.bms.filter(function(b){return b.id!==del.dataset.del;});
+      store.set('bookmarks',S.bms);renderMarks();toast('已刪除書籤');
+      return;
+    }
+    const go1=e.target.closest('[data-go]');
+    if(go1){
+      const b=S.bms.find(function(x){return x.id===go1.dataset.go;});
+      if(!b)return;
+      const i=S.chapters.findIndex(function(c){return c.file===b.path;});
+      if(i<0){toast('這個書籤的章節已不在清單中');return;}
+      closePanel();
+      openChapter(i,{ratio:b.ratio});
     }
   });
-  var mvT;
-  document.addEventListener("mousemove",function(){
-    if(window.innerWidth<1024)return;
-    clearTimeout(mvT);
-    if(!document.body.classList.contains("ui-off"))mvT=setTimeout(function(){
-      if(!$("side").classList.contains("show")&&!$("sheet").classList.contains("show"))toggleUI(false);
-    },3000);
+
+  el.hlPrev.onclick=function(){hlStep(-1);};
+  el.hlNext.onclick=function(){hlStep(1);};
+  el.hlClose.onclick=clearHl;
+
+  el.themes.addEventListener('click',function(e){
+    const b=e.target.closest('[data-th]');
+    if(!b)return;
+    S.prefs.theme=b.dataset.th;savePrefs();applyPrefs(true);syncSettings();
   });
-  document.addEventListener("keydown",function(e){
-    var tag=(e.target.tagName||"").toLowerCase();
-    if(tag==="input"||tag==="textarea"||tag==="select"){if(e.key==="Escape")e.target.blur();return;}
-    if(e.ctrlKey||e.metaKey||e.altKey)return;
-    var k=e.key;
-    if(k==="Escape"){closeAll();return;}
-    if(!book.chapters.length)return;
-    if(k==="ArrowLeft"){go(-1);e.preventDefault();}
-    else if(k==="ArrowRight"){go(1);e.preventDefault();}
-    else if(k==="PageDown"||k===" "){
-      var h=sc.clientHeight*0.9;
-      sc.scrollBy({top:e.shiftKey?-h:h,behavior:"smooth"});e.preventDefault();
-    }else if(k==="PageUp"){sc.scrollBy({top:-sc.clientHeight*0.9,behavior:"smooth"});e.preventDefault();}
-    else if(k==="t"||k==="T"){openSide("toc");e.preventDefault();}
-    else if(k==="/"){openSide("search");e.preventDefault();}
-    else if(k==="b"||k==="B"){toggleBookmark();e.preventDefault();}
-    else if(k==="f"||k==="F"){toggleFull();e.preventDefault();}
-    else if(k==="m"||k==="M"){toggleUI();e.preventDefault();}
-    else if(k==="n"||k==="N"){stepMark(1);}
-    else if(k==="p"||k==="P"){stepMark(-1);}
-    else if(k==="+"||k==="="){setSetting("fs",clamp(settings.fs+1,14,32),true);}
-    else if(k==="-"){setSetting("fs",clamp(settings.fs-1,14,32),true);}
+  el.inSize.addEventListener('input',function(){S.prefs.size=+el.inSize.value;savePrefs();applyPrefs(true);syncSettings();});
+  el.inLh.addEventListener('input',function(){S.prefs.lh=+el.inLh.value;savePrefs();applyPrefs(true);syncSettings();});
+  el.inW.addEventListener('input',function(){S.prefs.width=+el.inW.value;savePrefs();applyPrefs(true);syncSettings();});
+  el.inFont.addEventListener('change',function(){S.prefs.font=el.inFont.value;savePrefs();applyPrefs(true);syncSettings();});
+  el.setReset.onclick=function(){S.prefs=Object.assign({},DEF);savePrefs();applyPrefs(true);syncSettings();toast('已恢復預設設定');};
+
+  function sliderTarget(){
+    const n=S.chapters.length;
+    const p=el.slider.value/10000*n;
+    const i=Math.min(n-1,Math.floor(p));
+    return {i:i,r:clamp(p-i,0,1)};
+  }
+  el.slider.addEventListener('input',function(){
+    if(!S.chapters.length)return;
+    S.sliding=true;
+    const t=sliderTarget();
+    if(!S.orphan&&t.i===S.idx&&S.ready)setRatio(t.r);
+    else el.pPos.textContent='→ 第 '+(t.i+1)+' 章 '+S.chapters[t.i].title;
   });
-  window.addEventListener("pagehide",flushSave);
-  document.addEventListener("visibilitychange",function(){if(document.hidden)flushSave();else if(book.chapters.length)checkNewChapters();});
-  window.addEventListener("resize",function(){updateProgress();});
+  el.slider.addEventListener('change',function(){
+    S.sliding=false;
+    if(!S.chapters.length)return;
+    const t=sliderTarget();
+    if(!S.orphan&&t.i===S.idx&&S.ready){setRatio(t.r);updateProgressUI();}
+    else openChapter(t.i,{ratio:t.r});
+  });
+
+  el.sc.addEventListener('scroll',function(){
+    if(!S.ready)return;
+    updateProgressUI();
+    markReadMaybe();
+    scheduleSave();
+  },{passive:true});
+  el.sc.addEventListener('click',function(e){
+    if(e.target.closest('button,a,input,select,textarea'))return;
+    const sel=window.getSelection();
+    if(sel&&String(sel).length)return;
+    const x=e.clientX/window.innerWidth;
+    if(x>0.25&&x<0.75)document.body.classList.toggle('hide-bars');
+  });
+  el.page.addEventListener('click',function(e){
+    const b=e.target.closest('[data-act]');
+    if(!b)return;
+    const a=b.dataset.act;
+    if(a==='next')go(1);
+    else if(a==='prev')go(-1);
+    else if(a==='check')checkUpdates(true);
+    else if(a==='retry'&&S.retry)jumpToPath(S.retry.path,S.retry.o);
+    else if(a==='reboot')boot();
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){if(S.panel){closePanel();e.preventDefault();}return;}
+    if(S.panel||e.ctrlKey||e.metaKey||e.altKey)return;
+    const t=e.target;
+    if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+    if(e.key==='ArrowLeft'){go(-1);e.preventDefault();}
+    else if(e.key==='ArrowRight'){go(1);e.preventDefault();}
+  });
+
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible')checkUpdates(false,true);
+    else saveProgress();
+  });
+  window.addEventListener('focus',function(){checkUpdates(false,true);});
+  window.addEventListener('online',function(){checkUpdates(false,true);});
+  window.addEventListener('pagehide',saveProgress);
+  window.addEventListener('beforeunload',saveProgress);
 }
-applySettings();
-bind();
+
+/* ---------- 啟動 ---------- */
+async function boot(){
+  el.art.innerHTML='<p class="state">載入章節清單中…</p>';
+  el.foot.innerHTML='';
+  try{
+    const data=await fetchList();
+    S.lastOk=Date.now();S.lastFail=false;
+    applyList(data,true);
+    updateStatus();
+    restoreStart();
+  }catch(e){
+    S.loaded=false;
+    document.body.classList.remove('hide-bars');
+    el.art.innerHTML='<div class="err"><h2>無法載入章節清單</h2><p>'+esc(errMsg(e))+'</p>'+fileHint()+'<p>請確認 <code>chapters.json</code> 與本頁在同一個資料夾，且章節檔案路徑正確。</p><button class="btn pri" type="button" data-act="reboot">重試</button></div>';
+  }
+}
+function init(){
+  S.prefs=Object.assign({},DEF,store.get('prefs',{}));
+  clampPrefs();
+  const k=store.get('known',null);
+  S.known=Array.isArray(k)?new Set(k):null;
+  const nw=store.get('newSet',[]);
+  S.newSet=new Set(Array.isArray(nw)?nw:[]);
+  const rd=store.get('read',[]);
+  S.read=new Set(Array.isArray(rd)?rd:[]);
+  const bm=store.get('bookmarks',[]);
+  S.bms=Array.isArray(bm)?bm:[];
+  buildThemes();
+  syncSettings();
+  applyPrefs(false);
+  bind();
+  renderSearch();
+  updateBadge();
+  updateStatus();
+  if(location.protocol==='file:'){
+    toast('你正以 file:// 開啟：瀏覽器會封鎖讀取章節，請改用本機伺服器（例如 python3 -m http.server 8000）。',{ms:10000});
+  }
+  boot();
+  setInterval(function(){checkUpdates(false);},60*1000);
+  setInterval(updateStatus,30000);
+}
 init();
 })();
 </script>
