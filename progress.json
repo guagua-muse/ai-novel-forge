@@ -2,10 +2,10 @@
   "title": "末班車開往長生站",
   "model": "freepi/deepseek-v4.1-flash",
   "target_chars": 1000000,
-  "total_chars": 124708,
-  "percent": 12.471,
-  "chapters_done": 23,
+  "total_chars": 129879,
+  "percent": 12.988,
+  "chapters_done": 24,
   "status": "running",
   "last_error": "",
-  "updated_at": "2026-12-13T16:09:04+08:00"
+  "updated_at": "2026-12-13T16:12:14+08:00"
 }
