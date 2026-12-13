@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-novel-forge 小說閱讀器</title>
+<meta name="description" content="AI 模型持續生成長篇小說，目標百萬字起，產出即提交。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#b5502f;--font:20px;--line:2}
+body[data-theme=paper]{--bg:#faf7f0;--panel:#fffdf7;--text:#2b2620;--muted:#8a7f70;--border:#e5dcc9}
+body[data-theme=rice]{--bg:#f3e9cf;--panel:#fbf3dc;--text:#3a3222;--muted:#93835f;--border:#e0d0a4}
+body[data-theme=green]{--bg:#e2efe0;--panel:#eef6ec;--text:#26332a;--muted:#6f8574;--border:#c4dcc6}
+body[data-theme=dark]{--bg:#2e2e33;--panel:#38383f;--text:#e3e0d8;--muted:#a49f92;--border:#4a4a52}
+body[data-theme=black]{--bg:#000;--panel:#111;--text:#bdb8ad;--muted:#777268;--border:#2a2a2a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Serif TC","Songti TC",serif;transition:background .3s,color .3s}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:30}
+#top,#bottom{position:fixed;left:0;right:0;background:var(--panel);z-index:20;display:flex;align-items:center;gap:8px;padding:10px 16px;transition:transform .3s,opacity .3s;opacity:0;pointer-events:none}
+#top{top:0;border-bottom:1px solid var(--border);transform:translateY(-100%)}
+#bottom{bottom:0;border-top:1px solid var(--border);transform:translateY(100%);justify-content:space-between}
+body.show #top,body.show #bottom{opacity:1;pointer-events:auto;transform:none}
+#top .brand{font-weight:900;letter-spacing:.08em}#top .chap{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{background:transparent;color:var(--text);border:1px solid var(--border);border-radius:999px;padding:7px 14px;cursor:pointer;font-family:inherit}
+button:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.35}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:min(340px,88vw);background:var(--panel);border-right:1px solid var(--border);z-index:25;padding:20px;overflow:auto;transform:translateX(-105%);transition:transform .3s}
+body.drawer #drawer{transform:none}
+#drawer h2{font-size:16px;margin:22px 0 10px;color:var(--accent);letter-spacing:.15em}
+#drawer h2:first-child{margin-top:0}
+#stats{color:var(--muted);font-size:13px;line-height:1.9}
+.meter{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:6px 0}
+.meter i{display:block;height:100%;background:var(--accent);width:0}
+input[type=search]{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:9px 16px;font-family:inherit}
+#list,#bookmarks{list-style:none;margin:0;padding:0}
+#list button,#bookmarks button{width:100%;text-align:left;border-color:transparent;border-radius:10px}
+#list button.active{border-color:var(--accent);color:var(--accent)}#list .done{color:var(--muted)}
+.empty{color:var(--muted);font-size:13px}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);padding:0;position:relative}
+.swatch.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.swatch span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.themeRow{padding-bottom:24px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+article{max-width:760px;margin:0 auto;padding:64px clamp(22px,6vw,48px) 120px;min-height:100vh}
+.kicker{color:var(--accent);letter-spacing:.4em;font-size:12px;text-align:center}
+article h1{text-align:center;font-size:30px;line-height:1.5;margin:14px 0 8px;font-weight:900}
+#meta{text-align:center;color:var(--muted);font-size:13px;margin-bottom:44px}
+#meta:after{content:"";display:block;width:56px;height:2px;background:var(--accent);margin:22px auto 0}
+#content{font-size:var(--font);line-height:var(--line);letter-spacing:.03em;text-align:justify}
+#content p{text-indent:2em;margin:0 0 1.1em}
+#content mark{background:var(--accent);color:#fff}
+.end{text-align:center;color:var(--muted);letter-spacing:.5em;margin:56px 0 8px}
+#hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:12px;letter-spacing:.2em;z-index:10;pointer-events:none}
+body.show #hint{display:none}
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid var(--accent);color:var(--text);border-radius:999px;padding:10px 20px;display:none;z-index:40}
+#pct{color:var(--accent);font-size:13px;min-width:52px;text-align:center}
+</style>
+</head>
+<body data-theme="paper">
+<div id="bar"></div>
+<header id="top">
+  <button id="menuBtn">☰ 目錄</button>
+  <div style="min-width:0"><div class="brand">ai-novel-forge</div><div class="chap" id="topChap"></div></div>
+  <span style="flex:1"></span>
+  <button id="bookmarkBtn">🔖 書籤</button><button id="resume">繼續閱讀</button>
+</header>
+<aside id="drawer">
+  <h2>進度統計</h2><div id="stats">載入中…</div>
+  <h2>主題</h2><div class="swatches themeRow" id="themes"></div>
+  <h2>字體與行距</h2>
+  <div class="row"><button id="smaller">A-</button><button id="bigger">A+</button><button id="lineDown">行距-</button><button id="lineUp">行距+</button></div>
+  <h2>搜尋章節</h2><input type="search" id="search" placeholder="搜尋標題或內文關鍵字…">
+  <h2>章節列表</h2><ul id="list"></ul>
+  <h2>我的書籤</h2><ul id="bookmarks"></ul>
+</aside>
+<article id="reader">
+  <div class="kicker">AI NOVEL FORGE</div>
+  <h1 id="title">載入中…</h1><div id="meta"></div><div id="content"></div>
+  <div class="end">· 本章完 ·</div>
+</article>
+<footer id="bottom">
+  <button id="prev">← 上一章</button><div id="pct">0%</div><button id="next">下一章 →</button>
+</footer>
+<div id="hint">點中央喚出控制 · 點左右翻頁</div>
+<div id="toast"></div>
+<script>
+const fallback=[
+ {title:"序章：鍛造爐點火",content:"這裡是 ai-novel-forge 的小說閱讀器。AI 模型將持續生成長篇小說，目標百萬字起，產出即提交。\n\n新章節產出後，只要在儲存庫根目錄加入 chapters.json，本閱讀器就會自動載入，並每 60 秒檢查是否有新章節。"},
+ {title:"第一章：等待產出",content:"故事即將開始。點畫面中央可以喚出控制列，點左右兩側可以翻頁。主題、字體、行距、書籤與閱讀進度都會保存在你的瀏覽器中。"}
+];
+const THEMES=[{id:"paper",name:"紙白",bg:"#faf7f0"},{id:"rice",name:"米黃",bg:"#f3e9cf"},{id:"green",name:"淺綠",bg:"#e2efe0"},{id:"dark",name:"深灰",bg:"#2e2e33"},{id:"black",name:"純黑",bg:"#000"}];
+let chapters=fallback,current=0,query="",cache={};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let read=store.get("novel-read",[]),marks=store.get("novel-bookmarks",[]),font=store.get("novel-font",20),line=store.get("novel-line",2),theme=store.get("novel-theme","paper");
+function applyPrefs(){document.documentElement.style.setProperty("--font",font+"px");document.documentElement.style.setProperty("--line",line);document.body.dataset.theme=theme;document.querySelectorAll(".swatch").forEach(s=>s.classList.toggle("active",s.dataset.theme===theme));}
+function esc(s){return s.replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",4000);}
+async function loadChapter(c){if(c.content)return c.content;if(cache[c.file])return cache[c.file];if(c.file){const r=await fetch(c.file);if(r.ok){cache[c.file]=await r.text();return cache[c.file];}}return "（本章內容載入失敗）";}
+function stats(){const total=chapters.reduce((s,c)=>s+(c.words||0),0);const pct=chapters.length?Math.round(read.length/chapters.length*100):0;
+ $("stats").innerHTML=`已讀 ${read.length} / ${chapters.length} 章（${pct}%）<div class="meter"><i style="width:${pct}%"></i></div>書籤 ${marks.length} 個<br>已載入總字數約 ${total.toLocaleString()} 字 / 目標 1,000,000 字（${(total/10000).toFixed(2)}%）<br>目前：第 ${current+1} 章`;}
+function renderList(){
+ const q=query.trim().toLowerCase();
+ const items=chapters.map((c,i)=>({c,i})).filter(({c})=>!q||c.title.toLowerCase().includes(q)||(c.content||"").toLowerCase().includes(q));
+ $("list").innerHTML=items.length?items.map(({c,i})=>`<li><button data-i="${i}" class="${i===current?"active":""} ${read.includes(i)?"done":""}">${read.includes(i)?"✓ ":""}${marks.includes(i)?"🔖 ":""}${esc(c.title)}</button></li>`).join(""):"<li class=\"empty\">找不到符合的章節</li>";
+ document.querySelectorAll("#list button").forEach(b=>b.onclick=()=>{open(+b.dataset.i);document.body.classList.remove("drawer");});
+ $("bookmarks").innerHTML=marks.length?marks.slice().sort((a,b)=>a-b).map(i=>`<li><button data-i="${i}">🔖 ${esc(chapters[i]?chapters[i].title:"第"+(i+1)+"章")}</button></li>`).join(""):"<li class=\"empty\">尚無書籤</li>";
+ document.querySelectorAll("#bookmarks button").forEach(b=>b.onclick=()=>{open(+b.dataset.i);document.body.classList.remove("drawer");});
+ stats();}
+async function open(i,restoreScroll){
+ current=Math.max(0,Math.min(i,chapters.length-1));const c=chapters[current];
+ $("title").textContent=c.title;$("topChap").textContent=c.title;
+ const text=await loadChapter(c);c.words=text.replace(/\s/g,"").length;
+ let paras=text.split(/\n\s*\n/).map(p=>p.replace(/^#+\s*/gm,"").trim()).filter(Boolean);
+ $("content").innerHTML=paras.map(p=>{let h=esc(p).replace(/\n/g,"<br>");if(query.trim()){const q=esc(query.trim());h=h.split(q).join("<mark>"+q+"</mark>");}return `<p>${h}</p>`;}).join("");
+ $("meta").textContent=`第 ${current+1} / ${chapters.length} 章 · 約 ${c.words.toLocaleString()} 字`;
+ $("prev").disabled=current===0;$("next").disabled=current===chapters.length-1;
+ $("bookmarkBtn").textContent=marks.includes(current)?"🔖 已加書籤":"🔖 書籤";
+ if(!read.includes(current)){read.push(current);store.set("novel-read",read);}
+ store.set("novel-current",current);renderList();
+ window.scrollTo(0,restoreScroll?store.get("novel-scroll",0):0);updateBar();}
+function updateBar(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight;const pct=max>0?Math.round(h.scrollTop/max*100):100;$("bar").style.width=pct+"%";$("pct").textContent=pct+"%";store.set("novel-scroll",h.scrollTop);}
+addEventListener("scroll",updateBar,{passive:true});
+$("reader").addEventListener("click",e=>{
+ if(getSelection().toString())return;
+ const x=e.clientX/innerWidth;
+ if(x<0.3)scrollBy({top:-innerHeight*0.9,behavior:"smooth"});
+ else if(x>0.7)scrollBy({top:innerHeight*0.9,behavior:"smooth"});
+ else document.body.classList.toggle("show");});
+$("menuBtn").onclick=()=>document.body.classList.toggle("drawer");
+$("search").addEventListener("input",e=>{query=e.target.value;renderList();});
+$("prev").onclick=()=>open(current-1);$("next").onclick=()=>open(current+1);
+$("resume").onclick=()=>open(store.get("novel-current",0),true);
+$("bigger").onclick=()=>{font=Math.min(30,font+1);store.set("novel-font",font);applyPrefs();};
+$("smaller").onclick=()=>{font=Math.max(15,font-1);store.set("novel-font",font);applyPrefs();};
+$("lineUp").onclick=()=>{line=Math.min(2.8,+(line+0.1).toFixed(2));store.set("novel-line",line);applyPrefs();};
+$("lineDown").onclick=()=>{line=Math.max(1.5,+(line-0.1).toFixed(2));store.set("novel-line",line);applyPrefs();};
+$("bookmarkBtn").onclick=()=>{if(marks.includes(current)){marks=marks.filter(i=>i!==current);toast("已移除書籤");}else{marks.push(current);toast("已加入書籤");}store.set("novel-bookmarks",marks);open(current,true);};
+$("themes").innerHTML=THEMES.map(t=>`<button class="swatch" data-theme="${t.id}" style="background:${t.bg}" title="${t.name}"><span>${t.name}</span></button>`).join("");
+document.querySelectorAll(".swatch").forEach(s=>s.onclick=()=>{theme=s.dataset.theme;store.set("novel-theme",theme);applyPrefs();});
+async function fetchChapters(){try{const r=await fetch("chapters.json?t="+Date.now());if(r.ok){const data=await r.json();if(Array.isArray(data)&&data.length)return data;}}catch(e){}return null;}
+(async()=>{applyPrefs();const data=await fetchChapters();if(data)chapters=data;await open(store.get("novel-current",0),true);
+ setInterval(async()=>{const fresh=await fetchChapters();if(fresh&&fresh.length>chapters.length){const added=fresh.length-chapters.length;chapters=fresh;renderList();toast("📚 有 "+added+" 章新內容已自動載入");}},60000);})();
+</script>
+</body>
+</html>
