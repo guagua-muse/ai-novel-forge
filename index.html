@@ -149,7 +149,7 @@ body.hide-bars #hlbar{bottom:18px}
 
 <aside class="panel" id="panel-toc">
   <div class="phead"><h2 id="tocTitle">目錄</h2><button class="btn" type="button" data-close>關閉</button></div>
-  <div class="pstat"><span id="lastCheck"></span><button class="btn pri" id="btnCheck2" type="button">檢查更新</button></div>
+  <div class="pstat"><span id="goalStat">目標 1000 萬字</span><span id="lastCheck"></span><button class="btn pri" id="btnCheck2" type="button">檢查更新</button></div>
   <div class="ptool">
     <input type="search" id="tocFilter" placeholder="篩選章名或章號…" autocomplete="off">
     <button class="btn" id="tocSort" type="button">↑ 正序</button>
@@ -540,6 +540,17 @@ function applyList(data,initial){
   }
   return {added:added.length,changed:true};
 }
+
+async function fetchGoal(){
+  try{
+    const r=await fetchT('progress.json?_='+Date.now(),{cache:'no-store'},15000);
+    if(!r.ok)return;
+    const d=await r.json();
+    const total=Number(d.total_chars)||0,target=Number(d.target_chars)||10000000;
+    const pct=target?(total/target*100):0;
+    el.goalStat.textContent='已生成 '+total.toLocaleString('zh-TW')+' / '+target.toLocaleString('zh-TW')+' 字（'+pct.toFixed(2)+'%）';
+  }catch(e){}
+}
 async function checkUpdates(manual,soft){
   if(!S.loaded)return;
   if(S.checking){if(manual)toast('正在檢查更新中…');return;}
@@ -554,7 +565,7 @@ async function checkUpdates(manual,soft){
     S.lastFail=true;
     if(manual)toast('檢查更新失敗：'+errMsg(e)+'（已保留目前清單）',{ms:5000});
   }finally{
-    S.checking=false;updateStatus();
+    S.checking=false;updateStatus();fetchGoal();
   }
 }
 
@@ -952,6 +963,7 @@ async function boot(){
     S.lastOk=Date.now();S.lastFail=false;
     applyList(data,true);
     updateStatus();
+    fetchGoal();
     restoreStart();
   }catch(e){
     S.loaded=false;
