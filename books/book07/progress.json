@@ -2,9 +2,10 @@
   "title": "重生1998小縣城",
   "genre": "年代重生",
   "target_chars": 100000000,
-  "total_chars": 3807992,
-  "chapters_done": 927,
+  "total_chars": 3864848,
+  "chapters_done": 936,
   "status": "running",
-  "percent": 3.808,
-  "updated_at": "2026-12-19T04:30:03+08:00"
+  "percent": 3.8648,
+  "updated_at": "2026-12-20T17:53:16+08:00",
+  "model": "chatgpt2api/auto"
 }
