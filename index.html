@@ -286,8 +286,11 @@ function normalizeList(raw){
   if(!chapters.length)throw new Error('chapters.json 內沒有可用的章節');
   return {meta:meta,chapters:chapters};
 }
+const DATA_BASE='https://raw.githubusercontent.com/guagua-muse/ai-novel-forge/main/';
 async function fetchList(){
-  const r=await fetchT('chapters.json?_='+Date.now(),{cache:'no-store'},15000);
+  let r;
+  try{r=await fetchT(DATA_BASE+'chapters.json?_='+Date.now(),{cache:'no-store'},15000); if(!r.ok)throw new Error('raw');}
+  catch(e){r=await fetchT('chapters.json?_='+Date.now(),{cache:'no-store'},15000);}
   if(!r.ok)throw new Error('讀取 chapters.json 失敗（HTTP '+r.status+'）');
   let raw;
   try{raw=JSON.parse((await r.text()).replace(/^\uFEFF/,''));}
@@ -297,7 +300,7 @@ async function fetchList(){
 function loadText(ch){
   if(S.cache.has(ch.file))return Promise.resolve(S.cache.get(ch.file));
   if(S.inflight.has(ch.file))return S.inflight.get(ch.file);
-  const p=fetchT(ch.file,{},20000).then(function(r){
+  const p=fetchT(DATA_BASE+ch.file,{},20000).catch(function(){return fetchT(ch.file,{},20000);}).then(function(r){
     if(!r.ok)throw new Error('HTTP '+r.status+'（'+ch.file+'）');
     return r.text();
   }).then(function(t){
@@ -543,7 +546,7 @@ function applyList(data,initial){
 
 async function fetchGoal(){
   try{
-    const r=await fetchT('progress.json?_='+Date.now(),{cache:'no-store'},15000);
+    const r=await fetchT(DATA_BASE+'progress.json?_='+Date.now(),{cache:'no-store'},15000);
     if(!r.ok)return;
     const d=await r.json();
     const total=Number(d.total_chars)||0,target=Number(d.target_chars)||100000000;
