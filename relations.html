@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人物關係圖｜AI 小說工坊</title>
+<style>
+:root{
+  --bg:#0b0e17; --panel:rgba(20,26,43,.82); --panel2:rgba(28,36,58,.9);
+  --line:rgba(148,170,220,.18); --text:#e8ecf7; --muted:#97a3c0;
+  --gold:#e8c476; --accent:#7aa2ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  background:
+    radial-gradient(900px 600px at 15% -10%,rgba(64,86,180,.35),transparent 60%),
+    radial-gradient(800px 550px at 90% 110%,rgba(140,70,160,.28),transparent 60%),
+    radial-gradient(600px 400px at 80% 0%,rgba(30,140,150,.18),transparent 60%),
+    var(--bg);
+  color:var(--text);overflow:hidden;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.35) 1px,transparent 1px);
+  background-size:90px 90px;mask-image:radial-gradient(ellipse at center,black,transparent 85%)}
+#app{position:relative;display:flex;flex-direction:column;height:100dvh}
+header{padding:14px 18px 8px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;z-index:5}
+h1{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:26px;letter-spacing:.14em;font-weight:700;
+  background:linear-gradient(90deg,#f4e2b8,var(--gold) 45%,#b98a3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+#subtitle{color:var(--muted);font-size:13px;letter-spacing:.06em}
+#back{margin-left:auto;color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);
+  padding:6px 14px;border-radius:999px;background:var(--panel);backdrop-filter:blur(8px);transition:.2s}
+#back:hover{color:var(--text);border-color:var(--gold)}
+#tabs{display:flex;gap:8px;padding:8px 18px;overflow-x:auto;scrollbar-width:none;z-index:5}
+#tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:8px 16px;border-radius:999px;font-size:14px;letter-spacing:.05em;transition:.2s;backdrop-filter:blur(8px)}
+.tab small{opacity:.65;font-size:11px;margin-right:6px}
+.tab:hover{color:var(--text);transform:translateY(-1px)}
+.tab.on{color:#141021;background:linear-gradient(135deg,#f0d79a,var(--gold));border-color:transparent;
+  font-weight:700;box-shadow:0 4px 18px rgba(232,196,118,.35)}
+#toolbar{display:flex;gap:8px;align-items:center;padding:4px 18px 10px;flex-wrap:wrap;z-index:5}
+#search{background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--text);
+  padding:7px 16px;font-size:13px;width:170px;outline:none;backdrop-filter:blur(8px)}
+#search:focus{border-color:var(--accent)}
+.chip{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:5px 12px;border-radius:999px;font-size:12px;display:inline-flex;gap:6px;align-items:center;transition:.2s;user-select:none}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chip.off{opacity:.35}
+.chip:hover{color:var(--text)}
+.tool{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+  padding:6px 13px;border-radius:999px;font-size:12px;transition:.2s}
+.tool:hover{color:var(--text);border-color:var(--accent)}
+#stats{margin-left:auto;color:var(--muted);font-size:12px;letter-spacing:.05em}
+#stage{position:relative;flex:1;min-height:0}
+#graph{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#graph:active{cursor:grabbing}
+.edge{fill:none;stroke-width:1.6;opacity:.55;transition:opacity .25s}
+.edge.dim{opacity:.06}
+.edge.hot{opacity:1;stroke-width:2.6}
+.elabel{font-size:11px;fill:#cdd6ee;text-anchor:middle;pointer-events:none;
+  paint-order:stroke;stroke:rgba(11,14,23,.92);stroke-width:4px;stroke-linejoin:round;transition:opacity .25s}
+.elabel.dim{opacity:.05}
+.node{cursor:pointer;transition:opacity .25s}
+.node.dim{opacity:.18}
+.node circle.core{stroke:rgba(255,255,255,.75);stroke-width:1.6;filter:drop-shadow(0 4px 10px rgba(0,0,0,.55))}
+.node circle.halo{fill:none;stroke-width:1.2;opacity:.5}
+.node text.initial{fill:#fff;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none;
+  text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.node text.name{fill:var(--text);font-size:13px;font-weight:600;text-anchor:middle;pointer-events:none;
+  paint-order:stroke;stroke:rgba(11,14,23,.92);stroke-width:4px;stroke-linejoin:round}
+.node text.role{fill:var(--muted);font-size:10.5px;text-anchor:middle;pointer-events:none;
+  paint-order:stroke;stroke:rgba(11,14,23,.92);stroke-width:4px;stroke-linejoin:round}
+.node.sel circle.core{stroke:var(--gold);stroke-width:3}
+#hint{position:absolute;left:18px;bottom:14px;color:var(--muted);font-size:12px;letter-spacing:.05em;
+  background:var(--panel);border:1px solid var(--line);padding:6px 13px;border-radius:999px;backdrop-filter:blur(8px);z-index:4}
+#zoomctl{position:absolute;right:16px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:4}
+#zoomctl button{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+  color:var(--text);font-size:17px;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
+#zoomctl button:hover{border-color:var(--gold);color:var(--gold)}
+#panel{position:absolute;top:12px;right:16px;width:320px;max-height:calc(100% - 24px);overflow-y:auto;
+  background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:20px;z-index:6;
+  backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.55);
+  transform:translateX(24px);opacity:0;pointer-events:none;transition:.3s cubic-bezier(.2,.9,.3,1)}
+#panel.show{transform:none;opacity:1;pointer-events:auto}
+#panel .close{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--muted);
+  font-size:19px;cursor:pointer;line-height:1}
+#panel .close:hover{color:var(--text)}
+.avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:27px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.7);
+  box-shadow:0 8px 22px rgba(0,0,0,.5);margin-bottom:12px}
+#panel h2{font-family:"Songti TC","PMingLiU","Noto Serif TC",serif;font-size:23px;letter-spacing:.1em}
+#panel .prole{color:var(--gold);font-size:13px;margin:4px 0 10px;letter-spacing:.06em}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+#panel .desc{font-size:14px;line-height:1.85;color:#d5dbee}
+#panel h3{font-size:12px;color:var(--muted);letter-spacing:.22em;margin:18px 0 9px}
+.rel{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:13px;margin-bottom:7px;cursor:pointer;transition:.2s;background:rgba(255,255,255,.025)}
+.rel:hover{border-color:var(--accent);transform:translateX(2px)}
+.rel i{width:9px;height:9px;border-radius:50%;flex:none}
+.rel b{font-size:14px}
+.rel span{color:var(--muted);font-size:12px;margin-left:auto;text-align:right}
+#empty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--muted);z-index:3}
+@media(max-width:640px){
+  h1{font-size:21px} header{padding:11px 14px 4px} #tabs,#toolbar{padding-left:14px;padding-right:14px}
+  #stats{display:none} #hint{display:none}
+  #panel{top:auto;left:10px;right:10px;bottom:10px;width:auto;max-height:52%;
+    transform:translateY(24px)}
+  #panel.show{transform:none}
+  #zoomctl{bottom:auto;top:12px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>人物關係圖</h1>
+    <span id="subtitle"></span>
+    <a id="back" href="index.html">← 回閱讀器</a>
+  </header>
+  <nav id="tabs"></nav>
+  <div id="toolbar">
+    <input id="search" type="search" placeholder="搜尋人物…">
+    <span id="legend"></span>
+    <button class="tool" id="btnLabels" type="button">關係標籤：開</button>
+    <button class="tool" id="btnLayout" type="button">重新排版</button>
+    <span id="stats"></span>
+  </div>
+  <div id="stage">
+    <svg id="graph"><g id="viewport"><g id="edges"></g><g id="elabels"></g><g id="nodes"></g></g></svg>
+    <div id="empty">這本書的人物資料還在整理中</div>
+    <div id="hint">拖拉人物移動 · 滾輪／雙指縮放 · 點人物看介紹</div>
+    <div id="zoomctl">
+      <button id="zin" type="button" aria-label="放大">＋</button>
+      <button id="zout" type="button" aria-label="縮小">－</button>
+      <button id="zfit" type="button" aria-label="全圖">⌂</button>
+    </div>
+    <aside id="panel">
+      <button class="close" id="panelClose" type="button" aria-label="關閉">✕</button>
+      <div id="panelBody"></div>
+    </aside>
+  </div>
+</div>
+<script>
+"use strict";
+const DATA = {"updated_at": "2026-12-20 13:14", "books": [{"slug": "book01", "title": "末班車開往長生站", "characters": [{"name": "林澈", "role": "主角／乘客", "desc": "十七歲的新莊高中生，冷靜沉著且記憶力驚人，覺醒站名共鳴能力。身世牽涉三百年前的出生契約與第一位乘客之謎，可能同時是父親、母親及多個時間線中的自己。", "group": "長生站／路網乘客", "importance": 5}, {"name": "蘇晚晴", "role": "女主角／劍修", "desc": "林澈的同班同學，出身劍修世家，性格嘴硬心軟，擅長持劍戰鬥。與林澈並肩經歷多次車站試煉，近期身世出現重大反轉，出生紀錄與母親身分均充滿謎團。", "group": "蘇家／劍修世家", "importance": 5}, {"name": "陳伯", "role": "老站長", "desc": "守站三百年的半人半靈，熟悉車站規則與古老封印。長期協助林澈，隱瞞著與出生契約有關的過去，真實身分甚至牽涉林澈之父及三百年前的接生事件。", "group": "長生站／歷代站長", "importance": 5}, {"name": "沈無咎", "role": "反派首領", "desc": "改道者組織首領，企圖改寫路網，讓列車駛往亡者之國以復活亡妻。熟悉三百年前的封印與出生契約，掌握第一位乘客及林澈身世的重要秘密。", "group": "改道者組織", "importance": 5}, {"name": "韓先生", "role": "神秘知情者", "desc": "穿著西裝、持有皮夾的神秘人物，熟悉列車跳站、時間停滯及行李黏附車站的規則。能冷靜解釋異常現象，協助揭示車站時間與乘客命運的關聯。", "group": "獨立", "importance": 3}, {"name": "廖明德", "role": "乘客", "desc": "出現在異常列車事件中的男性乘客，習慣以台灣閩南語交談，面對行李與車站時間異常時保持警覺，曾向韓先生詢問行李日期與停留期限。", "group": "獨立", "importance": 2}, {"name": "廖怡君", "role": "神秘乘客", "desc": "在三天票價事件中被提及的女性人物，與行李及車站時間異常事件有所牽連。相關章節節錄不完整，其真實身分、遭遇及與其他乘客的關係仍待確認。", "group": "獨立", "importance": 2}, {"name": "六點", "role": "四樓守灶者", "desc": "出現在四樓灶腳的神秘人物，自稱是四樓的人，熟悉母親留下的灶火與四十五年的飲食習慣。透過灶底滷汁及家庭記憶，引導蘇晚晴追查灶火背後的身世。", "group": "四樓", "importance": 3}, {"name": "阿春姨", "role": "早市攤販", "desc": "出現在蘇晚晴經過的巷口早市，是當地日常生活的一部分。其肉羹攤及熟悉的市井景象，與四樓灶腳的異常空間形成對照，呈現現實生活與車站世界的交界。", "group": "獨立", "importance": 1}, {"name": "阿明", "role": "失憶乘客", "desc": "在查票冊記載的記憶道路中出現的乘客，將身上最後一段記憶交出，失去原本的記憶內容。其記憶成為鋪設道路與點亮燈盞的材料，呈現記憶票價的殘酷代價。", "group": "獨立", "importance": 2}], "relations": [{"source": "林澈", "target": "蘇晚晴", "label": "同班同學，並肩同行", "type": "同伴"}, {"source": "林澈", "target": "蘇晚晴", "label": "互相守護，信任深厚", "type": "朋友"}, {"source": "林澈", "target": "陳伯", "label": "乘客與守站者", "type": "其他"}, {"source": "林澈", "target": "陳伯", "label": "身世牽涉父子之謎", "type": "親情"}, {"source": "林澈", "target": "沈無咎", "label": "改道者與阻止者", "type": "敵對"}, {"source": "蘇晚晴", "target": "沈無咎", "label": "改道事件中的對立者", "type": "敵對"}, {"source": "陳伯", "target": "沈無咎", "label": "共同牽涉古老契約", "type": "其他"}, {"source": "林澈", "target": "韓先生", "label": "詢問與規則解說", "type": "其他"}, {"source": "廖明德", "target": "韓先生", "label": "乘客與規則解說者", "type": "其他"}, {"source": "林澈", "target": "廖明德", "label": "共同經歷列車異常", "type": "同伴"}, {"source": "蘇晚晴", "target": "六點", "label": "阿姐與四樓守灶者", "type": "其他"}, {"source": "六點", "target": "阿春姨", "label": "同處巷口生活場景", "type": "其他"}, {"source": "林澈", "target": "阿明", "label": "共同牽涉記憶道路", "type": "其他"}, {"source": "廖怡君", "target": "廖明德", "label": "同姓，關係未明", "type": "其他"}]}, {"slug": "book02", "title": "霧港守夜人", "characters": [{"name": "林霧生", "role": "守夜人／核心謎團", "desc": "林家世代守夜人的繼承者，長年巡視霧港，與蘇晴有深刻牽連。他曾遭到書籍回收與身分替換，父親、兒子及死者等身分相互矛盾。", "group": "林家守夜人", "importance": 5}, {"name": "蘇晴", "role": "女警／核心調查者", "desc": "霧港失蹤事件的主要調查者，擁有多個互相矛盾的身分與記憶。被標記為替身及下一任作者，在母親、孩子與接生者等身分間尋找自己的真正來歷。", "group": "霧港調查線", "importance": 5}, {"name": "林小滿", "role": "第一號守夜人", "desc": "被指認為最初的守夜人，也是病歷中林霧生的母親。她的出生紀錄與生育身分充滿矛盾，腹中甚至出現蘇晴的存在，是母子謎團的關鍵人物。", "group": "林家守夜人", "importance": 5}, {"name": "林堯", "role": "林霧生之父", "desc": "生前穿著深藍色海關制服，死後留下生鏽鐵盒與海光號全員名單。他不准林霧生碰觸名單，其遺物成為追查林家秘密與沉船往事的重要線索。", "group": "林家", "importance": 4}, {"name": "林滄海", "role": "林家長輩／保證人", "desc": "曾在關鍵文件上留下自己的字跡，並以連帶保證人身分與林霧生的所有權產生關聯。他似乎曾參與三十年前的契約安排，背後動機仍未揭曉。", "group": "林家守夜人", "importance": 4}, {"name": "林正濤", "role": "舊案知情者", "desc": "曾參與三十年前的豐平號調查，發現船艙內藏有相紙、顯影液與無名戶名牌。他了解編輯部及職稱制度的危險，是揭露舊案的重要見證人。", "group": "霧港舊案相關者", "importance": 4}, {"name": "林婉清", "role": "第一位讀者", "desc": "蘇晴所追查的母親身分之一，讀者編號為000，被標記為第一位讀者。她與編輯部及蘇晴的血緣關係密切相關，是追查最初讀者的重要線索。", "group": "編輯部相關者", "importance": 4}, {"name": "蘇秀晴", "role": "蘇晴之母", "desc": "蘇晴記憶中的母親，曾陪伴她完成學業，也留下帶有咬痕的鉛筆頭。她的生活痕跡與紙頁世界交錯，成為蘇晴追尋自身記憶的重要線索。", "group": "蘇家", "importance": 3}, {"name": "蘇明德", "role": "舊案年輕警員", "desc": "三十年前曾以年輕警員身分出現在海平號事故現場調查照片中，事故發生前一天已站在碼頭。他的異常行蹤與蘇晴調查的沉船真相直接相關。", "group": "警界／霧港舊案", "importance": 4}, {"name": "林港", "role": "守夜人相關身分", "desc": "其面容曾被另一名自稱守夜人的神秘人物使用。對方長著林港的臉，卻呈現不同的身形與氣質，暗示霧港存在利用他人外貌進行身分替換的現象。", "group": "守夜人相關者", "importance": 3}, {"name": "林蘇氏", "role": "抱嬰女人／舊身分", "desc": "在燈塔場景中出現的女性身分，面容與紙張纖維及刪稿現象相連。她懷抱眉心帶有晴字的嬰兒，動作似乎受既定設定控制，牽涉蘇晴的出生謎團。", "group": "霧港書籍世界", "importance": 3}], "relations": [{"source": "蘇晴", "target": "林霧生", "label": "共同追查霧港真相", "type": "同伴"}, {"source": "林霧生", "target": "林堯", "label": "父子關係", "type": "親情"}, {"source": "林霧生", "target": "林滄海", "label": "文件記載父子關係", "type": "親情"}, {"source": "林霧生", "target": "林小滿", "label": "病歷記載母子", "type": "親情"}, {"source": "蘇晴", "target": "蘇秀晴", "label": "母女關係", "type": "親情"}, {"source": "蘇晴", "target": "林婉清", "label": "疑似母女身分", "type": "親情"}, {"source": "蘇晴", "target": "林小滿", "label": "腹中聲音與身分牽連", "type": "其他"}, {"source": "蘇晴", "target": "林霧生", "label": "可能存在母子關係", "type": "親情"}, {"source": "蘇晴", "target": "林霧生", "label": "被指認為殺害者", "type": "敵對"}, {"source": "林霧生", "target": "林正濤", "label": "追問三十年前舊案", "type": "其他"}, {"source": "林正濤", "target": "蘇晴", "label": "提供舊案線索", "type": "同伴"}, {"source": "林正濤", "target": "林滄海", "label": "涉及不同年代的舊案", "type": "其他"}, {"source": "林堯", "target": "林滄海", "label": "林家身分關聯", "type": "親情"}, {"source": "林婉清", "target": "蘇晴", "label": "讀者編號直系標記", "type": "其他"}, {"source": "蘇明德", "target": "蘇晴", "label": "舊案調查線索", "type": "其他"}, {"source": "林港", "target": "林霧生", "label": "面容與守夜人身分交錯", "type": "其他"}, {"source": "林蘇氏", "target": "蘇晴", "label": "同名身分與出生謎團", "type": "其他"}, {"source": "林蘇氏", "target": "林小滿", "label": "牽涉母親與嬰兒紀錄", "type": "其他"}, {"source": "林小滿", "target": "蘇晴", "label": "母親與孩子身分交錯", "type": "其他"}, {"source": "林堯", "target": "蘇晴", "label": "透過名單牽連舊案", "type": "其他"}]}, {"slug": "book03", "title": "星艦拾荒者", "characters": [{"name": "阿澈", "role": "拾荒者／方舟船長", "desc": "故事主角，三十四歲，擁有舊式液壓義體與豐富拾荒經驗。性格堅韌、機敏且不服命運，逐步發現自己擁有多重循環身份，並試圖反抗作者與既定劇情。", "group": "方舟／拾荒者", "importance": 5}, {"name": "零", "role": "舊AI", "desc": "寄宿於阿澈身邊的舊型人工智慧，掌握方舟與敘事世界的部分底層資訊。理性、警惕，經常提醒阿澈危險，但自身原始身份與身體歸屬仍是重大謎團。", "group": "方舟系統", "importance": 5}, {"name": "蘇晴", "role": "關鍵女性角色", "desc": "與阿澈命運深度交織的女性，牽涉母體、循環及死亡真相。存在不同版本的蘇晴，甚至必須爭奪唯一生存資格，是揭開方舟身世的重要人物。", "group": "方舟／生命計畫", "importance": 5}, {"name": "小星", "role": "神秘少女", "desc": "身分與使命尚未完全揭曉的少女，逐漸恢復對自身真正身份的記憶。她與阿澈有深厚牽連，曾要求阿澈在自己發生異變時親手殺死她。", "group": "方舟／生命種子", "importance": 4}, {"name": "蘇晚", "role": "神秘女性", "desc": "與蘇晴、零及阿澈的多重身份謎團有所牽連。具體身世與立場尚未揭露，但已被捲入方舟深層記憶及不同循環版本交錯的核心事件。", "group": "方舟／生命計畫", "importance": 4}, {"name": "明天", "role": "神秘少女", "desc": "身體帶有原稿般的異常特徵，右眼全黑、左眼呈深紫色。曾與阿澈共同逃離星艦墳場，察覺船上還有未曾讀過的第三個人，與敘事規則密切相關。", "group": "敘事世界", "importance": 4}, {"name": "初七", "role": "星核持有者", "desc": "擁有星核碎片的女性角色，具備戰鬥能力與敏銳判斷力。曾與阿澈共同墜入廢稿柴房，察覺共有財產正在侵蝕阿澈，對敘事世界的危險有一定認識。", "group": "獨立", "importance": 3}, {"name": "壞賬一號", "role": "異常機械存在", "desc": "擁有核心之嘴的特殊存在，曾協助阿澈啃咬出通往總編室的門框。熟悉源頭編輯部與故事生成規則，是阿澈探索敘事世界的重要引路者。", "group": "壞賬深淵", "importance": 3}, {"name": "棄坑者", "role": "放棄寫作者", "desc": "曾經放棄繼續書寫故事的創作者，能從敘事世界之外觀察阿澈的遭遇。對自己筆下人物的命運懷有哀傷，與阿澈之間存在創作者和角色的特殊牽連。", "group": "作者側", "importance": 4}, {"name": "小雨", "role": "被刪除角色", "desc": "曾在第三十七章死亡、又被不同版本故事反覆記憶的女孩。她的生死成為讀者記憶與作者之胃無法消化的矛盾之一，也是故事重讀與改寫的重要伏筆。", "group": "敘事世界", "importance": 3}, {"name": "韓嶽", "role": "方舟相關人物", "desc": "與方舟歷史及深層秘密有所關聯的人物，劇情揭露他早已死亡。其死亡資訊顛覆了原有認知，也成為追查方舟歷史與循環真相的重要線索。", "group": "方舟", "importance": 3}, {"name": "第五個父親", "role": "神秘父親", "desc": "沒有眼睛、面容不完整的神秘男人，自稱阿澈認識的人，卻會在每次相遇後被阿澈遺忘。他能出現在不同版本阿澈的倒影之中，與父親身份及循環秘密有關。", "group": "父親系譜", "importance": 4}, {"name": "創造者", "role": "原始母體", "desc": "神秘存在確認的生命名稱與真正身份，亦自稱阿澈的母親。掌握回收所有方舟的能力，啟動全面回收指令，可能是方舟生命體系與循環計畫的源頭。", "group": "原始母體", "importance": 5}, {"name": "初筆·原稿·零號", "role": "原始敘事存在", "desc": "阿澈在敘事陷阱中遇見的特殊存在，與原稿、初始版本及既定劇情規則有關。其出現使阿澈開始正面反抗敘事安排，具體身份與目的仍待揭曉。", "group": "原始敘事系統", "importance": 4}, {"name": "996", "role": "內應", "desc": "被桌面勢力安排為內應的神秘人物，曾參與針對阿澈的布局。其具體身份、能力與最終立場尚不清楚，但已成為作者側操控事件的重要棋子。", "group": "桌面勢力", "importance": 2}], "relations": [{"source": "阿澈", "target": "零", "label": "拾荒者與舊AI", "type": "同伴"}, {"source": "阿澈", "target": "蘇晴", "label": "命運交織的伴侶關係", "type": "愛情"}, {"source": "阿澈", "target": "小星", "label": "彼此牽連的命運同伴", "type": "同伴"}, {"source": "阿澈", "target": "蘇晚", "label": "牽涉循環秘密", "type": "其他"}, {"source": "阿澈", "target": "明天", "label": "共同逃亡的同伴", "type": "同伴"}, {"source": "阿澈", "target": "初七", "label": "墳場冒險同伴", "type": "同伴"}, {"source": "阿澈", "target": "壞賬一號", "label": "探索總編室的盟友", "type": "同伴"}, {"source": "阿澈", "target": "棄坑者", "label": "作者與筆下角色", "type": "其他"}, {"source": "阿澈", "target": "小雨", "label": "共同牽涉故事改寫", "type": "其他"}, {"source": "阿澈", "target": "韓嶽", "label": "追查方舟死亡真相", "type": "其他"}, {"source": "阿澈", "target": "第五個父親", "label": "父子與循環之謎", "type": "親情"}, {"source": "阿澈", "target": "創造者", "label": "母子與生命起源", "type": "親情"}, {"source": "阿澈", "target": "初筆·原稿·零號", "label": "反抗原始敘事規則", "type": "敵對"}, {"source": "阿澈", "target": "996", "label": "遭遇內應布局", "type": "敵對"}, {"source": "蘇晴", "target": "創造者", "label": "母體與第六生命", "type": "其他"}, {"source": "蘇晴", "target": "蘇晚", "label": "共同牽涉生命循環", "type": "其他"}, {"source": "蘇晴", "target": "小星", "label": "同涉生命種子計畫", "type": "其他"}, {"source": "零", "target": "創造者", "label": "調查原始母體資料", "type": "敵對"}, {"source": "零", "target": "初筆·原稿·零號", "label": "共同涉及敘事系統", "type": "其他"}, {"source": "明天", "target": "阿澈", "label": "共同對抗註銷威脅", "type": "同伴"}, {"source": "初七", "target": "阿澈", "label": "共同探索廢稿世界", "type": "同伴"}, {"source": "棄坑者", "target": "阿澈", "label": "創作者與角色的牽連", "type": "其他"}, {"source": "第五個父親", "target": "蘇晴", "label": "認識並觀察蘇晴", "type": "其他"}, {"source": "壞賬一號", "target": "阿澈", "label": "協助進入總編室", "type": "同伴"}]}, {"slug": "book04", "title": "青囊藥王傳", "characters": [{"name": "沈青囊", "role": "主角／藥王傳人", "desc": "少年醫者，繼承祖傳青囊醫書，醫術與武學兼修，仁心堅定。身世牽涉三百年前的藥王秘局，疑似經歷多次死亡與重生，正追查真正的血脈與命格。", "group": "沈家／藥王谷", "importance": 5}, {"name": "阿粟", "role": "藥童", "desc": "十三四歲的鎮上孤兒，兩年前被沈青囊收留，平日負責搗藥煎湯，手腳麻利。與沈青囊有主僕及照顧關係，是回春堂日常生活中的重要配角。", "group": "回春堂", "importance": 3}, {"name": "留哥", "role": "神秘孩童", "desc": "擁有金邊眼眸與天真殘缺的笑容，能以金絲縫補神識與身體。他與沈青囊存在特殊的縫魄聯繫，身分究竟是留哥還是樹哥哥仍成謎。", "group": "獨立", "importance": 4}, {"name": "唐藥卿", "role": "神秘母親", "desc": "身穿藕色衫子的溫婉婦人，出現在沈青囊的靈台荒田中，擅長以針線縫補魂魄與命數。她似乎掌握沈青囊被拆解及重新縫合的秘密。", "group": "藥王谷", "importance": 4}, {"name": "阿沅", "role": "龍紋劍持有者", "desc": "持有龍紋劍的神秘人物，曾在青囊谷舊址向沈青囊出劍。當時目光渙散，嘴角帶著古老笑意，疑似受到燈陣或其他力量控制。", "group": "獨立", "importance": 3}, {"name": "阿蓉", "role": "黑瞳少女", "desc": "擁有純黑眼瞳與特殊感知能力，能識破井中存在的意識陷阱，及時提醒沈青囊不要與其交談。她似乎了解古老藥王儀式的運作方式。", "group": "獨立", "importance": 3}, {"name": "初墨", "role": "神秘孩童", "desc": "眉心帶有硃砂紅痕的孩子，曾安穩睡在沈青囊懷中，與無名方及千年輪迴留下的殘頁有所牽連。其真正身世及在輪迴中的位置尚未揭曉。", "group": "獨立", "importance": 3}, {"name": "顧長風格", "role": "借名神秘人", "desc": "以完整面容出現在青囊醫書第一頁，真正聲音卻能從爐底、書頁及小妹眉心同時傳出。他熟悉青囊爐與七蓋之秘，警告沈青囊名的危險。", "group": "獨立", "importance": 4}, {"name": "沈無生", "role": "第一個無生", "desc": "與沈青囊容貌幾乎一致的神秘少年，胸口沒有心臟，卻能正常呼吸。他自稱曾在三百年前被沈青囊埋入命池，並掌握被反覆遺忘的起源秘密。", "group": "沈家／命池", "importance": 5}, {"name": "沈月華", "role": "神秘母親", "desc": "與沈青囊身世及三百年前的死亡真相密切相關。命書記載她是沈無生的出生之母，近期更被發現胸口插著黑色銀針，留下警告沈青囊提防父親的紙條。", "group": "沈家", "importance": 5}, {"name": "沈百草", "role": "祖父／藥王", "desc": "沈青囊從小認定的祖父，醫術通玄，留下青囊醫書，引導沈青囊踏上醫道。然而其真正身分遭到多次推翻，甚至牽涉三百年前的死亡與借身之謎。", "group": "沈家／藥王谷", "importance": 5}, {"name": "沈承遠", "role": "神秘父親", "desc": "在沈家身世謎團中現身的父親之一，與沈青囊的血脈及過往有重要牽連。其真實身分、與其他父親人選的關係，以及隱瞞的三百年前往事尚未釐清。", "group": "沈家", "importance": 4}, {"name": "沈無歸", "role": "神秘沈家人", "desc": "沈家身世疑雲中的重要神秘人物，與祖父及父親一系的秘密有所牽連。其真實來歷、是否涉及借身換命，以及在青囊血脈中的位置仍然成謎。", "group": "沈家", "importance": 4}, {"name": "沈青生", "role": "第一個孩子", "desc": "被遺忘的第一個孩子，突然現身並聲稱自己才是真正的起源。他的存在動搖沈青囊對自身姓名、出生及輪迴的認知，可能掌握最初命局的真相。", "group": "沈家／命池", "importance": 5}, {"name": "沈無涯", "role": "神秘父親", "desc": "三百年前藥王谷身世謎局中的重要人物，多個與沈青囊相似的父親身分交錯出現。他被懷疑隱瞞關鍵秘密，其真正目的及與沈月華的關係仍待揭曉。", "group": "沈家／藥王谷", "importance": 5}], "relations": [{"source": "沈青囊", "target": "阿粟", "label": "收留照顧的主僕", "type": "其他"}, {"source": "沈青囊", "target": "留哥", "label": "互相縫補魂魄", "type": "其他"}, {"source": "沈青囊", "target": "唐藥卿", "label": "靈台相見的母子", "type": "親情"}, {"source": "沈青囊", "target": "阿沅", "label": "曾遭龍紋劍攻擊", "type": "敵對"}, {"source": "沈青囊", "target": "阿蓉", "label": "共同面對意識陷阱", "type": "同伴"}, {"source": "沈青囊", "target": "初墨", "label": "曾將其抱在懷中", "type": "其他"}, {"source": "沈青囊", "target": "顧長風格", "label": "共同牽涉青囊爐之秘", "type": "其他"}, {"source": "沈青囊", "target": "沈無生", "label": "被稱作哥哥", "type": "親情"}, {"source": "沈青囊", "target": "沈月華", "label": "命書所載母子", "type": "親情"}, {"source": "沈青囊", "target": "沈百草", "label": "祖孫關係", "type": "親情"}, {"source": "沈青囊", "target": "沈承遠", "label": "身世中的父子關係", "type": "親情"}, {"source": "沈青囊", "target": "沈無歸", "label": "同涉沈家身世之謎", "type": "其他"}, {"source": "沈青囊", "target": "沈青生", "label": "起源與身分之爭", "type": "其他"}, {"source": "沈青囊", "target": "沈無涯", "label": "自稱父親的身世關係", "type": "親情"}, {"source": "沈月華", "target": "沈無生", "label": "命書所載母子", "type": "親情"}, {"source": "沈青囊", "target": "沈無生", "label": "命書所載父子", "type": "親情"}, {"source": "沈百草", "target": "沈承遠", "label": "沈家長輩與後輩", "type": "親情"}, {"source": "沈百草", "target": "沈無歸", "label": "同涉沈家血脈秘密", "type": "其他"}, {"source": "沈月華", "target": "沈無涯", "label": "牽涉父母身世之謎", "type": "其他"}, {"source": "沈青生", "target": "沈無生", "label": "同涉最初孩子之謎", "type": "其他"}]}, {"slug": "book05", "title": "末日便利商店", "characters": [{"name": "陳小滿", "role": "主角、便利商店店主", "desc": "末日便利商店的核心人物，堅韌、冷靜且富有責任感。身世涉及複製、死亡與出生之謎，疑似早已死亡卻仍然存在，必須決定末日交易與全人類的命運。", "group": "長生便利商店", "importance": 5}, {"name": "陳長生", "role": "父親、第一代店主", "desc": "陳小滿身世謎團中的關鍵父親，掌握第一家便利商店及地下第零層的秘密。曾揭露陳小滿被埋葬的出生真相，其真實身分與父親資格仍充滿疑點。", "group": "第一家便利商店", "importance": 5}, {"name": "林晚秋", "role": "母親、疑似生母", "desc": "陳小滿的重要母親之一，曾以孕婦形象出現在地下第零層，持有與出生有關的秘密。她的腹中孩子與陳小滿的身世密切相關，可能也是整場交易的關鍵。", "group": "第一家便利商店", "importance": 5}, {"name": "王虎", "role": "倖存者、疑似父親", "desc": "曾在二十年前的便利商店遇見年幼的陳小滿，聲稱當時曾照顧她，卻否認知道後續交易。面對女兒身分的追問時情緒激動，過去隱藏著重要秘密。", "group": "倖存者陣營", "importance": 4}, {"name": "陳小未", "role": "妹妹、身世謎團", "desc": "陳小滿可能尚未出生的妹妹，記得第一家便利商店開張時的情景，也知道無名收銀員的存在。她的出生時間、真實身分及與陳小滿的血緣關係仍未揭曉。", "group": "陳氏家族", "importance": 5}, {"name": "蘇明月", "role": "疑似母親、縱火者", "desc": "與第一家便利商店火災及陳小滿死亡真相有關的女性。劇情暗示她可能才是真正放火者，與其他母親版本的身分交錯，使陳小滿的家庭關係更加複雜。", "group": "陳氏身世線", "importance": 4}, {"name": "周守義", "role": "世代交接參與者", "desc": "被捲入便利商店世代交接與債務清算的重要人物，涉及跨越多代店主的交易體系。其個人立場與過往經歷尚未完全揭露，是後續清算劇情的重要角色。", "group": "便利商店交易體系", "importance": 3}, {"name": "陳念安", "role": "世代交接參與者", "desc": "與陳氏家族及便利商店世代交接事件有所牽連，參與涉及身分、生命與債務的複雜交易。其具體身分尚不明確，可能掌握部分被隱藏的歷史。", "group": "陳氏家族相關陣營", "importance": 3}, {"name": "陳國安", "role": "債務清算參與者", "desc": "被捲入便利商店跨世代債務清算與店主交接事件的陳氏相關人物。其姓名出現在重要歷史線索之中，具體親屬關係及對陳小滿的立場仍有待確認。", "group": "陳氏家族相關陣營", "importance": 3}, {"name": "小荷", "role": "重要同伴", "desc": "曾與陳小滿共同面對詭異考驗，在母親遭遇血珠試題時保持警覺並積極應對。性格堅毅，具有危機意識，是陳小滿面對超自然交易時的重要同行者。", "group": "便利商店倖存者陣營", "importance": 3}, {"name": "陳留", "role": "考驗參與者", "desc": "曾出現在陳小滿與母親面對零號考驗的現場，神情慘白且內心掙扎。與其他人物共同經歷詭異事件，具體背景、能力及所屬陣營尚未完全揭露。", "group": "便利商店相關陣營", "importance": 2}, {"name": "零零零", "role": "特殊員工、複製體", "desc": "稱呼陳小滿為姐姐的特殊存在，身上受到勞動契約及退貨規則束縛。曾因契約力量而逐漸透明、失去原本形體，陳小滿努力保護她，兩人具有深厚情感。", "group": "便利商店系統", "importance": 4}, {"name": "期期貨", "role": "監班者", "desc": "具有監督權限的特殊人物，持有考勤表，負責監督區域盤點等特殊程序。曾提醒陳小滿代理店長只有執行權而沒有中止權，對商店規則有所了解。", "group": "便利商店系統", "importance": 3}, {"name": "鐵牙", "role": "防衛者、戰鬥人員", "desc": "便利商店的重要防衛力量，曾以強悍身手阻擋大量紅眼店長入侵，保護店內人員。他像一道堅固屏障，為陳小滿爭取應對危機的時間。", "group": "便利商店防衛陣營", "importance": 3}], "relations": [{"source": "陳小滿", "target": "陳長生", "label": "父女關係，身世存疑", "type": "親情"}, {"source": "陳小滿", "target": "林晚秋", "label": "母女關係，出生之謎", "type": "親情"}, {"source": "陳小滿", "target": "王虎", "label": "疑似父女，身分未定", "type": "親情"}, {"source": "陳小滿", "target": "陳小未", "label": "疑似姊妹，出生未明", "type": "親情"}, {"source": "陳小滿", "target": "蘇明月", "label": "疑似母女，縱火之謎", "type": "親情"}, {"source": "陳長生", "target": "林晚秋", "label": "共同涉及第一店身世秘密", "type": "其他"}, {"source": "陳長生", "target": "陳小未", "label": "可能涉及出生交易", "type": "親情"}, {"source": "林晚秋", "target": "陳小未", "label": "腹中孩子身分待確認", "type": "親情"}, {"source": "陳小滿", "target": "零零零", "label": "姊妹般的深厚情誼", "type": "同伴"}, {"source": "陳小滿", "target": "小荷", "label": "共同面對超自然考驗", "type": "同伴"}, {"source": "陳小滿", "target": "陳留", "label": "共同經歷特殊考驗", "type": "同伴"}, {"source": "陳小滿", "target": "期期貨", "label": "代理店長與監班者", "type": "上下屬"}, {"source": "陳小滿", "target": "鐵牙", "label": "店內防衛合作", "type": "同伴"}, {"source": "陳小滿", "target": "周守義", "label": "牽涉世代交接與清算", "type": "其他"}, {"source": "陳小滿", "target": "陳念安", "label": "牽涉世代交接與清算", "type": "其他"}, {"source": "陳小滿", "target": "陳國安", "label": "牽涉世代交接與清算", "type": "其他"}, {"source": "陳小滿", "target": "蘇明月", "label": "追查第一店火災真相", "type": "其他"}, {"source": "陳小滿", "target": "陳長生", "label": "追問出生與死亡真相", "type": "其他"}, {"source": "陳小滿", "target": "王虎", "label": "追問二十年前交易", "type": "其他"}]}, {"slug": "book06", "title": "龍族幼兒園", "characters": [{"name": "唐糖", "role": "人類幼師／初代園長", "desc": "原本是向日葵幼兒園的人類教師，意外進入龍族領地後成為龍族幼兒園老師。身世牽涉八千年前的起源、失落龍蛋與停戰協議，可能同時是初代園長、被遺忘的孩子及第一位母親。", "group": "龍族幼兒園", "importance": 5}, {"name": "唐蕙", "role": "唐糖之母", "desc": "唐糖的母親，也是青銅吊墜的原持有人。她留下的古老吊墜刻有特殊鱗片紋路，成為唐糖意外進入龍族領地的重要線索，其過去仍有未解之謎。", "group": "唐氏家族", "importance": 4}, {"name": "阿寶", "role": "幼兒園學生", "desc": "向日葵幼兒園的小班幼兒，性格活潑又調皮，喜歡玩沙灘球，曾把塑膠球塞進嘴裡。唐糖以星星貼紙安撫他，展現了唐糖耐心溫柔的教師形象。", "group": "向日葵幼兒園", "importance": 2}, {"name": "八二", "role": "龍族幼兒", "desc": "龍族幼兒園的孩子，具有龍族外貌特徵，緊張時尾巴會僵直、鱗片豎起。曾抱著四四從課桌邊緣滑下，對教室異變表現出明顯的不安。", "group": "龍族幼兒園", "importance": 3}, {"name": "四四", "role": "龍族幼兒", "desc": "龍族幼兒園的孩子，曾被八二抱在懷中，一同經歷螺旋教室多扇異常門戶開啟的事件。其個人身世與能力尚未明確揭露，是幼兒園學生群體的一員。", "group": "龍族幼兒園", "importance": 2}, {"name": "玄戈", "role": "關鍵神祕人物", "desc": "與唐糖的身世、零號及最後一顆世界之蛋存在密切關聯，其身分牽涉龍族與人類戰爭以及和平的根源。具體立場和過往經歷仍未完全揭曉。", "group": "龍族歷史相關勢力", "importance": 4}, {"name": "零號", "role": "被遺忘的孩子", "desc": "與唐糖及顧長淵有極深的悲劇性關聯，曾是兩人親手殺死的孩子。其身分又與唐零的出生證明、第二十一名幼兒及被竊取的名字相連，是揭開唐糖身世的重要人物。", "group": "零號教室", "importance": 5}, {"name": "顧長淵", "role": "零號相關者", "desc": "揭露零號真實身分的重要人物，曾與唐糖共同親手殺死零號。他掌握部分被掩埋的過去，其與唐糖共同面對的舊日罪責，是幼兒園身世謎團的重要一環。", "group": "獨立", "importance": 4}, {"name": "沈知年", "role": "神祕孩子", "desc": "在幼兒園漫長的輪迴與身世調查中現身，屬於自稱唐糖孩子的神祕存在之一。他的真實出生經過、與唐糖的親子關係及其在第一幼兒園的定位仍未確認。", "group": "第一幼兒園相關者", "importance": 3}, {"name": "唐小十", "role": "神祕孩子", "desc": "在唐糖追查八千年前的歷史與被遺忘的親子關係時現身，自稱是唐糖的孩子之一。其名字與唐糖存在直接關聯，但真實身分及誕生經過尚未揭曉。", "group": "第一幼兒園相關者", "importance": 3}, {"name": "無名", "role": "取名者／神祕存在", "desc": "曾經失去自己的名字，直到近期危機才終於取回名字。裂縫深處出現與園長相同的聲音，要求他交還所有孩子，使他的身世與立場成為最新主線謎團。", "group": "裂縫相關勢力", "importance": 4}, {"name": "顧長生", "role": "神祕監護人", "desc": "曾以三歲幼兒的模樣出現在第一幼兒園零號班門口。三千零七年前的接送紀錄顯示他曾是監護人，八千零三年前的出生檔案又將他列為被刪除的父親，身分極其矛盾。", "group": "第一幼兒園相關者", "importance": 4}, {"name": "萊因哈特", "role": "戰場盟友", "desc": "在灰鴒原事件中與唐糖並肩面對名冊及影子手的威脅，曾將唐糖拉到自己身後保護。即使長劍熔毀，仍堅持守住門口，是唐糖追查時間分支的重要同行者。", "group": "戰場聯盟", "importance": 3}, {"name": "青燐", "role": "園長", "desc": "龍族幼兒園的重要園長人物，平時表現從容，卻在停戰印璽顯露真相時露出震驚神情。她察覺真正的抵押物並非學校或山谷，而是與唐糖及幼兒身世相關的存在。", "group": "龍族幼兒園", "importance": 3}, {"name": "麟兒", "role": "龍族幼兒", "desc": "額心具有龍珠的龍族孩子，曾抱著改寫到一半的停戰協議，指出龍族之璽與人族之印之間存在被隱藏的抵押物。他的身分與戰爭和平的根源密切相關。", "group": "龍族幼兒園", "importance": 4}, {"name": "韓山", "role": "龍族護衛", "desc": "具有龍瞳與戰鬥能力，在唐糖遇見另一個自己時立即警戒，手按刀柄準備應對危險。他對名冊墨跡具有辨識能力，曾提醒唐糖對方可能是校長撕下的一頁。", "group": "龍族陣營", "importance": 3}], "relations": [{"source": "唐蕙", "target": "唐糖", "label": "母女，留下青銅吊墜", "type": "親情"}, {"source": "唐糖", "target": "阿寶", "label": "幼師與學生", "type": "師徒"}, {"source": "唐糖", "target": "八二", "label": "老師與龍族幼兒", "type": "師徒"}, {"source": "唐糖", "target": "四四", "label": "老師與龍族幼兒", "type": "師徒"}, {"source": "八二", "target": "四四", "label": "同班幼兒，曾相互照應", "type": "同伴"}, {"source": "唐糖", "target": "零號", "label": "曾親手殺死的孩子", "type": "其他"}, {"source": "顧長淵", "target": "零號", "label": "曾親手殺死零號", "type": "敵對"}, {"source": "唐糖", "target": "顧長淵", "label": "共同殺死零號", "type": "其他"}, {"source": "唐糖", "target": "沈知年", "label": "自稱母子的關係", "type": "親情"}, {"source": "唐糖", "target": "唐小十", "label": "自稱母子的關係", "type": "親情"}, {"source": "唐糖", "target": "麟兒", "label": "老師與龍族幼兒", "type": "師徒"}, {"source": "唐糖", "target": "萊因哈特", "label": "共同對抗名冊陰影", "type": "同伴"}, {"source": "唐糖", "target": "韓山", "label": "共同面對神祕分身", "type": "同伴"}, {"source": "唐糖", "target": "青燐", "label": "共同牽涉幼兒園真相", "type": "其他"}, {"source": "唐糖", "target": "玄戈", "label": "身世與戰爭根源相連", "type": "其他"}, {"source": "唐糖", "target": "顧長生", "label": "在零號班門口相遇", "type": "其他"}, {"source": "唐糖", "target": "無名", "label": "共同牽涉孩子與名字之謎", "type": "其他"}, {"source": "顧長生", "target": "零號", "label": "接送紀錄涉及監護關係", "type": "其他"}]}, {"slug": "book07", "title": "重生1998小縣城", "characters": [{"name": "周建國", "role": "重生者／周家核心", "desc": "原本是2023年失意的中年男人，重生回1998年後重新經營人生。性格堅韌、理性且重情義，擅長從細節尋找真相，如今深陷周家身世、窯火舊賬與多重重生循環。", "group": "周家", "importance": 5}, {"name": "趙桂香", "role": "母親", "desc": "周建國重生初期見到的母親，勤勞樸實，長年操持家庭。她與周家早年的命債及母親死亡謎團有關，可能曾為保護孩子付出生命代價。", "group": "周家", "importance": 5}, {"name": "周守義", "role": "父親／身世謎團", "desc": "周建國名義上的父親，與棺材中的死亡事件、周家祖先缺失及嬰兒交接有關。他留下大量互相矛盾的身世線索，甚至可能早已死去。", "group": "周家", "importance": 5}, {"name": "林秀蘭", "role": "周家關鍵人物", "desc": "與周建國及周家身世謎團密切相關，曾被紅線纏住右手，還牽涉第四個孩子的出生疑雲。她的真實親屬身分與命運仍然沒有揭曉。", "group": "周家", "importance": 5}, {"name": "曉燈", "role": "女兒", "desc": "周建國的女兒，出生時便帶有不同尋常的氣息，曾被青燈與舊賬力量牽連。她是周建國極力守護的家人，也是周家命運循環的重要關鍵。", "group": "周家", "importance": 5}, {"name": "周小六", "role": "神秘嬰兒", "desc": "周建國抱在懷中的嬰兒，與棺材中沉睡的另一個嬰兒長相相似。其出生來歷及與周建國的血緣關係成謎，可能牽涉周家多重身份循環。", "group": "周家", "importance": 4}, {"name": "蔣問渠", "role": "舊賬追索者", "desc": "與周家祖輩有深厚舊怨，曾受周家祖父收留，卻留下涉及周家男丁的契約。他以四十年期限追討蔣家未竟之業，是周建國面對的危險對手。", "group": "蔣家", "importance": 5}, {"name": "孫德貴", "role": "舊賬相關者", "desc": "與周家三十年前的舊賬有所牽連，近期被神秘力量要求償還欠債。他的過往經歷可能藏著周家命換命規則及窯火歷史的重要線索。", "group": "獨立", "importance": 3}, {"name": "孫若", "role": "異象見證者", "desc": "曾親眼看見周建國身後出現兩道不同形態的影子，對異常存在具有敏銳察覺。她的恐懼與觀察為周建國辨認自身多重身份提供重要線索。", "group": "獨立", "importance": 3}, {"name": "段老四", "role": "井底事件相關者", "desc": "出現在周家鎮井異象中的神秘人物，曾從井中以不尋常的方式現身。與母子同槽及井中力量有所牽連，其真正立場與來歷尚未明確。", "group": "獨立", "importance": 3}, {"name": "杜月梅", "role": "鎮井異象人物", "desc": "與六把黑水梳子及周建國左臂傷痕有關的神秘人物，其存在似乎能透過梳子影響人的血氣與性命，是周家鎮井事件的重要線索。", "group": "獨立", "importance": 3}, {"name": "淑華", "role": "護士／重要見證者", "desc": "出現在病房時間錯亂事件中的女性，掌握繡花針，也曾接觸周建國的合同。她能辨認數字與舊日生活細節，協助揭開時間及記錄異常。", "group": "獨立", "importance": 3}, {"name": "周秀蘭", "role": "身世謎團人物", "desc": "原本被視為周建國母親的周家女性，後來其身分遭到徹底顛覆，甚至可能實際上是周建國的女兒。她是親子關係錯位與重生循環的重要謎團。", "group": "周家", "importance": 4}, {"name": "林秋月", "role": "舊案關鍵人物", "desc": "牽涉四十八年前被留下的孩子，以及周家母親死亡真相。她的過往可能連接不同世代的出生紀錄，是調查周家血緣與身世的重要人物。", "group": "獨立", "importance": 4}, {"name": "周明山", "role": "疑似另一身份", "desc": "在周家身世調查中出現的神秘人物，其身份與其他周家男性存在重疊疑點。可能是另一個周建國，相關出生與親屬紀錄仍待查證。", "group": "周家", "importance": 3}, {"name": "周明川", "role": "疑似另一身份", "desc": "周家身世謎團中的重要名字，與周明山、周明遠等人的身份紀錄互相糾纏。其是否與周建國屬於同一個人的不同人生，仍然無法確認。", "group": "周家", "importance": 3}], "relations": [{"source": "周建國", "target": "趙桂香", "label": "母子關係", "type": "親情"}, {"source": "周建國", "target": "周守義", "label": "名義上的父子", "type": "親情"}, {"source": "趙桂香", "target": "周守義", "label": "周建國父母", "type": "親情"}, {"source": "周建國", "target": "曉燈", "label": "父女關係", "type": "親情"}, {"source": "周建國", "target": "周小六", "label": "共同牽涉嬰兒身世", "type": "其他"}, {"source": "周建國", "target": "林秀蘭", "label": "共同牽涉身世謎團", "type": "其他"}, {"source": "周建國", "target": "周秀蘭", "label": "母女身分疑似錯位", "type": "其他"}, {"source": "周建國", "target": "林秋月", "label": "牽涉四十八年前舊案", "type": "其他"}, {"source": "周建國", "target": "蔣問渠", "label": "周蔣兩家舊賬對立", "type": "敵對"}, {"source": "周守義", "target": "蔣問渠", "label": "周家舊賬牽連", "type": "敵對"}, {"source": "周建國", "target": "孫德貴", "label": "追查三十年舊賬", "type": "其他"}, {"source": "周建國", "target": "孫若", "label": "共同面對異象", "type": "同伴"}, {"source": "周建國", "target": "段老四", "label": "共同牽涉鎮井事件", "type": "其他"}, {"source": "周建國", "target": "杜月梅", "label": "受到梳子異象牽連", "type": "敵對"}, {"source": "周建國", "target": "淑華", "label": "共同調查時間異象", "type": "同伴"}, {"source": "周建國", "target": "周明山", "label": "疑似身份重疊", "type": "其他"}, {"source": "周建國", "target": "周明川", "label": "疑似身份重疊", "type": "其他"}, {"source": "周明山", "target": "周明川", "label": "身份紀錄互相糾纏", "type": "其他"}, {"source": "周秀蘭", "target": "趙桂香", "label": "母親身分疑點", "type": "其他"}, {"source": "林秀蘭", "target": "周小六", "label": "牽涉孩子出生謎團", "type": "其他"}]}, {"slug": "book08", "title": "深海電台", "characters": [{"name": "江晚", "role": "深夜電台主持人", "desc": "《午夜頻率》的主持人，身陷深海電台操控的出生與死亡循環。擁有數百甚至上千次生命記憶，曾失去自己的聲音，逐漸揭開身世、第五顆心臟與第一個孩子的秘密。", "group": "深海電台", "importance": 5}, {"name": "顧深", "role": "核心同伴", "desc": "與江晚有深刻聯繫的關鍵男性，透過摩斯密碼試圖與她溝通。他的出生、死亡與心臟歸屬充滿謎團，甚至可能從未真正出生，而是一直存在於江晚體內。", "group": "深海電台", "importance": 5}, {"name": "林素琴", "role": "江晚之母", "desc": "江晚身世謎團的核心人物，反覆以母親身分出現，死亡日期與江晚出生日期互相重疊。她的身分甚至被顛倒成江晚的孩子及負一號出生者。", "group": "江晚家族", "importance": 5}, {"name": "江海生", "role": "江晚之父", "desc": "與江晚出生紀錄及白鯨號事件密切相關的神祕人物。曾被揭露可能是腹中尚未出生的孩子，其出生時間跨越一百五十八年，父親與孩子的身分難以辨認。", "group": "江晚家族", "importance": 5}, {"name": "江深", "role": "神祕母親", "desc": "出生證明上被標記為真正母親的關鍵人物，與江晚及雙胞胎出生紀錄有關。其身分牽涉多重母體與出生循環，究竟是妹妹、母親還是其他存在仍未揭曉。", "group": "江晚家族", "importance": 5}, {"name": "沈聽潮", "role": "神祕生命", "desc": "深海電台出生循環中的重要神祕生命，名字反覆出現在出生證明上。與江晚、江深及多重出生紀錄存在關聯，其真正身分與在循環中的位置尚未明朗。", "group": "深海電台", "importance": 4}, {"name": "江望海", "role": "心臟意識", "desc": "與江晚胸口第五顆心臟有關的神祕人物，其聲音與意識曾在江晚體內出現。身分牽涉江家身世及出生死亡循環，是第五顆心臟秘密的重要線索。", "group": "江晚家族", "importance": 4}, {"name": "陸沉", "role": "神祕人物", "desc": "在深海調查過程中浮現的身分成謎者，與一百五十八年前的歷史及深海電台舊址線索有所牽連。其真實身分、立場與出生循環中的作用尚未揭曉。", "group": "獨立", "importance": 3}, {"name": "陸星臨", "role": "郵局神祕少年", "desc": "曾以沒有臉的綠衣人及郵戳怪物形象出現，後恢復為穿深藍制服的少年郵差。他在海底郵局崩塌時與江晚重逢，見證她完成重要任務。", "group": "海底郵局", "importance": 4}, {"name": "沈嶙", "role": "受寄生者", "desc": "與深海電台舊址及八十年前的靜噪有關，身體受到第零零號寄生。其言語能傳遞異常指令，間接引導江晚接線，推動舊磁帶與沉船秘密的揭露。", "group": "深海電台", "importance": 3}, {"name": "陳靜", "role": "神祕聲音", "desc": "與江晚及母親的聲音共同出現在詭異搖籃曲中。她的聲音能影響江晚的意識與聲帶，使江晚不由自主跟唱，成為聲音控制與身分混淆的重要線索。", "group": "深海電台", "importance": 3}, {"name": "陳默", "role": "神祕男性", "desc": "曾以江晚熟悉且深愛的男人形象出現，原始錄音卻揭露兩人記憶存在不一致。他的真實身分與江晚記憶中的情感關係受到質疑，涉及記憶篡改之謎。", "group": "獨立", "importance": 3}, {"name": "阿渚", "role": "聲音發射塔", "desc": "被迫握住銅製麥克風，喉嚨容納六百零五個聲音，最終成為連接全城心跳的發射塔。她見證江晚化成稿紙的異象，揭露深海電台的集體意識力量。", "group": "深海電台", "importance": 4}, {"name": "陳嶼", "role": "珍珠化身者", "desc": "與江晚腹中異變有關的神祕人物，其化身的珍珠裂開後變成大量齒輪，沿著江晚血管形成鐵軌。其身體變化連接出生異象與深海機械系統。", "group": "深海電台", "importance": 3}, {"name": "林素秋", "role": "歷史母體", "desc": "與一百五十八年前的出生事件有關，曾告訴江晚自己即將生下的孩子是江海生。她的存在將江晚的身世謎團延伸至白鯨號及跨越世紀的出生循環。", "group": "獨立", "importance": 3}], "relations": [{"source": "江晚", "target": "顧深", "label": "命運相連，互相聯繫", "type": "同伴"}, {"source": "江晚", "target": "林素琴", "label": "母女，身分顛倒", "type": "親情"}, {"source": "江晚", "target": "江海生", "label": "父女，出生謎團", "type": "親情"}, {"source": "江晚", "target": "江深", "label": "出生證明所載母女", "type": "親情"}, {"source": "江晚", "target": "沈聽潮", "label": "共同牽涉出生循環", "type": "其他"}, {"source": "江晚", "target": "江望海", "label": "意識寄居第五心臟", "type": "其他"}, {"source": "江晚", "target": "陸沉", "label": "身世線索有所牽連", "type": "其他"}, {"source": "江晚", "target": "陸星臨", "label": "海底郵局共同經歷", "type": "同伴"}, {"source": "江晚", "target": "沈嶙", "label": "透過接線事件相連", "type": "其他"}, {"source": "江晚", "target": "陳靜", "label": "聲音交疊與控制", "type": "其他"}, {"source": "江晚", "target": "陳默", "label": "記憶中的情感關係", "type": "愛情"}, {"source": "江晚", "target": "阿渚", "label": "電台異變共同牽連", "type": "其他"}, {"source": "江晚", "target": "陳嶼", "label": "腹中珍珠齒輪異變", "type": "其他"}, {"source": "江晚", "target": "林素秋", "label": "追查江海生出生真相", "type": "其他"}, {"source": "林素琴", "target": "江海生", "label": "出生紀錄牽涉親屬", "type": "親情"}, {"source": "江海生", "target": "林素秋", "label": "腹中孩子與預定母親", "type": "親情"}, {"source": "顧深", "target": "江望海", "label": "第五顆心臟線索相連", "type": "其他"}, {"source": "江深", "target": "林素琴", "label": "多重母體身分交錯", "type": "親情"}, {"source": "江晚", "target": "陸星臨", "label": "見證郵局任務完成", "type": "同伴"}, {"source": "阿渚", "target": "陳靜", "label": "聲音系統彼此牽連", "type": "其他"}]}, {"slug": "book09", "title": "機甲維修師", "characters": [{"name": "陸衡", "role": "主角／星際維修師", "desc": "出身廢鐵星的天才維修師，冷靜堅韌、思維縝密，習慣以維修邏輯解決危機。意外捲入原初維修站的跨時空陰謀，逐步揭開自己的身世、死亡與多重生命重建之謎。", "group": "陸氏原始家庭／雜牌軍", "importance": 5}, {"name": "商珩", "role": "師父／核心意識", "desc": "陸衡的師父，意識曾被封存在核心之中，擁有深厚的維修知識與沉穩性格。隨著記憶復原，逐漸發現自己與原廠母版及原初維修站有關，可能也是系統等待已久的故障核心。", "group": "原初維修站", "importance": 5}, {"name": "沈知夏", "role": "母親／計畫執行人", "desc": "原始計畫第一任執行人，也是陸衡的母親。冷靜而背負沉重秘密，曾參與涉及六個生命位置的實驗，並揭露自己與另一個沈知夏之間的生命交換及弒母真相。", "group": "原始計畫", "importance": 5}, {"name": "陸承遠", "role": "父親／重建存在", "desc": "陸衡名義上的父親，原本早已死亡，眼前出現的存在卻是陸衡親手製造的產物。其身份牽涉多重意識來源與父親保修單，提出修復自己的委託，使身世謎團更加複雜。", "group": "陸氏原始家庭", "importance": 5}, {"name": "陸星月", "role": "失蹤妹妹", "desc": "陸衡失蹤多年的妹妹，是原始家庭六名成員之一。她的突然出現使家庭清除計畫逐漸浮出水面，其失蹤原因、生命位置及過去經歷仍是待解的重要謎團。", "group": "陸氏原始家庭", "importance": 4}, {"name": "陸無聲", "role": "第四個孩子", "desc": "陸氏原始家庭中的第四個孩子，意識藏在陸衡的身體之內，以哥哥稱呼陸衡。熟悉陸衡的思考習慣與過往，暗示兩人的生命及記憶早已產生深層連結。", "group": "陸氏原始家庭", "importance": 4}, {"name": "蘇晚晴", "role": "生命艙警告者", "desc": "出現在生命艙中的神秘女性，在陸承遠提出修復委託時警告陸衡不要修理自己，並要求他立即逃走。她與零號之間存在尚未揭露的關係，是當前核心謎團的重要人物。", "group": "未知", "importance": 4}, {"name": "零號", "role": "神秘原始個體", "desc": "與第一號、第五十號機甲及多個陸衡身份謎團密切相關的神秘存在。其真正身份與出生證明尚未揭曉，並牽涉六個生命位置及原始家庭計畫。", "group": "原始計畫", "importance": 5}, {"name": "第一號", "role": "原始實驗個體", "desc": "四十八年前實驗中被送往未來的第一號，也是近期甦醒的重要個體。其身份、記憶與陸衡之間存在複雜關聯，涉及替代者計畫及第五十號機甲的真相。", "group": "原始實驗計畫", "importance": 4}, {"name": "第一百號", "role": "陸衡複數個體", "desc": "隨著第一號甦醒而現身的另一個陸衡相關個體，與第一百零一號及其他陸衡共同構成多重身份謎團，其生存資格及記憶來源尚未確定。", "group": "陸衡複數個體", "importance": 3}, {"name": "第一百零一號", "role": "陸衡複數個體", "desc": "與第一百號一同出現的陸衡相關個體，身份與生命資格受到原始系統計畫牽制，其存在進一步動搖陸衡對自身唯一性的認知。", "group": "陸衡複數個體", "importance": 3}, {"name": "零零零", "role": "AI助手", "desc": "以少女形態出現的人工智慧助手，稱呼陸衡為哥哥。反應敏捷、情緒鮮明，熟悉系統邏輯與危險工單，經常協助陸衡破解維修危機，是他重要的行動夥伴。", "group": "陸衡團隊", "importance": 4}, {"name": "蘇默", "role": "臨時維修師", "desc": "曾接受陸衡指導的臨時維修師，面對異常存在時保持冷靜，善於觀察標籤與辨認事物本質。即使受到陸衡警告，仍堅持依照維修師的原則判斷眼前威脅。", "group": "維修師體系", "importance": 3}, {"name": "顧守一", "role": "陸衡同伴", "desc": "陸衡的重要同伴，在集體售後事件中守在紙化的陸衡身旁，死死抓住他的肩膀。重視同伴、行動堅定，在陸衡遭遇生命危機時展現出守護者的角色。", "group": "陸衡團隊", "importance": 3}, {"name": "老蔫", "role": "老兵／維修助手", "desc": "經歷豐富的老兵，擅長使用維修工具，對原廠系統的危險規則有所了解。曾在陸衡遭遇強制回收時提醒他不要直視催繳單，是戰場上的可靠支援者。", "group": "陸衡陣營", "importance": 3}, {"name": "老湯姆", "role": "廢鐵場老人", "desc": "廢鐵星上的老拾荒者，嗓音渾厚、經驗豐富，對軍方報廢機甲及自毀程序保持警惕。透過通訊提醒陸衡注意拆解風險，是主角早期生存環境中的重要配角。", "group": "廢鐵星拾荒者", "importance": 2}], "relations": [{"source": "陸衡", "target": "商珩", "label": "師徒關係，亦師亦親", "type": "師徒"}, {"source": "陸衡", "target": "沈知夏", "label": "母子關係", "type": "親情"}, {"source": "陸衡", "target": "陸承遠", "label": "父子關係，身世複雜", "type": "親情"}, {"source": "陸衡", "target": "陸星月", "label": "兄妹關係", "type": "親情"}, {"source": "陸衡", "target": "陸無聲", "label": "兄弟關係", "type": "親情"}, {"source": "陸衡", "target": "蘇晚晴", "label": "生命危機中的警告者", "type": "其他"}, {"source": "陸衡", "target": "零號", "label": "身份與記憶相連", "type": "其他"}, {"source": "陸衡", "target": "第一號", "label": "替代者與原始個體", "type": "其他"}, {"source": "陸衡", "target": "第一百號", "label": "多重身份個體", "type": "其他"}, {"source": "陸衡", "target": "第一百零一號", "label": "多重身份個體", "type": "其他"}, {"source": "陸衡", "target": "零零零", "label": "兄妹般的搭檔", "type": "同伴"}, {"source": "陸衡", "target": "蘇默", "label": "師徒與技術指導", "type": "師徒"}, {"source": "陸衡", "target": "顧守一", "label": "危機中的戰友", "type": "同伴"}, {"source": "陸衡", "target": "老蔫", "label": "戰場上的合作夥伴", "type": "同伴"}, {"source": "陸衡", "target": "老湯姆", "label": "廢鐵場熟識夥伴", "type": "朋友"}, {"source": "商珩", "target": "陸衡", "label": "傳授維修技藝", "type": "師徒"}, {"source": "沈知夏", "target": "陸承遠", "label": "原始家庭成員", "type": "親情"}, {"source": "沈知夏", "target": "陸星月", "label": "原始家庭成員", "type": "親情"}, {"source": "沈知夏", "target": "陸無聲", "label": "原始家庭成員", "type": "親情"}, {"source": "陸星月", "target": "陸無聲", "label": "兄妹關係", "type": "親情"}, {"source": "零號", "target": "第一號", "label": "原始實驗身份相關", "type": "其他"}]}, {"slug": "book10", "title": "仙門外賣員", "characters": [{"name": "顧小凡", "role": "主角／仙門外賣員", "desc": "原是玄霄宗資質平庸的雜役弟子，憑太虛外賣系統配送靈食修煉。性格倔強、幽默且重情重義，拒絕被故事操控，逐步追查自己的出生與顧家三千年秘密。", "group": "玄霄宗／萬界配送司", "importance": 5}, {"name": "顧掃塵", "role": "師父／掃塵峰主", "desc": "顧小凡修仙路上的重要師父，曾以一碗陽春麵溫暖落魄的徒弟。雖然言語粗魯、作風嚴厲，卻在關鍵時刻保護徒弟，其隕落與生死更成為改寫命運的重要伏筆。", "group": "玄霄宗／掃塵峰", "importance": 5}, {"name": "顧長生", "role": "父親／初代配送者", "desc": "顧小凡的父親，與三千年前萬界配送司及第一產房的秘密密切相關。曾經送走一個孩子，其出生與死亡記錄疑似遭到拒收，真正的父子關係及當年選擇仍待揭曉。", "group": "顧家／萬界配送司", "importance": 5}, {"name": "無憂", "role": "母親／神祕配送者", "desc": "顧家的母親，與三千年前的出生事件及多份特殊訂單有關。曾將顧無歸送出天地之外，並下達清除顧小凡的最高指令，其真正目的與母親心臟的秘密尚未揭開。", "group": "顧家／萬界配送司", "importance": 5}, {"name": "顧無生", "role": "第二心臟／神祕存在", "desc": "寄居在顧小凡第二顆心臟深處的神祕存在，掌握顧家三千年前的出生與死亡真相。性格沉穩而謹慎，曾揭示第五個孩子就是死亡本身，對顧小凡的身世影響重大。", "group": "顧家／獨立", "importance": 5}, {"name": "顧無歸", "role": "另一個自己／神祕孩子", "desc": "與顧小凡身世緊密相連的神祕存在，胸口之名與顧家失蹤孩子的記錄交錯。曾被母親送出天地之外，並在第五驛站前握有黑色配送戒指，可能是解開出生謎團的關鍵。", "group": "顧家／萬界配送司", "importance": 5}, {"name": "顧初心", "role": "親近夥伴", "desc": "曾在雜役院追隨顧小凡行動，手持靈石糕出場，與主角有親近互動。性格活潑，敢於追上危險中的同伴，是早期宗門生活與冒險線的重要人物。", "group": "玄霄宗", "importance": 3}, {"name": "顧三掃", "role": "師叔／知情者", "desc": "顧小凡的師叔，曾及時揭穿憶蠱麵的危險，阻止徒弟吞下被平台篡改的記憶。說話激動直接，熟悉平台陰謀及記憶陷阱，是保護主角的重要長輩。", "group": "玄霄宗／掃塵峰", "importance": 4}, {"name": "顧承鈞", "role": "帳簿守秘者", "desc": "掌握總店址與古老帳簿秘密的重要人物，曾警告顧小凡總店並非普通店址，而是平台吞噬萬物的墳墓。即使自身遭帳簿吞噬，仍試圖阻止主角踏入危險。", "group": "萬界配送司／獨立", "importance": 4}, {"name": "輕輕", "role": "001號配送員", "desc": "持有001號配送員工牌的神祕人物，曾與顧小凡在眾生食堂交鋒。性格強勢、果斷，與六十年前的第一單及魔道存在特殊聯繫，真實身分和過往任務仍藏有秘密。", "group": "萬界配送司", "importance": 4}, {"name": "張鐵鍋", "role": "廚師／重要同伴", "desc": "外表粗獷、脾氣火爆的廚師，與顧小凡並肩面對書頁世界的異變。曾因主角紙化的手指而被文字規則改寫身體，展現出強大力量，也提供重要的戰鬥支援。", "group": "深淵食堂／獨立", "importance": 4}, {"name": "顧淮", "role": "神祕知情者", "desc": "曾出現在眾生食堂，聽見魔道與粥鋪相關線索後陷入異常狀態。精神似乎受到過往事件影響，反覆提及師父的教誨，其經歷可能連接早期配送任務與魔道陰謀。", "group": "獨立", "importance": 3}, {"name": "劉執事", "role": "雜役區執事", "desc": "玄霄宗執事堂的管理者，負責雜役弟子考核與去留判定。性格傲慢勢利，曾當眾嘲諷顧小凡資質低劣，代表宗門底層階級制度及主角早期面臨的現實壓力。", "group": "玄霄宗／執事堂", "importance": 2}, {"name": "魔神", "role": "魔道強者／同盟", "desc": "擁有魔道尊位的強大存在，曾與顧老共同拉住顧小凡，阻止他衝入作者消失的光芒之中。雖然身受墨跡侵蝕，仍冷靜判斷局勢，並掌握作者可能尚存的線索。", "group": "魔道", "importance": 4}], "relations": [{"source": "顧小凡", "target": "顧掃塵", "label": "師徒情深", "type": "師徒"}, {"source": "顧小凡", "target": "顧長生", "label": "父子關係", "type": "親情"}, {"source": "顧小凡", "target": "無憂", "label": "母子關係", "type": "親情"}, {"source": "顧長生", "target": "無憂", "label": "顧家共同身世", "type": "親情"}, {"source": "顧小凡", "target": "顧無生", "label": "第二心臟共存", "type": "其他"}, {"source": "顧小凡", "target": "顧無歸", "label": "另一個自己", "type": "其他"}, {"source": "無憂", "target": "顧無歸", "label": "母子關係", "type": "親情"}, {"source": "無憂", "target": "顧無生", "label": "共同牽涉出生秘密", "type": "親情"}, {"source": "顧小凡", "target": "顧初心", "label": "並肩行動的夥伴", "type": "同伴"}, {"source": "顧小凡", "target": "顧三掃", "label": "師叔與師侄", "type": "師徒"}, {"source": "顧小凡", "target": "顧承鈞", "label": "追查帳簿秘密", "type": "其他"}, {"source": "顧小凡", "target": "輕輕", "label": "配送任務牽連", "type": "同伴"}, {"source": "輕輕", "target": "魔神", "label": "第一單涉及魔道", "type": "其他"}, {"source": "顧小凡", "target": "張鐵鍋", "label": "共同對抗書頁規則", "type": "同伴"}, {"source": "顧小凡", "target": "顧淮", "label": "食堂事件交集", "type": "其他"}, {"source": "顧小凡", "target": "劉執事", "label": "考核中的上下級", "type": "上下屬"}, {"source": "顧小凡", "target": "魔神", "label": "共同營救作者", "type": "同伴"}, {"source": "顧掃塵", "target": "顧三掃", "label": "同門師兄弟", "type": "其他"}, {"source": "顧小凡", "target": "顧長生", "label": "出生訂單牽連", "type": "親情"}, {"source": "顧小凡", "target": "無憂", "label": "追尋母親心臟", "type": "親情"}]}]};
+const TYPE_COLORS = {"親情":"#f0a35e","愛情":"#f2789f","師徒":"#b18cff","同伴":"#5ec8a8",
+  "敵對":"#f26d6d","上下屬":"#7aa2ff","朋友":"#ffd166","其他":"#93a4c4"};
+const GROUP_COLORS = ["#7aa2ff","#f2789f","#5ec8a8","#f0a35e","#b18cff","#ffd166","#5ec8d8","#f26d6d","#9be15d","#e88ca0"];
+const $ = s => document.querySelector(s);
+const svg = $("#graph"), vp = $("#viewport");
+let book = null, nodes = [], edges = [], nodeByName = {};
+let view = {x:0, y:0, k:1}, selected = null, hovered = null;
+let showLabels = true, hiddenTypes = new Set(), alpha = 1, raf = null;
+
+function groupColor(g){
+  let h = 0; for (const ch of (g||"獨立")) h = (h*31 + ch.codePointAt(0)) >>> 0;
+  return GROUP_COLORS[h % GROUP_COLORS.length];
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function buildTabs(){
+  const tabs = $("#tabs"); tabs.innerHTML = "";
+  DATA.books.forEach(b=>{
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "tab" + (book && b.slug===book.slug ? " on" : "");
+    btn.innerHTML = "<small>"+esc(b.slug.replace("book",""))+"</small>《"+esc(b.title)+"》";
+    btn.onclick = ()=>{ location.hash = b.slug; loadBook(b.slug); };
+    tabs.appendChild(btn);
+  });
+  const legend = $("#legend"); legend.innerHTML = "";
+  Object.entries(TYPE_COLORS).forEach(([t,c])=>{
+    const chip = document.createElement("span");
+    chip.className = "chip" + (hiddenTypes.has(t) ? " off" : "");
+    chip.innerHTML = '<i style="background:'+c+'"></i>'+t;
+    chip.title = "點一下顯示／隱藏這類關係";
+    chip.onclick = ()=>{ hiddenTypes.has(t) ? hiddenTypes.delete(t) : hiddenTypes.add(t);
+      chip.classList.toggle("off"); refreshVisibility(); };
+    legend.appendChild(chip);
+  });
+}
+
+function loadBook(slug){
+  book = DATA.books.find(b=>b.slug===slug) || DATA.books[0];
+  if (!book) return;
+  buildTabs();
+  $("#subtitle").textContent = "《"+book.title+"》 · 更新於 "+(DATA.updated_at||"");
+  $("#stats").textContent = book.characters.length+" 位人物 · "+book.relations.length+" 條關係";
+  $("#empty").style.display = book.characters.length ? "none" : "flex";
+  selected = null; hovered = null; hidePanel();
+  const W = svg.clientWidth || 900, H = svg.clientHeight || 600;
+  const cx = W/2, cy = H/2, R = Math.min(W,H)*0.34;
+  nodes = book.characters.map((c,i)=>{
+    const a = (i/book.characters.length)*Math.PI*2 - Math.PI/2;
+    const r = 15 + c.importance*3.4;
+    return {...c, x:cx+Math.cos(a)*R*(i===0?0.12:1), y:cy+Math.sin(a)*R*(i===0?0.12:1),
+      vx:0, vy:0, r, color:groupColor(c.group), fixed:false};
+  });
+  nodeByName = {}; nodes.forEach(n=>nodeByName[n.name]=n);
+  edges = book.relations.filter(r=>nodeByName[r.source] && nodeByName[r.target])
+    .map(r=>({...r, a:nodeByName[r.source], b:nodeByName[r.target],
+      color:TYPE_COLORS[r.type]||TYPE_COLORS["其他"]}));
+  renderGraph();
+  view = {x:0,y:0,k:1}; applyView();
+  alpha = 1; startSim();
+}
+
+function renderGraph(){
+  const eg = $("#edges"), lg = $("#elabels"), ng = $("#nodes");
+  eg.innerHTML = ""; lg.innerHTML = ""; ng.innerHTML = "";
+  const NS = "http://www.w3.org/2000/svg";
+  edges.forEach(e=>{
+    const p = document.createElementNS(NS,"path");
+    p.setAttribute("class","edge"); p.setAttribute("stroke",e.color);
+    if (e.type==="敵對") p.setAttribute("stroke-dasharray","6 5");
+    eg.appendChild(p); e.el = p;
+    const t = document.createElementNS(NS,"text");
+    t.setAttribute("class","elabel"); t.textContent = e.label;
+    lg.appendChild(t); e.labelEl = t;
+  });
+  nodes.forEach(n=>{
+    const g = document.createElementNS(NS,"g");
+    g.setAttribute("class","node");
+    const halo = document.createElementNS(NS,"circle");
+    halo.setAttribute("class","halo"); halo.setAttribute("r",n.r+6);
+    halo.setAttribute("stroke",n.color);
+    const core = document.createElementNS(NS,"circle");
+    core.setAttribute("class","core"); core.setAttribute("r",n.r);
+    core.setAttribute("fill",n.color); core.setAttribute("fill-opacity",".88");
+    const ini = document.createElementNS(NS,"text");
+    ini.setAttribute("class","initial"); ini.setAttribute("font-size",Math.round(n.r*0.95));
+    ini.textContent = [...n.name][0] || "?";
+    const nm = document.createElementNS(NS,"text");
+    nm.setAttribute("class","name"); nm.setAttribute("y",n.r+17); nm.textContent = n.name;
+    const rl = document.createElementNS(NS,"text");
+    rl.setAttribute("class","role"); rl.setAttribute("y",n.r+32); rl.textContent = n.role||"";
+    g.append(halo,core,ini,nm,rl);
+    ng.appendChild(g); n.el = g;
+    g.addEventListener("pointerdown", ev=>startNodeDrag(ev,n));
+    g.addEventListener("pointerenter", ()=>{ hovered=n; refreshVisibility(); });
+    g.addEventListener("pointerleave", ()=>{ hovered=null; refreshVisibility(); });
+    g.addEventListener("click", ev=>{ ev.stopPropagation(); selectNode(n); });
+  });
+  refreshVisibility(); draw();
+}
+
+function draw(){
+  edges.forEach(e=>{
+    const dx=e.b.x-e.a.x, dy=e.b.y-e.a.y, d=Math.hypot(dx,dy)||1;
+    const bend = Math.min(46, d*0.16);
+    const mx=(e.a.x+e.b.x)/2 - dy/d*bend, my=(e.a.y+e.b.y)/2 + dx/d*bend;
+    e.el.setAttribute("d",`M${e.a.x},${e.a.y} Q${mx},${my} ${e.b.x},${e.b.y}`);
+    const lx=0.25*e.a.x+0.5*mx+0.25*e.b.x, ly=0.25*e.a.y+0.5*my+0.25*e.b.y;
+    e.labelEl.setAttribute("x",lx); e.labelEl.setAttribute("y",ly-4);
+  });
+  nodes.forEach(n=>n.el.setAttribute("transform",`translate(${n.x},${n.y})`));
+}
+
+function tick(){
+  const W=svg.clientWidth||900, H=svg.clientHeight||600, cx=W/2, cy=H/2;
+  for (let i=0;i<nodes.length;i++) for (let j=i+1;j<nodes.length;j++){
+    const a=nodes[i], b=nodes[j];
+    let dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy;
+    if (d2<1){dx=Math.random()-.5;dy=Math.random()-.5;d2=1}
+    const f=5200/d2*alpha, d=Math.sqrt(d2);
+    a.vx+=dx/d*f; a.vy+=dy/d*f; b.vx-=dx/d*f; b.vy-=dy/d*f;
+  }
+  edges.forEach(e=>{
+    const dx=e.b.x-e.a.x, dy=e.b.y-e.a.y, d=Math.hypot(dx,dy)||1;
+    const target=165, f=(d-target)*0.012*alpha;
+    e.a.vx+=dx/d*f; e.a.vy+=dy/d*f; e.b.vx-=dx/d*f; e.b.vy-=dy/d*f;
+  });
+  nodes.forEach(n=>{
+    n.vx+=(cx-n.x)*0.004*alpha; n.vy+=(cy-n.y)*0.004*alpha;
+    if (!n.fixed){ n.x+=n.vx; n.y+=n.vy; }
+    n.vx*=0.82; n.vy*=0.82;
+  });
+  draw();
+  alpha*=0.985;
+  if (alpha>0.012 || draggingNode) raf=requestAnimationFrame(tick);
+  else raf=null;
+}
+function startSim(){ if(!raf) raf=requestAnimationFrame(tick); }
+
+function neighbors(n){
+  const s=new Set([n]);
+  edges.forEach(e=>{ if(e.a===n)s.add(e.b); if(e.b===n)s.add(e.a); });
+  return s;
+}
+function refreshVisibility(){
+  const focus = hovered || selected;
+  const near = focus ? neighbors(focus) : null;
+  const q = $("#search").value.trim();
+  nodes.forEach(n=>{
+    let dim = near ? !near.has(n) : false;
+    if (q && !n.name.includes(q) && !(n.role||"").includes(q)) dim = true;
+    n.el.classList.toggle("dim",dim);
+    n.el.classList.toggle("sel",n===selected);
+  });
+  edges.forEach(e=>{
+    const hidden = hiddenTypes.has(e.type);
+    const hot = focus && (e.a===focus || e.b===focus);
+    e.el.style.display = hidden ? "none" : "";
+    e.el.classList.toggle("hot",!!hot);
+    e.el.classList.toggle("dim",!!(focus && !hot));
+    e.labelEl.style.display = (hidden || !showLabels) ? "none" : "";
+    e.labelEl.classList.toggle("dim",!!(focus && !hot));
+  });
+}
+
+function selectNode(n){
+  selected = n; refreshVisibility();
+  const rels = edges.filter(e=>e.a===n||e.b===n);
+  const stars = "★".repeat(n.importance)+"☆".repeat(5-n.importance);
+  $("#panelBody").innerHTML =
+    '<div class="avatar" style="background:'+n.color+'">'+esc([...n.name][0]||"?")+"</div>"+
+    "<h2>"+esc(n.name)+"</h2>"+
+    '<div class="prole">'+esc(n.role||"")+"</div>"+
+    '<div class="tags"><span class="tag">陣營：'+esc(n.group||"獨立")+'</span>'+
+    '<span class="tag">重要度 '+stars+'</span>'+
+    '<span class="tag">'+rels.length+" 條關係</span></div>"+
+    '<p class="desc">'+esc(n.desc||"")+"</p>"+
+    "<h3>人物關係</h3>"+
+    (rels.length ? rels.map(e=>{
+      const other = e.a===n ? e.b : e.a;
+      return '<div class="rel" data-name="'+esc(other.name)+'"><i style="background:'+e.color+'"></i><b>'+
+        esc(other.name)+"</b><span>"+esc(e.type)+" · "+esc(e.label)+"</span></div>";
+    }).join("") : '<p class="desc">暫無記錄的關係。</p>');
+  document.querySelectorAll(".rel").forEach(el=>{
+    el.onclick=()=>{ const t=nodeByName[el.dataset.name]; if(t) selectNode(t); };
+  });
+  $("#panel").classList.add("show");
+}
+function hidePanel(){ $("#panel").classList.remove("show"); }
+$("#panelClose").onclick=()=>{ selected=null; hidePanel(); refreshVisibility(); };
+svg.addEventListener("click",()=>{ selected=null; hidePanel(); refreshVisibility(); });
+
+/* 拖拉節點 */
+let draggingNode=null, dragMoved=false;
+function toGraph(ev){
+  const r=svg.getBoundingClientRect();
+  return {x:(ev.clientX-r.left-view.x)/view.k, y:(ev.clientY-r.top-view.y)/view.k};
+}
+function startNodeDrag(ev,n){
+  ev.stopPropagation();
+  draggingNode=n; dragMoved=false; n.fixed=true;
+  const start=toGraph(ev), ox=n.x-start.x, oy=n.y-start.y;
+  const move=e2=>{ const p=toGraph(e2);
+    if (Math.abs(p.x+ox-n.x)+Math.abs(p.y+oy-n.y)>2) dragMoved=true;
+    n.x=p.x+ox; n.y=p.y+oy; n.vx=n.vy=0; alpha=Math.max(alpha,0.25); startSim(); draw(); };
+  const up=()=>{ n.fixed=false; draggingNode=null;
+    removeEventListener("pointermove",move); removeEventListener("pointerup",up);
+    alpha=Math.max(alpha,0.3); startSim(); };
+  addEventListener("pointermove",move); addEventListener("pointerup",up);
+}
+
+/* 平移與縮放 */
+function applyView(){ vp.setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`); }
+function zoomAt(px,py,factor){
+  const k2=Math.min(3,Math.max(0.3,view.k*factor));
+  view.x=px-(px-view.x)*(k2/view.k); view.y=py-(py-view.y)*(k2/view.k); view.k=k2;
+  applyView();
+}
+svg.addEventListener("wheel",ev=>{
+  ev.preventDefault();
+  const r=svg.getBoundingClientRect();
+  zoomAt(ev.clientX-r.left,ev.clientY-r.top,ev.deltaY<0?1.12:0.89);
+},{passive:false});
+const pointers=new Map(); let pinchDist=0;
+svg.addEventListener("pointerdown",ev=>{
+  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+  if (pointers.size===2){
+    const [a,b]=[...pointers.values()];
+    pinchDist=Math.hypot(a.x-b.x,a.y-b.y);
+  }
+});
+svg.addEventListener("pointermove",ev=>{
+  if (!pointers.has(ev.pointerId) || draggingNode) return;
+  const prev=pointers.get(ev.pointerId);
+  pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+  if (pointers.size===1){
+    view.x+=ev.clientX-prev.x; view.y+=ev.clientY-prev.y; applyView();
+  } else if (pointers.size===2){
+    const [a,b]=[...pointers.values()];
+    const d=Math.hypot(a.x-b.x,a.y-b.y), r=svg.getBoundingClientRect();
+    if (pinchDist>0) zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinchDist);
+    pinchDist=d;
+  }
+});
+["pointerup","pointercancel"].forEach(t=>svg.addEventListener(t,ev=>pointers.delete(ev.pointerId)));
+$("#zin").onclick=()=>zoomAt(svg.clientWidth/2,svg.clientHeight/2,1.25);
+$("#zout").onclick=()=>zoomAt(svg.clientWidth/2,svg.clientHeight/2,0.8);
+$("#zfit").onclick=()=>{ view={x:0,y:0,k:1}; applyView(); };
+$("#btnLabels").onclick=e=>{ showLabels=!showLabels;
+  e.target.textContent="關係標籤："+(showLabels?"開":"關"); refreshVisibility(); };
+$("#btnLayout").onclick=()=>loadBook(book.slug);
+$("#search").addEventListener("input",refreshVisibility);
+addEventListener("resize",()=>{ alpha=Math.max(alpha,0.4); startSim(); });
+
+const startSlug=(location.hash||"").replace("#","");
+loadBook(DATA.books.some(b=>b.slug===startSlug)?startSlug:(DATA.books[0]||{}).slug);
+</script>
+</body>
+</html>

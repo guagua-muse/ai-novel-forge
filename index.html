@@ -135,6 +135,7 @@ body.hide-bars #hlbar{bottom:18px}
   <div id="tbTitle"><small id="tbBook"></small><b id="tbChap"></b></div>
   <button class="btn" id="btnTts" type="button">聽書</button>
   <button class="btn" id="btnSearch" type="button">搜尋</button>
+  <a class="btn" id="btnRelations" href="relations.html#book01" style="text-decoration:none;display:inline-flex;align-items:center">人物</a>
   <button class="btn" id="btnMarks" type="button">書籤</button>
   <button class="btn" id="btnSet" type="button">設定</button>
 </header>
@@ -768,6 +769,7 @@ async function switchBook(id){
   if(S.ready)saveProgress();
   S.bookId=id;
   store.set('currentBook',id);
+  var rb=document.getElementById('btnRelations');if(rb)rb.href='relations.html#'+id;
   loadBookState();
   closePanel();
   await boot();
@@ -1217,6 +1219,7 @@ function init(){
   clampPrefs();
   const cb=store.get('currentBook','book01');
   if(BOOKS.some(function(b){return b.id===cb;}))S.bookId=cb;
+  var rb0=document.getElementById('btnRelations');if(rb0)rb0.href='relations.html#'+S.bookId;
   loadBookState();
   buildThemes();
   syncSettings();
