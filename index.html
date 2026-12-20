@@ -111,6 +111,17 @@ body.hide-bars #hlbar{bottom:18px}
 #toasts{position:fixed;left:0;right:0;top:calc(64px + env(safe-area-inset-top));z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;padding:0 12px}
 .toast{pointer-events:auto;max-width:520px;background:#333;color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.5;display:flex;gap:12px;align-items:center;box-shadow:0 4px 16px rgba(0,0,0,.35);animation:fi .2s}
 .toast button{background:#fff;color:#222;border:0;border-radius:6px;padding:4px 10px;cursor:pointer;flex:none}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;color:var(--fg);padding:0;display:flex;flex-direction:column}
+.card.cur{outline:2px solid var(--acc)}
+.cover{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;color:#fff;font-weight:700;font-size:19px;line-height:1.5;position:relative}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .cb{padding:10px 11px;display:flex;flex-direction:column;gap:4px}
+.card .cb b{font-size:15px}
+.card .cb small{color:var(--sub);font-size:12px;line-height:1.55}
+.card .un{color:#e53935;font-weight:700}
+#ttsbar{position:fixed;left:50%;transform:translateX(-50%);bottom:104px;z-index:26;display:flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:5px 8px;box-shadow:0 2px 12px rgba(0,0,0,.2);font-size:13px;white-space:nowrap}
+#ttsbar select{padding:4px 6px;font-size:13px}
 @media(max-width:560px){.btn{padding:7px 9px}#page{padding-left:16px;padding-right:16px}#tbTitle small{display:none}}
 </style>
 </head>
@@ -118,10 +129,11 @@ body.hide-bars #hlbar{bottom:18px}
 <div id="topline"></div>
 
 <header id="topbar" class="bar">
-  <button class="btn" id="btnBooks" type="button">書單</button>
+  <button class="btn" id="btnBooks" type="button">書架<span class="badge" id="shelfBadge" hidden></span></button>
   <button class="btn" id="btnToc" type="button">目錄<span class="badge" id="tocBadge" hidden></span></button>
   <button class="btn" id="btnCheck" type="button" title="檢查更新">更新</button>
   <div id="tbTitle"><small id="tbBook"></small><b id="tbChap"></b></div>
+  <button class="btn" id="btnTts" type="button">聽書</button>
   <button class="btn" id="btnSearch" type="button">搜尋</button>
   <button class="btn" id="btnMarks" type="button">書籤</button>
   <button class="btn" id="btnSet" type="button">設定</button>
@@ -139,6 +151,13 @@ body.hide-bars #hlbar{bottom:18px}
   <span id="hlText"></span>
   <button class="btn" id="hlNext" type="button">下一個 ›</button>
   <button class="btn" id="hlClose" type="button">清除</button>
+</div>
+
+<div id="ttsbar" hidden>
+  <button class="btn" id="ttsPlay" type="button">▶ 播放</button>
+  <button class="btn" id="ttsStop" type="button">停止</button>
+  <select id="ttsRate" aria-label="語速"><option value="0.8">0.8x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+  <span id="ttsPos"></span>
 </div>
 
 <footer id="bottombar" class="bar">
@@ -165,14 +184,15 @@ body.hide-bars #hlbar{bottom:18px}
 </aside>
 
 <aside class="panel" id="panel-books">
-  <div class="phead"><h2>書單（10 本）</h2><button class="btn" type="button" data-close>關閉</button></div>
-  <div class="pbody" id="bookList"></div>
+  <div class="phead"><h2>書架（10 本）</h2><button class="btn" type="button" data-close>關閉</button></div>
+  <div class="ptool"><button class="btn" id="btnNotify" type="button" style="flex:1">開啟新章通知</button><button class="btn" id="btnShelfRefresh" type="button">重新整理</button></div>
+  <div class="pbody"><div class="shelf" id="bookList"></div></div>
 </aside>
 
 <aside class="panel" id="panel-search">
   <div class="phead"><h2>全文搜尋</h2><button class="btn" type="button" data-close>關閉</button></div>
   <form class="sbar" id="searchForm">
-    <input type="search" id="searchInput" placeholder="輸入關鍵字…" autocomplete="off">
+    <input type="search" id="searchInput" placeholder="關鍵字或人物名（搜全書出場）…" autocomplete="off">
     <button class="btn pri" type="submit">搜尋</button>
   </form>
   <div class="sprog" id="sProg" hidden>
@@ -264,11 +284,16 @@ const FONTS={
 const DEF={theme:'sepia',size:20,font:'serif',lh:1.9,width:760};
 const PANELS={books:'panelBooks',toc:'panelToc',search:'panelSearch',marks:'panelMarks',set:'panelSet'};
 const BOOKS=[
- {id:'book01',title:'末班車開往長生站'},{id:'book02',title:'霧港守夜人'},
- {id:'book03',title:'星艦拾荒者'},{id:'book04',title:'青囊藥王傳'},
- {id:'book05',title:'末日便利商店'},{id:'book06',title:'龍族幼兒園'},
- {id:'book07',title:'重生1998小縣城'},{id:'book08',title:'深海電台'},
- {id:'book09',title:'機甲維修師'},{id:'book10',title:'仙門外賣員'}];
+ {id:'book01',title:'末班車開往長生站',color:'#274156',desc:'台灣都市奇幻＋修仙。17歲新莊高中生夜搭末班捷運，列車駛入不存在的「長生站」，全台靈氣復甦，捷運路網即上古封印陣法。'},
+ {id:'book02',title:'霧港守夜人',color:'#3d405b',desc:'霧港小鎮的守夜人，在濃霧與潮聲之間守護沉睡的港灣與不該醒來的東西。'},
+ {id:'book03',title:'星艦拾荒者',color:'#1d3557',desc:'在廢棄星艦與宇宙殘骸間拾荒求生的少年，撿到不該存在的核心。'},
+ {id:'book04',title:'青囊藥王傳',color:'#386641',desc:'青囊一脈傳人行醫江湖，一帖藥救人，也一帖藥殺人。'},
+ {id:'book05',title:'末日便利商店',color:'#9a3412',desc:'末日之後唯一還亮著燈的便利商店，賣的不只是泡麵，還有活下去的機會。'},
+ {id:'book06',title:'龍族幼兒園',color:'#7f5539',desc:'幼龍們的幼兒園日常，園長每天都在收拾龍息與寶藏引起的混亂。'},
+ {id:'book07',title:'重生1998小縣城',color:'#5f0f40',desc:'重生回到1998年的小縣城，靠先知先覺改寫一家人的命運。'},
+ {id:'book08',title:'深海電台',color:'#023047',desc:'深夜電台收到來自深海的訊號，聽眾的故事一個比一個不對勁。'},
+ {id:'book09',title:'機甲維修師',color:'#495057',desc:'戰場後方的機甲維修師，修的不只是鋼鐵，還有駕駛員的命。'},
+ {id:'book10',title:'仙門外賣員',color:'#6a040f',desc:'在仙門之間送外賣的凡人，送餐路上順便修了個仙。'}];
 
 const S={
   bookId:'book01',book:{title:'',author:''},chapters:[],sig:'',known:null,loaded:false,
@@ -383,6 +408,7 @@ function jumpToPath(path,o){
 /* ---------- 開啟章節 ---------- */
 async function openChapter(i,o){
   o=o||{};
+  if(typeof TTS!=='undefined'&&TTS.on)ttsStop();
   const ch=S.chapters[i];
   if(!ch)return;
   if(S.ready)saveProgress();
@@ -618,7 +644,7 @@ function openPanel(name){
   S.panel=name;
   el[PANELS[name]].classList.add('open');
   el.mask.hidden=false;
-  if(name==='books'){renderBooks();}
+  if(name==='books'){renderBooks();fetchShelf().then(function(){if(S.panel==='books'){renderBooks();markShelfSeen();}});}
   else if(name==='toc'){
     S.tocNew=new Set(S.newSet);
     if(S.newSet.size){S.newSet.clear();saveNew();updateBadge();}
@@ -644,12 +670,84 @@ function closePanel(){
 }
 
 /* ---------- 書單 ---------- */
+const shelfInfo={};
+async function fetchShelf(){
+  await Promise.all(BOOKS.map(async function(b){
+    try{
+      const p=await fetchJson(DATA_BASE+'books/'+b.id+'/progress.json?_='+Date.now());
+      shelfInfo[b.id]={total:Number(p.chapters_done)||0,chars:Number(p.total_chars)||0};
+    }catch(e){}
+  }));
+  updateShelfBadge();
+  if(S.panel==='books')renderBooks();
+}
+function unreadOf(b){
+  const info=shelfInfo[b.id];
+  if(!info||!info.total)return null;
+  const rd=store.get('read:'+b.id,b.id==='book01'?store.get('read',[]):[]);
+  const readN=Array.isArray(rd)?rd.length:0;
+  const prog=store.get('progress:'+b.id,b.id==='book01'?store.get('progress',null):null);
+  const pos=prog&&Number.isInteger(prog.idx)?prog.idx+1:0;
+  return Math.max(0,info.total-Math.max(readN,pos));
+}
+function updateShelfBadge(){
+  const known=store.get('shelfKnown',{});
+  let n=0;
+  BOOKS.forEach(function(b){
+    const info=shelfInfo[b.id];
+    if(info&&known[b.id]!=null)n+=Math.max(0,info.total-known[b.id]);
+  });
+  el.shelfBadge.hidden=!n;
+  el.shelfBadge.textContent=n>99?'99+':String(n);
+  el.btnBooks.title=n?'有 '+n+' 章新章':'書架';
+}
+function markShelfSeen(){
+  const known={};
+  BOOKS.forEach(function(b){if(shelfInfo[b.id])known[b.id]=shelfInfo[b.id].total;});
+  if(Object.keys(known).length)store.set('shelfKnown',known);
+  updateShelfBadge();
+}
+async function checkAllBooks(notify){
+  const known=store.get('shelfKnown',{});
+  const before={};
+  BOOKS.forEach(function(b){before[b.id]=shelfInfo[b.id]?shelfInfo[b.id].total:null;});
+  await fetchShelf();
+  let msgs=[];
+  BOOKS.forEach(function(b){
+    const info=shelfInfo[b.id];
+    const base=known[b.id]!=null?known[b.id]:before[b.id];
+    if(info&&base!=null&&info.total>base)msgs.push('《'+b.title+'》新增 '+(info.total-base)+' 章（最新第'+info.total+'章）');
+  });
+  if(msgs.length){
+    toast('追更：'+msgs.join('；'),{label:'看書架',action:function(){openPanel('books');},ms:9000});
+    if(notify&&'Notification' in window&&Notification.permission==='granted'&&document.visibilityState!=='visible'){
+      try{new Notification('小說有新章',{body:msgs.join('\n')});}catch(e){}
+    }
+  }
+  return msgs.length;
+}
 function renderBooks(){
   el.bookList.innerHTML=BOOKS.map(function(b){
     const p=store.get('progress:'+b.id,b.id==='book01'?store.get('progress',null):null);
     const pos=p&&Number.isInteger(p.idx)?'讀到第 '+(p.idx+1)+' 章':'尚未開始';
-    return '<button class="bk'+(b.id===S.bookId?' cur':'')+'" type="button" data-book="'+b.id+'"><b>《'+esc(b.title)+'》'+(b.id===S.bookId?'（目前）':'')+'</b><small>'+b.id+' · '+pos+'</small></button>';
+    const info=shelfInfo[b.id];
+    const latest=info&&info.total?'最新第 '+info.total+' 章':'最新章載入中…';
+    const un=unreadOf(b);
+    const unHtml=un==null?'':(un>0?' · <span class="un">未讀 '+un+' 章</span>':' · 已追平');
+    return '<button class="card'+(b.id===S.bookId?' cur':'')+'" type="button" data-book="'+b.id+'">'
+      +'<span class="cover" style="background:'+b.color+'">'+esc(b.title)
+      +'<img src="'+DATA_BASE+'books/'+b.id+'/cover.png" alt="" loading="lazy" onerror="this.remove()"></span>'
+      +'<span class="cb"><b>《'+esc(b.title)+'》'+(b.id===S.bookId?'（目前）':'')+'</b>'
+      +'<small>'+esc(b.desc)+'</small>'
+      +'<small>'+latest+unHtml+'</small>'
+      +'<small>'+b.id+' · '+pos+'</small></span></button>';
   }).join('');
+  updateNotifyBtn();
+}
+function updateNotifyBtn(){
+  if(!el.btnNotify)return;
+  if(!('Notification' in window)){el.btnNotify.textContent='此瀏覽器不支援通知';el.btnNotify.disabled=true;return;}
+  el.btnNotify.textContent=Notification.permission==='granted'?'新章通知已開啟':(Notification.permission==='denied'?'通知已被封鎖（請到瀏覽器設定開啟）':'開啟新章通知');
 }
 function loadBookState(){
   const old=S.bookId==='book01';
@@ -837,7 +935,8 @@ function renderSearch(){
   el.sStop.hidden=!s.running;
   const arr=Array.from(s.results.values()).sort(function(a,b){return a.order-b.order;});
   const total=arr.reduce(function(a,r){return a+r.count;},0);
-  let html='<div class="sum">「'+esc(s.kw)+'」共 '+total+' 處，分布於 '+arr.length+' 章</div>';
+  let html='<div class="sum">「'+esc(s.kw)+'」共 '+total+' 處，分布於 '+arr.length+' 章'
+    +(arr.length?'；首次出現：'+esc(arr[0].title)+'；最近出現：'+esc(arr[arr.length-1].title):'')+'</div>';
   if(!arr.length&&!s.running)html+='<p class="empty">找不到符合的內容。</p>';
   arr.slice(0,300).forEach(function(r){
     html+='<div class="res"><button class="rh" type="button" data-path="'+esc(r.path)+'" data-n="0"><b>'+esc(r.title)+'</b><span>'+r.count+' 處</span></button>';
@@ -851,6 +950,54 @@ function renderSearch(){
   const st=el.sList.scrollTop;
   el.sList.innerHTML=html;
   el.sList.scrollTop=st;
+}
+
+
+/* ---------- 聽書 TTS ---------- */
+const TTS={on:false,playing:false,paras:[],i:0,rate:1};
+function ttsStop(){
+  TTS.playing=false;TTS.on=false;
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  el.ttsPlay.textContent='▶ 播放';
+  el.ttsPos.textContent='';
+}
+function ttsSpeakFrom(i){
+  if(!('speechSynthesis' in window)){toast('此瀏覽器不支援語音朗讀');return;}
+  speechSynthesis.cancel();
+  TTS.i=i;TTS.playing=true;TTS.on=true;
+  el.ttsPlay.textContent='⏸ 暫停';
+  const step=function(){
+    if(!TTS.playing)return;
+    if(TTS.i>=TTS.paras.length){ttsStop();toast('本章朗讀完畢');return;}
+    el.ttsPos.textContent=(TTS.i+1)+' / '+TTS.paras.length+' 段';
+    const u=new SpeechSynthesisUtterance(TTS.paras[TTS.i]);
+    u.lang='zh-TW';u.rate=TTS.rate;
+    const vs=speechSynthesis.getVoices().filter(function(v){return /^zh/i.test(v.lang);});
+    if(vs.length)u.voice=vs[0];
+    u.onend=function(){if(TTS.playing){TTS.i++;step();}};
+    u.onerror=function(){if(TTS.playing){TTS.i++;step();}};
+    speechSynthesis.speak(u);
+  };
+  step();
+}
+function ttsToggleBar(){
+  const bar=el.ttsbar;
+  bar.hidden=!bar.hidden;
+  if(bar.hidden){ttsStop();return;}
+  if(!S.cur||!S.ready){toast('章節尚未載入');bar.hidden=true;return;}
+  const ps=Array.from(el.art.querySelectorAll('p')).map(function(p){return p.textContent.trim();}).filter(Boolean);
+  TTS.paras=[S.cur.title].concat(ps);
+  TTS.i=0;
+  el.ttsPos.textContent='共 '+TTS.paras.length+' 段';
+}
+function ttsPlayPause(){
+  if(!('speechSynthesis' in window)){toast('此瀏覽器不支援語音朗讀');return;}
+  if(TTS.playing&&speechSynthesis.speaking&&!speechSynthesis.paused){
+    speechSynthesis.pause();TTS.playing=false;el.ttsPlay.textContent='▶ 繼續';return;
+  }
+  if(speechSynthesis.paused){speechSynthesis.resume();TTS.playing=true;el.ttsPlay.textContent='⏸ 暫停';return;}
+  if(!TTS.paras.length)ttsToggleBar();
+  ttsSpeakFrom(TTS.i||0);
 }
 
 /* ---------- 設定 ---------- */
@@ -894,6 +1041,18 @@ function buildThemes(){
 /* ---------- 事件 ---------- */
 function bind(){
   el.btnBooks.onclick=function(){openPanel('books');};
+  el.btnNotify.onclick=async function(){
+    if(!('Notification' in window)){toast('此瀏覽器不支援通知');return;}
+    const r=await Notification.requestPermission();
+    updateNotifyBtn();
+    toast(r==='granted'?'新章通知已開啟，追更檢查中':'未開啟通知，仍會在書架顯示新章徽章');
+    if(r==='granted')checkAllBooks(true);
+  };
+  el.btnShelfRefresh.onclick=function(){fetchShelf().then(function(){renderBooks();toast('書架已重新整理');});};
+  el.btnTts.onclick=ttsToggleBar;
+  el.ttsPlay.onclick=ttsPlayPause;
+  el.ttsStop.onclick=function(){ttsStop();el.ttsbar.hidden=true;};
+  el.ttsRate.onchange=function(){TTS.rate=+el.ttsRate.value||1;if(TTS.playing)ttsSpeakFrom(TTS.i);};
   el.bookList.addEventListener('click',function(e){
     const b=e.target.closest('[data-book]');
     if(b)switchBook(b.dataset.book);
@@ -1027,7 +1186,7 @@ function bind(){
   });
 
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='visible')checkUpdates(false,true);
+    if(document.visibilityState==='visible'){checkUpdates(false,true);checkAllBooks(true);}
     else saveProgress();
   });
   window.addEventListener('focus',function(){checkUpdates(false,true);});
@@ -1071,6 +1230,8 @@ function init(){
   }
   boot();
   setInterval(function(){checkUpdates(false);},60*1000);
+  fetchShelf();
+  setInterval(function(){checkAllBooks(true);},5*60*1000);
   setInterval(updateStatus,30000);
 }
 init();
