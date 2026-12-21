@@ -2,10 +2,10 @@
   "title": "末班車開往長生站",
   "model": "chatgpt2api/auto",
   "target_chars": 100000000,
-  "total_chars": 8323756,
-  "percent": 8.3238,
-  "chapters_done": 1389,
+  "total_chars": 8331870,
+  "percent": 8.3319,
+  "chapters_done": 1390,
   "status": "running",
   "last_error": "",
-  "updated_at": "2026-12-21T08:05:24+08:00"
+  "updated_at": "2026-12-21T08:06:39+08:00"
 }
