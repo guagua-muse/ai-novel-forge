@@ -2,10 +2,10 @@
   "title": "無限列車售票員",
   "genre": "無限流",
   "target_chars": 100000000,
-  "total_chars": 1782218,
-  "chapters_done": 270,
+  "total_chars": 1801020,
+  "chapters_done": 273,
   "status": "running",
-  "percent": 1.7822,
+  "percent": 1.801,
   "model": "chatgpt2api/auto",
-  "updated_at": "2026-12-23T04:49:53+08:00"
+  "updated_at": "2026-12-23T04:52:19+08:00"
 }
