@@ -2,10 +2,10 @@
   "title": "我在修仙界開早餐店",
   "genre": "修仙日常",
   "target_chars": 100000000,
-  "total_chars": 356347,
-  "chapters_done": 54,
+  "total_chars": 368134,
+  "chapters_done": 56,
   "status": "running",
-  "percent": 0.3563,
+  "percent": 0.3681,
   "model": "chatgpt2api/auto",
-  "updated_at": "2026-12-22T23:28:28+08:00"
+  "updated_at": "2026-12-22T23:30:43+08:00"
 }
