@@ -2,27 +2,27 @@
 
 10 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-23 01:19（Asia/Taipei）
+最後更新：2026-12-23 01:21（Asia/Taipei）
 
-**合計：28,450 章／175,200,644 字／目標 1,000,000,000 字（17.52%）**
+**合計：28,460 章／175,264,143 字／目標 1,000,000,000 字（17.53%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
-| book01 | [《末班車開往長生站》](books/book01/README.md) | 2,909 | 18,528,176 | 18.53% | 第2909章 4,783字 | 84 字/秒 | running |
-| book02 | [《霧港守夜人》](books/book02/README.md) | 2,441 | 17,094,569 | 17.09% | 第2441章 7,408字 | 90 字/秒 | running |
-| book03 | [《星艦拾荒者》](books/book03/README.md) | 3,055 | 17,861,367 | 17.86% | 第3055章 6,431字 | 84 字/秒 | running |
-| book04 | [《青囊藥王傳》](books/book04/README.md) | 2,812 | 16,051,958 | 16.05% | 第2812章 6,105字 | 77 字/秒 | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 3,065 | 18,902,625 | 18.90% | 第3065章 5,381字 | 74 字/秒 | running |
-| book06 | [《龍族幼兒園》](books/book06/README.md) | 2,982 | 17,515,376 | 17.52% | 第2982章 7,504字 | 51 字/秒 | running |
-| book07 | [《重生1998小縣城》](books/book07/README.md) | 2,365 | 14,704,438 | 14.70% | 第2365章 6,564字 | 94 字/秒 | running |
-| book08 | [《深海電台》](books/book08/README.md) | 2,952 | 20,084,414 | 20.08% | 第2952章 9,719字 | 78 字/秒 | running |
-| book09 | [《機甲維修師》](books/book09/README.md) | 2,594 | 14,671,920 | 14.67% | 第2594章 4,986字 | 79 字/秒 | running |
-| book10 | [《仙門外賣員》](books/book10/README.md) | 2,799 | 16,549,301 | 16.55% | 第2799章 6,510字 | 76 字/秒 | running |
-| book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 155 | 1,042,495 | 1.04% | 第155章 5,154字 | 114 字/秒 | running |
-| book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 109 | 723,427 | 0.72% | 第109章 7,992字 | 105 字/秒 | running |
-| book13 | [《無限列車售票員》](books/book13/README.md) | 86 | 574,979 | 0.57% | 第86章 8,317字 | 67 字/秒 | running |
-| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 71 | 499,153 | 0.50% | 第71章 5,619字 | 34 字/秒 | running |
-| book15 | [《末世農場主》](books/book15/README.md) | 55 | 396,446 | 0.40% | 第55章 6,737字 | 32 字/秒 | running |
+| book01 | [《末班車開往長生站》](books/book01/README.md) | 2,910 | 18,534,882 | 18.53% | - | - | running |
+| book02 | [《霧港守夜人》](books/book02/README.md) | 2,442 | 17,101,065 | 17.10% | - | - | running |
+| book03 | [《星艦拾荒者》](books/book03/README.md) | 3,056 | 17,866,280 | 17.87% | - | - | running |
+| book04 | [《青囊藥王傳》](books/book04/README.md) | 2,812 | 16,051,958 | 16.05% | - | - | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 3,066 | 18,909,650 | 18.91% | - | - | running |
+| book06 | [《龍族幼兒園》](books/book06/README.md) | 2,983 | 17,522,234 | 17.52% | - | - | running |
+| book07 | [《重生1998小縣城》](books/book07/README.md) | 2,366 | 14,710,443 | 14.71% | - | - | running |
+| book08 | [《深海電台》](books/book08/README.md) | 2,952 | 20,084,414 | 20.08% | - | - | running |
+| book09 | [《機甲維修師》](books/book09/README.md) | 2,594 | 14,671,920 | 14.67% | - | - | running |
+| book10 | [《仙門外賣員》](books/book10/README.md) | 2,799 | 16,549,301 | 16.55% | - | - | running |
+| book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 157 | 1,054,558 | 1.05% | 第157章 6,036字 | 121 字/秒 | running |
+| book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 109 | 723,427 | 0.72% | - | - | running |
+| book13 | [《無限列車售票員》](books/book13/README.md) | 88 | 588,412 | 0.59% | 第88章 6,897字 | 119 字/秒 | running |
+| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 71 | 499,153 | 0.50% | - | - | running |
+| book15 | [《末世農場主》](books/book15/README.md) | 55 | 396,446 | 0.40% | - | - | running |
 
 ## 說明
 - 每章寫完即提交，提交標題格式 `[bookXX] 第N章（字數）`，說明含模型、輸入/輸出 token、緩存命中、耗時與速度。
