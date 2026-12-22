@@ -2,10 +2,10 @@
   "title": "星艦拾荒者",
   "genre": "科幻冒險",
   "target_chars": 100000000,
-  "total_chars": 15992587,
-  "chapters_done": 2783,
+  "total_chars": 16006276,
+  "chapters_done": 2785,
   "status": "running",
-  "percent": 15.9926,
-  "updated_at": "2026-12-22T17:47:17+08:00",
+  "percent": 16.0063,
+  "updated_at": "2026-12-22T17:49:39+08:00",
   "model": "chatgpt2api/auto"
 }
