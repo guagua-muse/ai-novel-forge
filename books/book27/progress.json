@@ -1,9 +1,9 @@
 {
   "title": "海島求生：我有一艘船",
   "model": "chatgpt2api/auto",
-  "total_chars": 166455,
-  "chapters_done": 24,
-  "percent": 0.1665,
+  "total_chars": 206604,
+  "chapters_done": 30,
+  "percent": 0.2066,
   "status": "running",
-  "updated_at": "2026-12-24T21:29:37+08:00"
+  "updated_at": "2026-12-24T21:38:10+08:00"
 }
