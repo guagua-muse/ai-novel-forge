@@ -1,9 +1,9 @@
 {
   "title": "御獸師的快樂日常",
   "model": "chatgpt2api/auto",
-  "total_chars": 376474,
-  "chapters_done": 56,
-  "percent": 0.3765,
+  "total_chars": 403048,
+  "chapters_done": 60,
+  "percent": 0.403,
   "status": "running",
-  "updated_at": "2026-12-24T21:35:50+08:00"
+  "updated_at": "2026-12-24T21:41:13+08:00"
 }
