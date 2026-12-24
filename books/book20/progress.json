@@ -1,9 +1,9 @@
 {
   "title": "霓虹江湖",
   "model": "chatgpt2api/auto",
-  "total_chars": 142273,
-  "chapters_done": 20,
-  "percent": 0.1423,
+  "total_chars": 162059,
+  "chapters_done": 23,
+  "percent": 0.1621,
   "status": "running",
-  "updated_at": "2026-12-24T21:40:36+08:00"
+  "updated_at": "2026-12-24T22:34:29+08:00"
 }
