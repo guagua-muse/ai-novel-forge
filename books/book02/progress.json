@@ -2,10 +2,10 @@
   "title": "霧港守夜人",
   "genre": "懸疑推理",
   "target_chars": 100000000,
-  "total_chars": 26310711,
-  "chapters_done": 3591,
+  "total_chars": 26326398,
+  "chapters_done": 3593,
   "status": "running",
-  "percent": 26.3107,
-  "updated_at": "2026-12-24T12:10:29+08:00",
+  "percent": 26.3264,
+  "updated_at": "2026-12-24T12:16:15+08:00",
   "model": "chatgpt2api/auto"
 }
