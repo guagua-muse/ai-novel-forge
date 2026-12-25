@@ -2,26 +2,26 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-26 00:28（Asia/Taipei）
+最後更新：2026-12-26 00:30（Asia/Taipei）
 
-**合計：55,977 章／368,982,061 字／目標 3,000,000,000 字（12.30%）**
+**合計：55,994 章／369,101,103 字／目標 3,000,000,000 字（12.30%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
-| book01 | [《末班車開往長生站》](books/book01/README.md) | 4,651 | 30,817,579 | 30.82% | - | - | running |
-| book02 | [《霧港守夜人》](books/book02/README.md) | 4,051 | 29,791,605 | 29.79% | 第4051章 6,333字 | 122 字/秒 | running |
-| book03 | [《星艦拾荒者》](books/book03/README.md) | 4,525 | 28,301,944 | 28.30% | - | - | running |
+| book01 | [《末班車開往長生站》](books/book01/README.md) | 4,652 | 30,825,808 | 30.83% | 第4652章 8,229字 | 143 字/秒 | running |
+| book02 | [《霧港守夜人》](books/book02/README.md) | 4,052 | 29,797,860 | 29.80% | 第4052章 6,255字 | 167 字/秒 | running |
+| book03 | [《星艦拾荒者》](books/book03/README.md) | 4,526 | 28,313,229 | 28.31% | 第4526章 11,285字 | 153 字/秒 | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,369 | 26,809,317 | 26.81% | 第4369章 6,178字 | 127 字/秒 | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 4,697 | 30,400,550 | 30.40% | - | - | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 4,699 | 30,413,258 | 30.41% | 第4699章 6,278字 | 71 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 4,582 | 28,334,599 | 28.33% | - | - | running |
-| book07 | [《重生1998小縣城》](books/book07/README.md) | 4,140 | 27,301,463 | 27.30% | - | - | running |
+| book07 | [《重生1998小縣城》](books/book07/README.md) | 4,141 | 27,307,894 | 27.31% | 第4141章 6,431字 | 123 字/秒 | running |
 | book08 | [《深海電台》](books/book08/README.md) | 4,402 | 32,104,787 | 32.10% | 第4402章 7,275字 | 96 字/秒 | running |
-| book09 | [《機甲維修師》](books/book09/README.md) | 3,856 | 23,396,830 | 23.40% | - | - | running |
+| book09 | [《機甲維修師》](books/book09/README.md) | 3,858 | 23,409,410 | 23.41% | 第3858章 6,852字 | 70 字/秒 | running |
 | book10 | [《仙門外賣員》](books/book10/README.md) | 4,423 | 27,559,075 | 27.56% | - | - | running |
 | book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 2,516 | 17,538,625 | 17.54% | - | - | running |
 | book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 2,402 | 15,919,023 | 15.92% | 第2402章 6,972字 | 127 字/秒 | running |
-| book13 | [《無限列車售票員》](books/book13/README.md) | 2,456 | 16,028,489 | 16.03% | - | - | running |
-| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,236 | 16,226,627 | 16.23% | - | - | running |
+| book13 | [《無限列車售票員》](books/book13/README.md) | 2,459 | 16,049,861 | 16.05% | 第2459章 6,355字 | 119 字/秒 | running |
+| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,237 | 16,233,751 | 16.23% | 第2237章 7,124字 | 125 字/秒 | running |
 | book15 | [《末世農場主》](books/book15/README.md) | 1,165 | 8,362,461 | 8.36% | - | - | running |
 | book16 | [《地府夜市擺攤人》](books/book16/README.md) | 90 | 600,616 | 0.60% | - | - | running |
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 175 | 1,165,823 | 1.17% | - | - | running |
@@ -30,14 +30,14 @@
 | book20 | [《霓虹江湖》](books/book20/README.md) | 54 | 371,211 | 0.37% | - | - | running |
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 98 | 655,968 | 0.66% | - | - | running |
 | book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 179 | 1,104,429 | 1.10% | 第179章 6,533字 | 136 字/秒 | running |
-| book23 | [《大唐小縣令》](books/book23/README.md) | 217 | 1,513,872 | 1.51% | 第217章 6,011字 | 80 字/秒 | running |
+| book23 | [《大唐小縣令》](books/book23/README.md) | 218 | 1,520,753 | 1.52% | 第218章 6,881字 | 72 字/秒 | running |
 | book24 | [《我在異世界開民宿》](books/book24/README.md) | 101 | 675,122 | 0.68% | 第101章 10,142字 | 95 字/秒 | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 41 | 297,389 | 0.30% | - | - | running |
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 26 | 205,842 | 0.21% | - | - | running |
-| book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 67 | 456,716 | 0.46% | - | - | running |
-| book28 | [《龍王贅婿的退休日常》](books/book28/README.md) | 202 | 1,277,501 | 1.28% | - | - | running |
+| book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 68 | 462,107 | 0.46% | 第68章 5,391字 | 42 字/秒 | running |
+| book28 | [《龍王贅婿的退休日常》](books/book28/README.md) | 204 | 1,290,467 | 1.29% | 第204章 6,471字 | 72 字/秒 | running |
 | book29 | [《時間當鋪》](books/book29/README.md) | 121 | 821,604 | 0.82% | 第121章 7,308字 | 139 字/秒 | running |
-| book30 | [《宇宙快遞員》](books/book30/README.md) | 57 | 383,756 | 0.38% | 第57章 5,859字 | 125 字/秒 | running |
+| book30 | [《宇宙快遞員》](books/book30/README.md) | 58 | 391,576 | 0.39% | 第58章 7,820字 | 76 字/秒 | running |
 
 ## 說明
 - 每章寫完即提交，提交標題格式 `[bookXX] 第N章（字數）`，說明含模型、輸入/輸出 token、緩存命中、耗時與速度。
