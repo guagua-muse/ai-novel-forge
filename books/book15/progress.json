@@ -2,10 +2,10 @@
   "title": "末世農場主",
   "genre": "末世種田",
   "target_chars": 100000000,
-  "total_chars": 8239299,
-  "chapters_done": 1147,
+  "total_chars": 8259564,
+  "chapters_done": 1150,
   "status": "running",
-  "percent": 8.2393,
+  "percent": 8.2596,
   "model": "chatgpt2api/auto",
-  "updated_at": "2026-12-25T20:59:12+08:00"
+  "updated_at": "2026-12-25T21:21:19+08:00"
 }
