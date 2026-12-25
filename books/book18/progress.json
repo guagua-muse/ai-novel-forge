@@ -1,9 +1,9 @@
 {
   "title": "末日郵差",
   "model": "chatgpt2api/auto",
-  "total_chars": 204867,
-  "chapters_done": 29,
-  "percent": 0.2049,
+  "total_chars": 211992,
+  "chapters_done": 30,
+  "percent": 0.212,
   "status": "running",
-  "updated_at": "2026-12-25T23:50:06+08:00"
+  "updated_at": "2026-12-26T00:32:38+08:00"
 }
