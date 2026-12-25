@@ -1,9 +1,9 @@
 {
   "title": "我有一座神級圖書館",
   "model": "chatgpt2api/auto",
-  "total_chars": 238723,
-  "chapters_done": 33,
-  "percent": 0.2387,
+  "total_chars": 252517,
+  "chapters_done": 35,
+  "percent": 0.2525,
   "status": "running",
-  "updated_at": "2026-12-25T21:27:08+08:00"
+  "updated_at": "2026-12-25T21:40:47+08:00"
 }
