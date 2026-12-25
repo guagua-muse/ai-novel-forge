@@ -2,10 +2,10 @@
   "title": "捷運末班車的失物招領處",
   "genre": "都市奇幻",
   "target_chars": 100000000,
-  "total_chars": 17862027,
-  "chapters_done": 2561,
+  "total_chars": 17868913,
+  "chapters_done": 2562,
   "status": "running",
-  "percent": 17.862,
+  "percent": 17.8689,
   "model": "chatgpt2api/auto",
-  "updated_at": "2026-12-26T02:50:53+08:00"
+  "updated_at": "2026-12-26T03:33:39+08:00"
 }
