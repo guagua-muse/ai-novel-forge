@@ -2,10 +2,10 @@
   "title": "龍族幼兒園",
   "genre": "奇幻輕鬆",
   "target_chars": 100000000,
-  "total_chars": 28882689,
-  "chapters_done": 4667,
+  "total_chars": 28887920,
+  "chapters_done": 4668,
   "status": "running",
-  "percent": 28.8827,
-  "updated_at": "2026-12-26T06:39:05+08:00",
+  "percent": 28.8879,
+  "updated_at": "2026-12-26T06:41:20+08:00",
   "model": "chatgpt2api/auto"
 }
