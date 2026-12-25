@@ -1,9 +1,9 @@
 {
   "title": "地府夜市擺攤人",
   "model": "chatgpt2api/auto",
-  "total_chars": 571600,
-  "chapters_done": 85,
-  "percent": 0.5716,
+  "total_chars": 577496,
+  "chapters_done": 86,
+  "percent": 0.5775,
   "status": "running",
-  "updated_at": "2026-12-25T23:45:48+08:00"
+  "updated_at": "2026-12-25T23:51:34+08:00"
 }
