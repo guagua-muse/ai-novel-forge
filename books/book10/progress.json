@@ -2,10 +2,10 @@
   "title": "仙門外賣員",
   "genre": "修仙日常",
   "target_chars": 100000000,
-  "total_chars": 27884599,
-  "chapters_done": 4475,
+  "total_chars": 27890749,
+  "chapters_done": 4476,
   "status": "running",
-  "percent": 27.8846,
-  "updated_at": "2026-12-26T03:50:30+08:00",
+  "percent": 27.8907,
+  "updated_at": "2026-12-26T04:14:38+08:00",
   "model": "chatgpt2api/auto"
 }
