@@ -2,10 +2,10 @@
   "title": "機甲維修師",
   "genre": "星際機甲",
   "target_chars": 100000000,
-  "total_chars": 23366703,
-  "chapters_done": 3851,
+  "total_chars": 23380453,
+  "chapters_done": 3853,
   "status": "running",
-  "percent": 23.3667,
-  "updated_at": "2026-12-25T23:48:20+08:00",
+  "percent": 23.3805,
+  "updated_at": "2026-12-25T23:50:22+08:00",
   "model": "chatgpt2api/auto"
 }
