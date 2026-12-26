@@ -2,17 +2,17 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-26 11:20（Asia/Taipei）
+最後更新：2026-12-26 11:22（Asia/Taipei）
 
-**合計：58,690 章／387,637,999 字／目標 3,000,000,000 字（12.92%）**
+**合計：58,693 章／387,656,356 字／目標 3,000,000,000 字（12.92%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
 | book01 | [《末班車開往長生站》](books/book01/README.md) | 4,770 | 31,737,840 | 31.74% | 第4770章 5,543字 | 142 字/秒 | running |
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,188 | 30,844,968 | 30.84% | - | - | running |
-| book03 | [《星艦拾荒者》](books/book03/README.md) | 4,640 | 29,083,960 | 29.08% | 第4640章 7,710字 | 155 字/秒 | running |
+| book03 | [《星艦拾荒者》](books/book03/README.md) | 4,641 | 29,090,533 | 29.09% | 第4641章 6,573字 | 149 字/秒 | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,482 | 27,567,983 | 27.57% | - | - | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 4,823 | 31,269,705 | 31.27% | - | - | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 4,824 | 31,275,447 | 31.28% | 第4824章 5,742字 | 147 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 4,712 | 29,189,233 | 29.19% | - | - | running |
 | book07 | [《重生1998小縣城》](books/book07/README.md) | 4,261 | 28,115,319 | 28.12% | 第4261章 7,207字 | 147 字/秒 | running |
 | book08 | [《深海電台》](books/book08/README.md) | 4,516 | 32,958,820 | 32.96% | 第4516章 10,699字 | 102 字/秒 | running |
@@ -29,7 +29,7 @@
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 68 | 488,101 | 0.49% | - | - | running |
 | book20 | [《霓虹江湖》](books/book20/README.md) | 79 | 535,301 | 0.54% | - | - | running |
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 127 | 856,581 | 0.86% | - | - | running |
-| book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 300 | 1,896,580 | 1.90% | - | - | running |
+| book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 301 | 1,902,622 | 1.90% | 第301章 6,042字 | 142 字/秒 | running |
 | book23 | [《大唐小縣令》](books/book23/README.md) | 340 | 2,365,705 | 2.37% | - | - | running |
 | book24 | [《我在異世界開民宿》](books/book24/README.md) | 221 | 1,510,510 | 1.51% | - | - | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 52 | 370,240 | 0.37% | - | - | running |
