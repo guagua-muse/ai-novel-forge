@@ -2,15 +2,15 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-26 18:17（Asia/Taipei）
+最後更新：2026-12-26 18:19（Asia/Taipei）
 
-**合計：58,720 章／387,843,289 字／目標 3,000,000,000 字（12.93%）**
+**合計：58,723 章／387,865,177 字／目標 3,000,000,000 字（12.93%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
 | book01 | [《末班車開往長生站》](books/book01/README.md) | 4,771 | 31,744,567 | 31.74% | 第4771章 6,727字 | 123 字/秒 | running |
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,190 | 30,858,603 | 30.86% | 第4190章 6,065字 | 134 字/秒 | running |
-| book03 | [《星艦拾荒者》](books/book03/README.md) | 4,641 | 29,090,533 | 29.09% | - | - | running |
+| book03 | [《星艦拾荒者》](books/book03/README.md) | 4,642 | 29,096,406 | 29.10% | 第4642章 5,873字 | 101 字/秒 | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,482 | 27,567,983 | 27.57% | - | - | running |
 | book05 | [《末日便利商店》](books/book05/README.md) | 4,825 | 31,283,150 | 31.28% | 第4825章 7,703字 | 132 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 4,712 | 29,189,233 | 29.19% | - | - | running |
@@ -31,11 +31,11 @@
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 127 | 856,581 | 0.86% | - | - | running |
 | book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 302 | 1,909,612 | 1.91% | 第302章 6,990字 | 128 字/秒 | running |
 | book23 | [《大唐小縣令》](books/book23/README.md) | 344 | 2,393,698 | 2.39% | 第344章 7,235字 | 88 字/秒 | running |
-| book24 | [《我在異世界開民宿》](books/book24/README.md) | 222 | 1,517,786 | 1.52% | - | - | running |
+| book24 | [《我在異世界開民宿》](books/book24/README.md) | 223 | 1,526,309 | 1.53% | 第223章 8,523字 | 93 字/秒 | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 52 | 370,240 | 0.37% | - | - | running |
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 38 | 290,440 | 0.29% | - | - | running |
 | book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 109 | 731,722 | 0.73% | - | - | running |
-| book28 | [《龍王贅婿的退休日常》](books/book28/README.md) | 322 | 2,066,152 | 2.07% | - | - | running |
+| book28 | [《龍王贅婿的退休日常》](books/book28/README.md) | 323 | 2,073,644 | 2.07% | 第323章 7,492字 | 95 字/秒 | running |
 | book29 | [《時間當鋪》](books/book29/README.md) | 220 | 1,509,947 | 1.51% | - | - | running |
 | book30 | [《宇宙快遞員》](books/book30/README.md) | 110 | 751,546 | 0.75% | - | - | running |
 
