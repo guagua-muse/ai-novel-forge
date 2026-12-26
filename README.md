@@ -2,9 +2,9 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-26 11:22（Asia/Taipei）
+最後更新：2026-12-26 11:24（Asia/Taipei）
 
-**合計：58,693 章／387,656,356 字／目標 3,000,000,000 字（12.92%）**
+**合計：58,697 章／387,683,653 字／目標 3,000,000,000 字（12.92%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
@@ -17,11 +17,11 @@
 | book07 | [《重生1998小縣城》](books/book07/README.md) | 4,261 | 28,115,319 | 28.12% | 第4261章 7,207字 | 147 字/秒 | running |
 | book08 | [《深海電台》](books/book08/README.md) | 4,516 | 32,958,820 | 32.96% | 第4516章 10,699字 | 102 字/秒 | running |
 | book09 | [《機甲維修師》](books/book09/README.md) | 3,927 | 23,855,922 | 23.86% | - | - | running |
-| book10 | [《仙門外賣員》](books/book10/README.md) | 4,537 | 28,275,495 | 28.28% | - | - | running |
+| book10 | [《仙門外賣員》](books/book10/README.md) | 4,538 | 28,281,103 | 28.28% | 第4538章 5,608字 | 139 字/秒 | running |
 | book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 2,647 | 18,480,979 | 18.48% | - | - | running |
-| book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 2,527 | 16,766,378 | 16.77% | - | - | running |
+| book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 2,528 | 16,773,790 | 16.77% | 第2528章 7,412字 | 150 字/秒 | running |
 | book13 | [《無限列車售票員》](books/book13/README.md) | 2,600 | 16,967,623 | 16.97% | - | - | running |
-| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,357 | 17,116,125 | 17.12% | - | - | running |
+| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,358 | 17,124,492 | 17.12% | 第2358章 8,367字 | 152 字/秒 | running |
 | book15 | [《末世農場主》](books/book15/README.md) | 1,189 | 8,524,395 | 8.52% | - | - | running |
 | book16 | [《地府夜市擺攤人》](books/book16/README.md) | 167 | 1,117,376 | 1.12% | - | - | running |
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 313 | 2,054,844 | 2.05% | - | - | running |
@@ -30,7 +30,7 @@
 | book20 | [《霓虹江湖》](books/book20/README.md) | 79 | 535,301 | 0.54% | - | - | running |
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 127 | 856,581 | 0.86% | - | - | running |
 | book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 301 | 1,902,622 | 1.90% | 第301章 6,042字 | 142 字/秒 | running |
-| book23 | [《大唐小縣令》](books/book23/README.md) | 340 | 2,365,705 | 2.37% | - | - | running |
+| book23 | [《大唐小縣令》](books/book23/README.md) | 341 | 2,371,615 | 2.37% | 第341章 5,910字 | 148 字/秒 | running |
 | book24 | [《我在異世界開民宿》](books/book24/README.md) | 221 | 1,510,510 | 1.51% | - | - | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 52 | 370,240 | 0.37% | - | - | running |
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 38 | 290,440 | 0.29% | - | - | running |
