@@ -1,9 +1,9 @@
 {
   "title": "宇宙快遞員",
   "model": "chatgpt2api/auto",
-  "total_chars": 874240,
-  "chapters_done": 127,
-  "percent": 0.8742,
+  "total_chars": 881610,
+  "chapters_done": 128,
+  "percent": 0.8816,
   "status": "running",
-  "updated_at": "2026-12-27T01:26:49+08:00"
+  "updated_at": "2026-12-27T01:40:50+08:00"
 }
