@@ -2,19 +2,19 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-26 18:11（Asia/Taipei）
+最後更新：2026-12-26 18:13（Asia/Taipei）
 
-**合計：58,712 章／387,790,137 字／目標 3,000,000,000 字（12.93%）**
+**合計：58,716 章／387,814,955 字／目標 3,000,000,000 字（12.93%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
 | book01 | [《末班車開往長生站》](books/book01/README.md) | 4,771 | 31,744,567 | 31.74% | 第4771章 6,727字 | 123 字/秒 | running |
-| book02 | [《霧港守夜人》](books/book02/README.md) | 4,189 | 30,852,538 | 30.85% | - | - | running |
+| book02 | [《霧港守夜人》](books/book02/README.md) | 4,190 | 30,858,603 | 30.86% | 第4190章 6,065字 | 134 字/秒 | running |
 | book03 | [《星艦拾荒者》](books/book03/README.md) | 4,641 | 29,090,533 | 29.09% | - | - | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,482 | 27,567,983 | 27.57% | - | - | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 4,824 | 31,275,447 | 31.28% | - | - | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 4,825 | 31,283,150 | 31.28% | 第4825章 7,703字 | 132 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 4,712 | 29,189,233 | 29.19% | - | - | running |
-| book07 | [《重生1998小縣城》](books/book07/README.md) | 4,262 | 28,121,220 | 28.12% | - | - | running |
+| book07 | [《重生1998小縣城》](books/book07/README.md) | 4,263 | 28,126,954 | 28.13% | 第4263章 5,734字 | 129 字/秒 | running |
 | book08 | [《深海電台》](books/book08/README.md) | 4,518 | 32,976,054 | 32.98% | 第4518章 9,107字 | 144 字/秒 | running |
 | book09 | [《機甲維修師》](books/book09/README.md) | 3,928 | 23,861,502 | 23.86% | - | - | running |
 | book10 | [《仙門外賣員》](books/book10/README.md) | 4,539 | 28,288,130 | 28.29% | 第4539章 7,027字 | 133 字/秒 | running |
@@ -24,7 +24,7 @@
 | book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,358 | 17,124,492 | 17.12% | - | - | running |
 | book15 | [《末世農場主》](books/book15/README.md) | 1,189 | 8,524,395 | 8.52% | - | - | running |
 | book16 | [《地府夜市擺攤人》](books/book16/README.md) | 168 | 1,122,899 | 1.12% | - | - | running |
-| book17 | [《劍仙的退休生活》](books/book17/README.md) | 313 | 2,054,844 | 2.05% | - | - | running |
+| book17 | [《劍仙的退休生活》](books/book17/README.md) | 314 | 2,060,160 | 2.06% | 第314章 5,316字 | 124 字/秒 | running |
 | book18 | [《末日郵差》](books/book18/README.md) | 49 | 347,327 | 0.35% | - | - | running |
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 69 | 494,903 | 0.49% | 第69章 6,802字 | 126 字/秒 | running |
 | book20 | [《霓虹江湖》](books/book20/README.md) | 79 | 535,301 | 0.54% | - | - | running |
