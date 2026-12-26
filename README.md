@@ -2,13 +2,13 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-26 18:09（Asia/Taipei）
+最後更新：2026-12-26 18:11（Asia/Taipei）
 
-**合計：58,708 章／387,763,754 字／目標 3,000,000,000 字（12.93%）**
+**合計：58,712 章／387,790,137 字／目標 3,000,000,000 字（12.93%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
-| book01 | [《末班車開往長生站》](books/book01/README.md) | 4,770 | 31,737,840 | 31.74% | - | - | running |
+| book01 | [《末班車開往長生站》](books/book01/README.md) | 4,771 | 31,744,567 | 31.74% | 第4771章 6,727字 | 123 字/秒 | running |
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,189 | 30,852,538 | 30.85% | - | - | running |
 | book03 | [《星艦拾荒者》](books/book03/README.md) | 4,641 | 29,090,533 | 29.09% | - | - | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,482 | 27,567,983 | 27.57% | - | - | running |
@@ -26,11 +26,11 @@
 | book16 | [《地府夜市擺攤人》](books/book16/README.md) | 168 | 1,122,899 | 1.12% | - | - | running |
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 313 | 2,054,844 | 2.05% | - | - | running |
 | book18 | [《末日郵差》](books/book18/README.md) | 49 | 347,327 | 0.35% | - | - | running |
-| book19 | [《我有一座神級圖書館》](books/book19/README.md) | 68 | 488,101 | 0.49% | - | - | running |
+| book19 | [《我有一座神級圖書館》](books/book19/README.md) | 69 | 494,903 | 0.49% | 第69章 6,802字 | 126 字/秒 | running |
 | book20 | [《霓虹江湖》](books/book20/README.md) | 79 | 535,301 | 0.54% | - | - | running |
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 127 | 856,581 | 0.86% | - | - | running |
-| book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 301 | 1,902,622 | 1.90% | - | - | running |
-| book23 | [《大唐小縣令》](books/book23/README.md) | 342 | 2,380,599 | 2.38% | - | - | running |
+| book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 302 | 1,909,612 | 1.91% | 第302章 6,990字 | 128 字/秒 | running |
+| book23 | [《大唐小縣令》](books/book23/README.md) | 343 | 2,386,463 | 2.39% | 第343章 5,864字 | 124 字/秒 | running |
 | book24 | [《我在異世界開民宿》](books/book24/README.md) | 222 | 1,517,786 | 1.52% | - | - | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 52 | 370,240 | 0.37% | - | - | running |
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 38 | 290,440 | 0.29% | - | - | running |
