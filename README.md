@@ -2,15 +2,15 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-27 18:18（Asia/Taipei）
+最後更新：2026-12-27 18:20（Asia/Taipei）
 
-**合計：62,958 章／417,133,021 字／目標 3,000,000,000 字（13.90%）**
+**合計：62,963 章／417,167,445 字／目標 3,000,000,000 字（13.91%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
 | book01 | [《末班車開往長生站》](books/book01/README.md) | 4,951 | 33,081,037 | 33.08% | 第4951章 5,887字 | 93 字/秒 | running |
-| book02 | [《霧港守夜人》](books/book02/README.md) | 4,396 | 32,455,095 | 32.46% | - | - | running |
-| book03 | [《星艦拾荒者》](books/book03/README.md) | 4,805 | 30,170,491 | 30.17% | 第4805章 6,295字 | 123 字/秒 | running |
+| book02 | [《霧港守夜人》](books/book02/README.md) | 4,397 | 32,462,682 | 32.46% | 第4397章 7,587字 | 94 字/秒 | running |
+| book03 | [《星艦拾荒者》](books/book03/README.md) | 4,806 | 30,176,539 | 30.18% | 第4806章 6,048字 | 97 字/秒 | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,635 | 28,620,679 | 28.62% | - | - | running |
 | book05 | [《末日便利商店》](books/book05/README.md) | 5,026 | 32,657,746 | 32.66% | - | - | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 4,904 | 30,437,365 | 30.44% | - | - | running |
@@ -29,12 +29,12 @@
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 91 | 643,574 | 0.64% | - | - | running |
 | book20 | [《霓虹江湖》](books/book20/README.md) | 124 | 828,210 | 0.83% | - | - | running |
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 158 | 1,062,723 | 1.06% | - | - | running |
-| book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 491 | 3,169,793 | 3.17% | 第491章 6,253字 | 125 字/秒 | running |
-| book23 | [《大唐小縣令》](books/book23/README.md) | 538 | 3,692,533 | 3.69% | - | - | running |
+| book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 492 | 3,176,833 | 3.18% | 第492章 7,040字 | 97 字/秒 | running |
+| book23 | [《大唐小縣令》](books/book23/README.md) | 539 | 3,700,209 | 3.70% | 第539章 7,676字 | 95 字/秒 | running |
 | book24 | [《我在異世界開民宿》](books/book24/README.md) | 434 | 3,101,819 | 3.10% | - | - | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 68 | 485,802 | 0.49% | - | - | running |
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 53 | 399,627 | 0.40% | - | - | running |
-| book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 225 | 1,522,624 | 1.52% | 第225章 6,840字 | 128 字/秒 | running |
+| book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 226 | 1,528,697 | 1.53% | 第226章 6,073字 | 93 字/秒 | running |
 | book28 | [《龍王贅婿的退休日常》](books/book28/README.md) | 514 | 3,324,915 | 3.32% | - | - | running |
 | book29 | [《時間當鋪》](books/book29/README.md) | 365 | 2,480,361 | 2.48% | - | - | running |
 | book30 | [《宇宙快遞員》](books/book30/README.md) | 164 | 1,148,023 | 1.15% | - | - | running |
