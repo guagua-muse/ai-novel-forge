@@ -1,9 +1,9 @@
 {
   "title": "大唐小縣令",
   "model": "chatgpt2api/auto",
-  "total_chars": 4396251,
-  "chapters_done": 645,
-  "percent": 4.3963,
+  "total_chars": 4402983,
+  "chapters_done": 646,
+  "percent": 4.403,
   "status": "running",
-  "updated_at": "2026-12-28T03:26:51+08:00"
+  "updated_at": "2026-12-28T03:33:12+08:00"
 }
