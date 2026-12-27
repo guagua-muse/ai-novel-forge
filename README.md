@@ -2,13 +2,13 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-27 18:14（Asia/Taipei）
+最後更新：2026-12-27 18:16（Asia/Taipei）
 
-**合計：62,954 章／417,108,396 字／目標 3,000,000,000 字（13.90%）**
+**合計：62,957 章／417,127,245 字／目標 3,000,000,000 字（13.90%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
-| book01 | [《末班車開往長生站》](books/book01/README.md) | 4,950 | 33,075,150 | 33.08% | 第4950章 8,107字 | 133 字/秒 | running |
+| book01 | [《末班車開往長生站》](books/book01/README.md) | 4,951 | 33,081,037 | 33.08% | 第4951章 5,887字 | 93 字/秒 | running |
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,396 | 32,455,095 | 32.46% | - | - | running |
 | book03 | [《星艦拾荒者》](books/book03/README.md) | 4,805 | 30,170,491 | 30.17% | 第4805章 6,295字 | 123 字/秒 | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,635 | 28,620,679 | 28.62% | - | - | running |
@@ -20,11 +20,11 @@
 | book10 | [《仙門外賣員》](books/book10/README.md) | 4,712 | 29,428,390 | 29.43% | - | - | running |
 | book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 2,868 | 20,081,295 | 20.08% | - | - | running |
 | book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 2,734 | 18,161,343 | 18.16% | - | - | running |
-| book13 | [《無限列車售票員》](books/book13/README.md) | 2,793 | 18,232,162 | 18.23% | - | - | running |
+| book13 | [《無限列車售票員》](books/book13/README.md) | 2,794 | 18,238,568 | 18.24% | 第2794章 6,406字 | 96 字/秒 | running |
 | book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,558 | 18,516,835 | 18.52% | 第2558章 5,472字 | 117 字/秒 | running |
 | book15 | [《末世農場主》](books/book15/README.md) | 1,245 | 8,932,901 | 8.93% | - | - | running |
 | book16 | [《地府夜市擺攤人》](books/book16/README.md) | 301 | 2,026,490 | 2.03% | - | - | running |
-| book17 | [《劍仙的退休生活》](books/book17/README.md) | 547 | 3,572,569 | 3.57% | - | - | running |
+| book17 | [《劍仙的退休生活》](books/book17/README.md) | 548 | 3,579,125 | 3.58% | 第548章 6,556字 | 92 字/秒 | running |
 | book18 | [《末日郵差》](books/book18/README.md) | 65 | 464,075 | 0.46% | - | - | running |
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 91 | 643,574 | 0.64% | - | - | running |
 | book20 | [《霓虹江湖》](books/book20/README.md) | 124 | 828,210 | 0.83% | - | - | running |
