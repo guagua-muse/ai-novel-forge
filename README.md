@@ -2,9 +2,9 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-27 18:24（Asia/Taipei）
+最後更新：2026-12-27 18:26（Asia/Taipei）
 
-**合計：62,967 章／417,192,771 字／目標 3,000,000,000 字（13.91%）**
+**合計：62,970 章／417,213,900 字／目標 3,000,000,000 字（13.91%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
@@ -12,13 +12,13 @@
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,397 | 32,462,682 | 32.46% | 第4397章 7,587字 | 94 字/秒 | running |
 | book03 | [《星艦拾荒者》](books/book03/README.md) | 4,806 | 30,176,539 | 30.18% | 第4806章 6,048字 | 97 字/秒 | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,635 | 28,620,679 | 28.62% | - | - | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 5,026 | 32,657,746 | 32.66% | - | - | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 5,027 | 32,663,623 | 32.66% | 第5027章 5,877字 | 100 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 4,904 | 30,437,365 | 30.44% | - | - | running |
 | book07 | [《重生1998小縣城》](books/book07/README.md) | 4,458 | 29,456,351 | 29.46% | 第4458章 6,910字 | 96 字/秒 | running |
 | book08 | [《深海電台》](books/book08/README.md) | 4,709 | 34,493,858 | 34.49% | 第4709章 5,776字 | 94 字/秒 | running |
 | book09 | [《機甲維修師》](books/book09/README.md) | 4,025 | 24,478,283 | 24.48% | - | - | running |
 | book10 | [《仙門外賣員》](books/book10/README.md) | 4,712 | 29,428,390 | 29.43% | - | - | running |
-| book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 2,868 | 20,081,295 | 20.08% | - | - | running |
+| book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 2,869 | 20,088,632 | 20.09% | 第2869章 7,337字 | 108 字/秒 | running |
 | book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 2,734 | 18,161,343 | 18.16% | - | - | running |
 | book13 | [《無限列車售票員》](books/book13/README.md) | 2,795 | 18,245,079 | 18.25% | 第2795章 6,511字 | 99 字/秒 | running |
 | book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,558 | 18,516,835 | 18.52% | 第2558章 5,472字 | 117 字/秒 | running |
@@ -27,7 +27,7 @@
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 548 | 3,579,125 | 3.58% | 第548章 6,556字 | 92 字/秒 | running |
 | book18 | [《末日郵差》](books/book18/README.md) | 65 | 464,075 | 0.46% | - | - | running |
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 91 | 643,574 | 0.64% | - | - | running |
-| book20 | [《霓虹江湖》](books/book20/README.md) | 124 | 828,210 | 0.83% | - | - | running |
+| book20 | [《霓虹江湖》](books/book20/README.md) | 125 | 836,125 | 0.84% | 第125章 7,915字 | 95 字/秒 | running |
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 158 | 1,062,723 | 1.06% | - | - | running |
 | book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 493 | 3,183,442 | 3.18% | 第493章 6,609字 | 76 字/秒 | running |
 | book23 | [《大唐小縣令》](books/book23/README.md) | 539 | 3,700,209 | 3.70% | 第539章 7,676字 | 95 字/秒 | running |
