@@ -2,10 +2,10 @@
   "title": "深海電台",
   "genre": "恐怖懸疑",
   "target_chars": 100000000,
-  "total_chars": 35299173,
-  "chapters_done": 4810,
+  "total_chars": 35316148,
+  "chapters_done": 4812,
   "status": "running",
-  "percent": 35.2992,
-  "updated_at": "2026-12-28T03:40:50+08:00",
+  "percent": 35.3161,
+  "updated_at": "2026-12-28T03:44:29+08:00",
   "model": "chatgpt2api/auto"
 }
