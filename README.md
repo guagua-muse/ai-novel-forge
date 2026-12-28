@@ -2,15 +2,15 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-29 04:01（Asia/Taipei）
+最後更新：2026-12-29 04:04（Asia/Taipei）
 
-**合計：68,617 章／455,774,747 字／目標 3,000,000,000 字（15.19%）**
+**合計：68,619 章／455,787,186 字／目標 3,000,000,000 字（15.19%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
 | book01 | [《末班車開往長生站》](books/book01/README.md) | 5,216 | 35,076,133 | 35.08% | - | - | running |
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,654 | 34,371,722 | 34.37% | - | - | running |
-| book03 | [《星艦拾荒者》](books/book03/README.md) | 5,025 | 31,604,708 | 31.60% | - | - | running |
+| book03 | [《星艦拾荒者》](books/book03/README.md) | 5,026 | 31,610,283 | 31.61% | 第5026章 5,575字 | 124 字/秒 | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,839 | 29,986,763 | 29.99% | - | - | running |
 | book05 | [《末日便利商店》](books/book05/README.md) | 5,302 | 34,473,531 | 34.47% | - | - | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 5,148 | 32,007,212 | 32.01% | - | - | running |
@@ -23,7 +23,7 @@
 | book13 | [《無限列車售票員》](books/book13/README.md) | 3,042 | 19,785,681 | 19.79% | - | - | running |
 | book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,824 | 20,349,298 | 20.35% | - | - | running |
 | book15 | [《末世農場主》](books/book15/README.md) | 1,372 | 9,828,825 | 9.83% | - | - | running |
-| book16 | [《地府夜市擺攤人》](books/book16/README.md) | 423 | 2,843,242 | 2.84% | - | - | running |
+| book16 | [《地府夜市擺攤人》](books/book16/README.md) | 424 | 2,850,106 | 2.85% | 第424章 6,864字 | 125 字/秒 | running |
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 844 | 5,471,468 | 5.47% | - | - | running |
 | book18 | [《末日郵差》](books/book18/README.md) | 84 | 596,188 | 0.60% | - | - | running |
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 123 | 868,064 | 0.87% | - | - | running |
