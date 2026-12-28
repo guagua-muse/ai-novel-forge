@@ -2,9 +2,9 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-29 07:26（Asia/Taipei）
+最後更新：2026-12-29 07:29（Asia/Taipei）
 
-**合計：68,835 章／457,354,543 字／目標 3,000,000,000 字（15.25%）**
+**合計：68,837 章／457,366,826 字／目標 3,000,000,000 字（15.25%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
@@ -29,12 +29,12 @@
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 123 | 868,064 | 0.87% | - | - | running |
 | book20 | [《霓虹江湖》](books/book20/README.md) | 194 | 1,293,517 | 1.29% | - | - | running |
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 202 | 1,359,076 | 1.36% | - | - | running |
-| book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 745 | 4,793,117 | 4.79% | - | - | running |
+| book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 746 | 4,799,092 | 4.80% | 第746章 5,975字 | 132 字/秒 | running |
 | book23 | [《大唐小縣令》](books/book23/README.md) | 825 | 5,607,817 | 5.61% | 第825章 6,382字 | 123 字/秒 | running |
 | book24 | [《我在異世界開民宿》](books/book24/README.md) | 724 | 5,220,923 | 5.22% | - | - | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 86 | 617,101 | 0.62% | - | - | running |
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 69 | 517,058 | 0.52% | - | - | running |
-| book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 414 | 2,775,000 | 2.77% | - | - | running |
+| book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 415 | 2,781,308 | 2.78% | 第415章 6,308字 | 137 字/秒 | running |
 | book28 | [《龍王贅婿的退休日常》](books/book28/README.md) | 727 | 4,714,422 | 4.71% | - | - | running |
 | book29 | [《時間當鋪》](books/book29/README.md) | 568 | 3,862,037 | 3.86% | - | - | running |
 | book30 | [《宇宙快遞員》](books/book30/README.md) | 271 | 1,907,058 | 1.91% | 第271章 6,715字 | 143 字/秒 | running |
