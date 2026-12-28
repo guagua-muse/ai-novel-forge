@@ -2,10 +2,10 @@
   "title": "末日便利商店",
   "genre": "末日求生",
   "target_chars": 100000000,
-  "total_chars": 34415874,
-  "chapters_done": 5293,
+  "total_chars": 34422424,
+  "chapters_done": 5294,
   "status": "running",
-  "percent": 34.4159,
-  "updated_at": "2026-12-29T01:38:17+08:00",
+  "percent": 34.4224,
+  "updated_at": "2026-12-29T01:41:02+08:00",
   "model": "chatgpt2api/auto"
 }
