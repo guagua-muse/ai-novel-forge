@@ -2,22 +2,22 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-30 07:07（Asia/Taipei）
+最後更新：2026-12-30 07:09（Asia/Taipei）
 
-**合計：72,230 章／480,923,080 字／目標 3,000,000,000 字（16.03%）**
+**合計：72,234 章／480,951,235 字／目標 3,000,000,000 字（16.03%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
 | book01 | [《末班車開往長生站》](books/book01/README.md) | 5,370 | 36,248,211 | 36.25% | - | - | running |
-| book02 | [《霧港守夜人》](books/book02/README.md) | 4,814 | 35,599,590 | 35.60% | 第4814章 7,200字 | 77 字/秒 | running |
+| book02 | [《霧港守夜人》](books/book02/README.md) | 4,815 | 35,606,299 | 35.61% | 第4815章 6,709字 | 77 字/秒 | running |
 | book03 | [《星艦拾荒者》](books/book03/README.md) | 5,144 | 32,383,839 | 32.38% | - | - | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 5,001 | 31,080,322 | 31.08% | 第5001章 6,321字 | 77 字/秒 | running |
 | book05 | [《末日便利商店》](books/book05/README.md) | 5,483 | 35,676,865 | 35.68% | - | - | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 5,315 | 33,130,897 | 33.13% | 第5315章 7,378字 | 80 字/秒 | running |
-| book07 | [《重生1998小縣城》](books/book07/README.md) | 4,922 | 32,647,271 | 32.65% | - | - | running |
+| book07 | [《重生1998小縣城》](books/book07/README.md) | 4,923 | 32,654,219 | 32.65% | 第4923章 6,948字 | 76 字/秒 | running |
 | book08 | [《深海電台》](books/book08/README.md) | 5,117 | 37,742,059 | 37.74% | - | - | running |
 | book09 | [《機甲維修師》](books/book09/README.md) | 4,246 | 25,901,547 | 25.90% | - | - | running |
-| book10 | [《仙門外賣員》](books/book10/README.md) | 5,071 | 31,762,286 | 31.76% | - | - | running |
+| book10 | [《仙門外賣員》](books/book10/README.md) | 5,072 | 31,769,117 | 31.77% | 第5072章 6,831字 | 84 字/秒 | running |
 | book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 3,294 | 23,165,509 | 23.17% | - | - | running |
 | book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 3,170 | 21,125,691 | 21.13% | 第3170章 8,135字 | 74 字/秒 | running |
 | book13 | [《無限列車售票員》](books/book13/README.md) | 3,224 | 20,960,757 | 20.96% | - | - | running |
@@ -31,7 +31,7 @@
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 224 | 1,502,045 | 1.50% | - | - | running |
 | book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 890 | 5,764,512 | 5.76% | 第890章 5,899字 | 72 字/秒 | running |
 | book23 | [《大唐小縣令》](books/book23/README.md) | 995 | 6,741,321 | 6.74% | 第995章 6,203字 | 71 字/秒 | running |
-| book24 | [《我在異世界開民宿》](books/book24/README.md) | 877 | 6,382,818 | 6.38% | - | - | running |
+| book24 | [《我在異世界開民宿》](books/book24/README.md) | 878 | 6,390,485 | 6.39% | 第878章 7,667字 | 89 字/秒 | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 100 | 722,375 | 0.72% | - | - | running |
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 86 | 643,166 | 0.64% | - | - | running |
 | book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 483 | 3,236,089 | 3.24% | - | - | running |
