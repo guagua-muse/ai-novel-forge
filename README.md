@@ -2,9 +2,9 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-29 19:28（Asia/Taipei）
+最後更新：2026-12-29 19:30（Asia/Taipei）
 
-**合計：69,165 章／459,747,295 字／目標 3,000,000,000 字（15.32%）**
+**合計：69,170 章／459,786,720 字／目標 3,000,000,000 字（15.33%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
@@ -12,17 +12,17 @@
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,685 | 34,622,530 | 34.62% | 第4685章 7,632字 | 126 字/秒 | running |
 | book03 | [《星艦拾荒者》](books/book03/README.md) | 5,049 | 31,772,575 | 31.77% | - | - | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,861 | 30,145,030 | 30.14% | - | - | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 5,327 | 34,647,052 | 34.65% | - | - | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 5,328 | 34,654,146 | 34.65% | 第5328章 7,094字 | 120 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 5,174 | 32,184,055 | 32.18% | - | - | running |
-| book07 | [《重生1998小縣城》](books/book07/README.md) | 4,778 | 31,660,231 | 31.66% | - | - | running |
+| book07 | [《重生1998小縣城》](books/book07/README.md) | 4,779 | 31,669,582 | 31.67% | 第4779章 9,351字 | 129 字/秒 | running |
 | book08 | [《深海電台》](books/book08/README.md) | 5,001 | 36,835,456 | 36.84% | - | - | running |
-| book09 | [《機甲維修師》](books/book09/README.md) | 4,189 | 25,525,470 | 25.53% | - | - | running |
+| book09 | [《機甲維修師》](books/book09/README.md) | 4,190 | 25,531,391 | 25.53% | 第4190章 5,921字 | 124 字/秒 | running |
 | book10 | [《仙門外賣員》](books/book10/README.md) | 4,946 | 30,947,392 | 30.95% | - | - | running |
 | book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 3,154 | 22,195,921 | 22.20% | - | - | running |
 | book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 3,032 | 20,186,984 | 20.19% | - | - | running |
 | book13 | [《無限列車售票員》](books/book13/README.md) | 3,067 | 19,960,559 | 19.96% | - | - | running |
-| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,855 | 20,575,290 | 20.58% | - | - | running |
-| book15 | [《末世農場主》](books/book15/README.md) | 1,381 | 9,894,170 | 9.89% | - | - | running |
+| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,856 | 20,583,057 | 20.58% | 第2856章 7,767字 | 129 字/秒 | running |
+| book15 | [《末世農場主》](books/book15/README.md) | 1,382 | 9,903,462 | 9.90% | 第1382章 9,292字 | 131 字/秒 | running |
 | book16 | [《地府夜市擺攤人》](books/book16/README.md) | 447 | 3,015,667 | 3.02% | - | - | running |
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 861 | 5,587,169 | 5.59% | - | - | running |
 | book18 | [《末日郵差》](books/book18/README.md) | 84 | 596,188 | 0.60% | - | - | running |
