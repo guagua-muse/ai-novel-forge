@@ -2,9 +2,9 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-29 11:21（Asia/Taipei）
+最後更新：2026-12-29 11:23（Asia/Taipei）
 
-**合計：69,108 章／459,345,934 字／目標 3,000,000,000 字（15.31%）**
+**合計：69,112 章／459,378,123 字／目標 3,000,000,000 字（15.31%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
@@ -12,7 +12,7 @@
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,681 | 34,592,204 | 34.59% | - | - | running |
 | book03 | [《星艦拾荒者》](books/book03/README.md) | 5,047 | 31,757,570 | 31.76% | - | - | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 4,860 | 30,135,267 | 30.14% | - | - | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 5,324 | 34,625,167 | 34.63% | 第5324章 5,675字 | 118 字/秒 | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 5,325 | 34,635,479 | 34.64% | 第5325章 10,312字 | 110 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 5,173 | 32,178,335 | 32.18% | 第5173章 6,996字 | 130 字/秒 | running |
 | book07 | [《重生1998小縣城》](books/book07/README.md) | 4,777 | 31,654,569 | 31.65% | - | - | running |
 | book08 | [《深海電台》](books/book08/README.md) | 4,998 | 36,810,440 | 36.81% | - | - | running |
@@ -22,15 +22,15 @@
 | book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 3,029 | 20,166,304 | 20.17% | - | - | running |
 | book13 | [《無限列車售票員》](books/book13/README.md) | 3,064 | 19,939,195 | 19.94% | 第3064章 6,653字 | 124 字/秒 | running |
 | book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,852 | 20,555,522 | 20.56% | - | - | running |
-| book15 | [《末世農場主》](books/book15/README.md) | 1,379 | 9,880,813 | 9.88% | - | - | running |
-| book16 | [《地府夜市擺攤人》](books/book16/README.md) | 445 | 3,002,416 | 3.00% | - | - | running |
+| book15 | [《末世農場主》](books/book15/README.md) | 1,380 | 9,887,091 | 9.89% | 第1380章 6,278字 | 125 字/秒 | running |
+| book16 | [《地府夜市擺攤人》](books/book16/README.md) | 446 | 3,009,657 | 3.01% | 第446章 7,241字 | 125 字/秒 | running |
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 859 | 5,575,536 | 5.58% | - | - | running |
 | book18 | [《末日郵差》](books/book18/README.md) | 84 | 596,188 | 0.60% | - | - | running |
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 124 | 876,290 | 0.88% | - | - | running |
 | book20 | [《霓虹江湖》](books/book20/README.md) | 194 | 1,293,517 | 1.29% | - | - | running |
 | book21 | [《御獸師的快樂日常》](books/book21/README.md) | 202 | 1,359,076 | 1.36% | - | - | running |
 | book22 | [《詭異復甦：我開棺材鋪》](books/book22/README.md) | 755 | 4,859,605 | 4.86% | - | - | running |
-| book23 | [《大唐小縣令》](books/book23/README.md) | 845 | 5,745,161 | 5.75% | - | - | running |
+| book23 | [《大唐小縣令》](books/book23/README.md) | 846 | 5,753,519 | 5.75% | 第846章 8,358字 | 124 字/秒 | running |
 | book24 | [《我在異世界開民宿》](books/book24/README.md) | 731 | 5,272,698 | 5.27% | - | - | running |
 | book25 | [《全民領主：開局一座村》](books/book25/README.md) | 87 | 629,064 | 0.63% | - | - | running |
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 69 | 517,058 | 0.52% | - | - | running |
