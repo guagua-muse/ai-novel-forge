@@ -2,9 +2,9 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-29 11:17（Asia/Taipei）
+最後更新：2026-12-29 11:19（Asia/Taipei）
 
-**合計：69,105 章／459,321,395 字／目標 3,000,000,000 字（15.31%）**
+**合計：69,107 章／459,339,281 字／目標 3,000,000,000 字（15.31%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
@@ -18,7 +18,7 @@
 | book08 | [《深海電台》](books/book08/README.md) | 4,998 | 36,810,440 | 36.81% | - | - | running |
 | book09 | [《機甲維修師》](books/book09/README.md) | 4,188 | 25,520,819 | 25.52% | - | - | running |
 | book10 | [《仙門外賣員》](books/book10/README.md) | 4,943 | 30,926,214 | 30.93% | - | - | running |
-| book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 3,148 | 22,147,154 | 22.15% | - | - | running |
+| book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 3,149 | 22,156,774 | 22.16% | 第3149章 9,620字 | 141 字/秒 | running |
 | book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 3,029 | 20,166,304 | 20.17% | - | - | running |
 | book13 | [《無限列車售票員》](books/book13/README.md) | 3,063 | 19,932,542 | 19.93% | - | - | running |
 | book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,852 | 20,555,522 | 20.56% | - | - | running |
@@ -36,7 +36,7 @@
 | book26 | [《學霸的黑科技系統》](books/book26/README.md) | 69 | 517,058 | 0.52% | - | - | running |
 | book27 | [《海島求生：我有一艘船》](books/book27/README.md) | 425 | 2,845,885 | 2.85% | - | - | running |
 | book28 | [《龍王贅婿的退休日常》](books/book28/README.md) | 731 | 4,742,936 | 4.74% | - | - | running |
-| book29 | [《時間當鋪》](books/book29/README.md) | 583 | 3,973,385 | 3.97% | - | - | running |
+| book29 | [《時間當鋪》](books/book29/README.md) | 584 | 3,981,651 | 3.98% | 第584章 8,266字 | 132 字/秒 | running |
 | book30 | [《宇宙快遞員》](books/book30/README.md) | 278 | 1,956,978 | 1.96% | - | - | running |
 
 ## 說明
