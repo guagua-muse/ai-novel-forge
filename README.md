@@ -2,17 +2,17 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-30 11:18（Asia/Taipei）
+最後更新：2026-12-30 11:19（Asia/Taipei）
 
-**合計：73,192 章／487,521,095 字／目標 3,000,000,000 字（16.25%）**
+**合計：73,196 章／487,552,844 字／目標 3,000,000,000 字（16.25%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
-| book01 | [《末班車開往長生站》](books/book01/README.md) | 5,416 | 36,576,620 | 36.58% | - | - | running |
+| book01 | [《末班車開往長生站》](books/book01/README.md) | 5,417 | 36,584,798 | 36.58% | 第5417章 8,178字 | 72 字/秒 | running |
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,861 | 35,965,332 | 35.97% | - | - | running |
-| book03 | [《星艦拾荒者》](books/book03/README.md) | 5,178 | 32,597,662 | 32.60% | - | - | running |
+| book03 | [《星艦拾荒者》](books/book03/README.md) | 5,179 | 32,604,887 | 32.60% | 第5179章 7,225字 | 70 字/秒 | running |
 | book04 | [《青囊藥王傳》](books/book04/README.md) | 5,040 | 31,341,778 | 31.34% | - | - | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 5,531 | 35,987,128 | 35.99% | - | - | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 5,532 | 35,992,640 | 35.99% | 第5532章 5,512字 | 68 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 5,354 | 33,381,145 | 33.38% | - | - | running |
 | book07 | [《重生1998小縣城》](books/book07/README.md) | 4,958 | 32,895,573 | 32.90% | - | - | running |
 | book08 | [《深海電台》](books/book08/README.md) | 5,160 | 38,091,834 | 38.09% | - | - | running |
@@ -23,7 +23,7 @@
 | book13 | [《無限列車售票員》](books/book13/README.md) | 3,257 | 21,166,217 | 21.17% | - | - | running |
 | book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 2,992 | 21,565,123 | 21.57% | - | - | running |
 | book15 | [《末世農場主》](books/book15/README.md) | 1,476 | 10,567,956 | 10.57% | - | - | running |
-| book16 | [《地府夜市擺攤人》](books/book16/README.md) | 602 | 4,109,956 | 4.11% | - | - | running |
+| book16 | [《地府夜市擺攤人》](books/book16/README.md) | 603 | 4,120,790 | 4.12% | 第603章 10,834字 | 72 字/秒 | running |
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 1,038 | 6,694,935 | 6.69% | 第1038章 6,490字 | 66 字/秒 | running |
 | book18 | [《末日郵差》](books/book18/README.md) | 99 | 696,877 | 0.70% | - | - | running |
 | book19 | [《我有一座神級圖書館》](books/book19/README.md) | 147 | 1,039,852 | 1.04% | - | - | running |
