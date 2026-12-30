@@ -2,17 +2,17 @@
 
 30 本長篇小說平行生成，每本目標一億字。閱讀器：https://guagua-muse.github.io/ai-novel-forge/
 
-最後更新：2026-12-31 05:26（Asia/Taipei）
+最後更新：2026-12-31 05:28（Asia/Taipei）
 
-**合計：73,949 章／492,672,793 字／目標 3,000,000,000 字（16.42%）**
+**合計：73,952 章／492,692,844 字／目標 3,000,000,000 字（16.42%）**
 
 | 編號 | 書名 | 章節 | 總字數 | 進度 | 最近一章 | 速度 | 狀態 |
 |---|---|---:|---:|---:|---|---:|---|
 | book01 | [《末班車開往長生站》](books/book01/README.md) | 5,446 | 36,800,091 | 36.80% | - | - | running |
 | book02 | [《霧港守夜人》](books/book02/README.md) | 4,893 | 36,190,864 | 36.19% | - | - | running |
 | book03 | [《星艦拾荒者》](books/book03/README.md) | 5,198 | 32,726,192 | 32.73% | - | - | running |
-| book04 | [《青囊藥王傳》](books/book04/README.md) | 5,072 | 31,548,811 | 31.55% | - | - | running |
-| book05 | [《末日便利商店》](books/book05/README.md) | 5,570 | 36,241,755 | 36.24% | - | - | running |
+| book04 | [《青囊藥王傳》](books/book04/README.md) | 5,073 | 31,556,638 | 31.56% | 第5073章 7,827字 | 66 字/秒 | running |
+| book05 | [《末日便利商店》](books/book05/README.md) | 5,571 | 36,247,566 | 36.25% | 第5571章 5,811字 | 69 字/秒 | running |
 | book06 | [《龍族幼兒園》](books/book06/README.md) | 5,385 | 33,584,407 | 33.58% | - | - | running |
 | book07 | [《重生1998小縣城》](books/book07/README.md) | 4,995 | 33,144,163 | 33.14% | 第4995章 5,759字 | 60 字/秒 | running |
 | book08 | [《深海電台》](books/book08/README.md) | 5,192 | 38,354,262 | 38.35% | - | - | running |
@@ -21,7 +21,7 @@
 | book11 | [《捷運末班車的失物招領處》](books/book11/README.md) | 3,375 | 23,739,809 | 23.74% | 第3375章 6,720字 | 67 字/秒 | running |
 | book12 | [《我在修仙界開早餐店》](books/book12/README.md) | 3,244 | 21,607,324 | 21.61% | - | - | running |
 | book13 | [《無限列車售票員》](books/book13/README.md) | 3,282 | 21,319,069 | 21.32% | - | - | running |
-| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 3,023 | 21,784,024 | 21.78% | - | - | running |
+| book14 | [《重生之我是學霸的同桌》](books/book14/README.md) | 3,024 | 21,790,437 | 21.79% | 第3024章 6,413字 | 68 字/秒 | running |
 | book15 | [《末世農場主》](books/book15/README.md) | 1,490 | 10,670,031 | 10.67% | - | - | running |
 | book16 | [《地府夜市擺攤人》](books/book16/README.md) | 629 | 4,305,796 | 4.31% | - | - | running |
 | book17 | [《劍仙的退休生活》](books/book17/README.md) | 1,075 | 6,926,902 | 6.93% | - | - | running |
