@@ -2,10 +2,10 @@
   "title": "青囊藥王傳",
   "genre": "武俠醫道",
   "target_chars": 100000000,
-  "total_chars": 31749356,
-  "chapters_done": 5102,
+  "total_chars": 31756432,
+  "chapters_done": 5103,
   "status": "running",
-  "percent": 31.7494,
-  "updated_at": "2026-12-31T22:32:23+08:00",
+  "percent": 31.7564,
+  "updated_at": "2026-12-31T22:33:46+08:00",
   "model": "chatgpt2api/auto"
 }
