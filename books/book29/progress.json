@@ -1,9 +1,9 @@
 {
   "title": "時間當鋪",
   "model": "chatgpt2api/auto",
-  "total_chars": 6756187,
-  "chapters_done": 974,
-  "percent": 6.7562,
+  "total_chars": 6770924,
+  "chapters_done": 976,
+  "percent": 6.7709,
   "status": "running",
-  "updated_at": "2027-01-01T10:54:29+08:00"
+  "updated_at": "2027-01-01T11:24:13+08:00"
 }
